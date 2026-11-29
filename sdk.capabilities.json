@@ -129,6 +129,16 @@
     "production_inter_org_hop_receipt_ledgered": false,
     "production_binding": "gated_on_own_record_tvc_credential_path_pending"
   },
+  "build_capability": {
+    "module": "stegverse.capability_install",
+    "generalized_from": "SV-011 install-as-transition + KV Assistant install (GEN 02)",
+    "installation_as_transition_ledgered_pair": "built",
+    "apparatus_bound_by_sha256": "built",
+    "standing_as_ledger_projection": "built",
+    "proof_by_reconstruction": "built",
+    "divergence_named_by_member": "built",
+    "console_command": "stegverse-capability-install"
+  },
   "authority_boundaries": {
     "routing_grants_execution": false,
     "provider_output_grants_authority": false,
