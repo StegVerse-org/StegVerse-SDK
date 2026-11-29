@@ -75,6 +75,22 @@
     "external_custody_verified": false,
     "site_transport": "not_connected"
   },
+  "kv_assistant_capability": {
+    "component": "stegverse.kv_assistant",
+    "capability": "MyKV AI Assistant",
+    "generation": "GEN 02",
+    "installation_as_transition": "built",
+    "resident_ledger_and_reconstruction": "built",
+    "ingress_idempotent_receipts": "built",
+    "followups_as_state_query_time": "built",
+    "evidenced_discharge_and_receipted_refusal": "built",
+    "intr_destination_hop_with_ledgered_hop_receipt": "built",
+    "manifest_defect_without_disposition": "built",
+    "watch_recognition_as_event": "built",
+    "http_surface": "gen01_surface_carried_byte_identical",
+    "console_command": "stegverse-kv-assistant",
+    "ecosystem_production_binding": "not_claimed"
+  },
   "authority_boundaries": {
     "routing_grants_execution": false,
     "provider_output_grants_authority": false,
