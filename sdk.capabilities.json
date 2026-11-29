@@ -91,6 +91,17 @@
     "console_command": "stegverse-kv-assistant",
     "ecosystem_production_binding": "not_claimed"
   },
+  "watch_capability": {
+    "module": "stegverse.watch",
+    "recognition_as_event": "built",
+    "delta_domain_excludes_own_events": "built",
+    "silence_over_unmoved_head": "built",
+    "pointer_restored_from_event_ledger": "built",
+    "subject_re_read_at_recognition": "built",
+    "works_over_any_seq_hash_kind_ledger": "built",
+    "console_command": "stegverse-watch",
+    "kv_assistant_resident_convergence": "at_resident_next_generation"
+  },
   "authority_boundaries": {
     "routing_grants_execution": false,
     "provider_output_grants_authority": false,
