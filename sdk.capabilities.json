@@ -139,6 +139,21 @@
     "divergence_named_by_member": "built",
     "console_command": "stegverse-capability-install"
   },
+  "chain_carry_capability": {
+    "module": "stegverse.chain_carry",
+    "phase": "StegVerse Entity Economics, phase one",
+    "capabilities_carried_in_chain_as_content": "built",
+    "manifest_pair_hash_bound": "built",
+    "reconstruction_from_chain_alone": "built",
+    "cross_anchor_availability_through_any_other_chain": "built",
+    "anchor_certifies_prefix_rule": "built",
+    "crossing_payment_binding_bound_or_visibly_unbound": "built",
+    "human_face_projection": "built",
+    "machine_face_ledger_replay": "built",
+    "first_carried_capability": "stegverse:kv-package:v1 (the full KV package)",
+    "console_command": "stegverse-chain-carry",
+    "production_fleet_cross_anchoring": "not_claimed"
+  },
   "authority_boundaries": {
     "routing_grants_execution": false,
     "provider_output_grants_authority": false,
