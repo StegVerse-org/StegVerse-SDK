@@ -102,6 +102,18 @@
     "console_command": "stegverse-watch",
     "kv_assistant_resident_convergence": "at_resident_next_generation"
   },
+  "skap_vault_capability": {
+    "component": "stegverse.skap_vault",
+    "production_vault_carried_byte_identical": "built",
+    "sealed_store_ciphertext_only": "built",
+    "entry_code_governance_single_use_per_kv": "built",
+    "deposit_revoke_records_receipt_pairs": "built",
+    "component_release_enrolled_token": "built",
+    "release_after_revoke_fail_closed_zero_bytes": "built",
+    "cross_kv_isolation": "built",
+    "console_command": "stegverse-skap-vault",
+    "fleet_custody_moves_with_component": false
+  },
   "authority_boundaries": {
     "routing_grants_execution": false,
     "provider_output_grants_authority": false,
