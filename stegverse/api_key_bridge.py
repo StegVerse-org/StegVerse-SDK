@@ -82,7 +82,7 @@ def _http_json(url, obj=None, headers=None, timeout=120):
 
 def compute_token_price(providers, weights=None):
     """The ecosystem token price: the market rates for tokens,
-    weight-averaged into one value (microUSD per 1K tokens, in/out
+    weight-averaged into one value (microUSD per 1M tokens, in/out
     blended). Weights default to equal; the bridge passes its own
     metered usage per provider, so the price is derived from the
     record of what the ecosystem actually runs."""
@@ -90,8 +90,8 @@ def compute_token_price(providers, weights=None):
     num = den = 0
     for pid, prof in providers.items():
         w = weights.get(pid, 1)
-        blended = (int(prof["rate_in_microusd_per_1k"])
-                   + int(prof["rate_out_microusd_per_1k"])) // 2
+        blended = (int(prof["rate_in_microusd_per_1m"])
+                   + int(prof["rate_out_microusd_per_1m"])) // 2
         num += w * blended
         den += w
     return num // den if den else 0
@@ -159,10 +159,10 @@ class ApiKeyBridge:
         last = None
         for e in self.chain.entries:
             if e.get("kind") == "token_price":
-                last = e.get("price_microusd_per_1k")
+                last = e.get("price_microusd_per_1m")
         if last != price:
             self._pair("token_price",
-                       {"price_microusd_per_1k": price,
+                       {"price_microusd_per_1m": price,
                         "weights_basis": "metered usage per provider "
                                          "(equal weights before any usage)",
                         "price_microusd": 0})
@@ -262,7 +262,7 @@ class ApiKeyBridge:
         prompt_est = max(1, sum(len(json.dumps(m)) for m in
                                 payload.get("messages", [])) // 4)
         max_out = int(payload.get("max_tokens", 1024))
-        auth = (prompt_est + max_out) * price // 1000 + margin
+        auth = (prompt_est + max_out) * price // 1000000 + margin
         spent = self.usage_total(kv_id)
         if cap is not None and spent + auth > cap:
             a, b = self._pair("api_call_denied",
@@ -313,14 +313,14 @@ class ApiKeyBridge:
         usage = resp.get("usage", {})
         tin = int(usage.get("prompt_tokens", prompt_est))
         tout = int(usage.get("completion_tokens", 0))
-        cost = (tin + tout) * price // 1000 + margin
+        cost = (tin + tout) * price // 1000000 + margin
         call_id = "CALL-" + secrets.token_hex(8)
         a, b = self._pair("api_call",
                           {"kv_id": kv_id, "provider_id": provider_id,
                            "call_id": call_id, "tokens_in": tin,
                            "tokens_out": tout, "cost_microusd": cost,
                            "price_microusd": cost,
-                           "token_price_microusd_per_1k": price,
+                           "token_price_microusd_per_1m": price,
                            "margin_microusd": margin,
                            "rate_basis": "the ecosystem token price: market "
                                          "rates weight-averaged by metered "
