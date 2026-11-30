@@ -24,6 +24,14 @@ The simple model, as determined by the principal (2026-11-29):
   provider is called. Past the cap the call is refused, the refusal
   is receipted on both sides, and zero calls are made (the
   ME-PRESPEND-01 grammar).
+- Tiers (principal, 2026-11-29): the KV AI Assistant tiers are five,
+  roughly similar to the current LLM tiers and the developer tier,
+  and to the ecosystem's other five-tier products. In the metered
+  form the tiers govern LIMITS, never capability and never the unit
+  price: each tier (data, in config) carries a spend-window cap and
+  a key capacity; K3 is the developer tier, whose primary form is
+  programmatic bridge access. The ecosystem token price and the
+  margin are the same at every tier.
 - Pricing (principal, 2026-11-29): every receipt pair is priced.
   There is ONE ecosystem token price: the current market rates for
   tokens, weight-averaged (the weights are the ecosystem's own
@@ -168,6 +176,22 @@ class ApiKeyBridge:
                 total += e.get("cost_microusd", 0)
         return total
 
+    # ---------------------------------------------------------- tiers --
+    def tier_of(self, kv_id):
+        return self.cfg.get("kv_tiers", {}).get(kv_id)
+
+    def window_cap(self, kv_id):
+        if kv_id in self.cfg.get("windows", {}):
+            return self.cfg["windows"][kv_id]
+        tier = self.tier_of(kv_id)
+        tdef = self.cfg.get("tiers", {}).get(tier or "", {})
+        return tdef.get("window_microusd")
+
+    def key_limit(self, kv_id):
+        tier = self.tier_of(kv_id)
+        tdef = self.cfg.get("tiers", {}).get(tier or "", {})
+        return tdef.get("max_keys")
+
     # -------------------------------------------------- key production --
     def produce_key(self, kv_id, provider_id, provider_key_value, vault_entry_code):
         """Produce a KV API Key: the provider key is deposited into the
@@ -176,6 +200,16 @@ class ApiKeyBridge:
         never leaves the vault except to this bridge, per act."""
         if provider_id not in self.cfg["providers"]:
             raise BridgeError("PROVIDER_UNKNOWN", {"provider_id": provider_id})
+        limit = self.key_limit(kv_id)
+        held = sum(1 for k in self.keys.values() if k["kv_id"] == kv_id)
+        if limit is not None and held >= limit:
+            self._pair("api_key_refused",
+                       {"kv_id": kv_id, "provider_id": provider_id,
+                        "failure_code": "TIER_KEY_LIMIT",
+                        "tier": self.tier_of(kv_id), "max_keys": limit,
+                        "price_microusd": 0})
+            raise BridgeError("TIER_KEY_LIMIT",
+                              {"tier": self.tier_of(kv_id), "max_keys": limit})
         label = provider_id + "-api-key"
         try:
             _, dep = _http_json(self.cfg["vault_url"] + "/deposit",
@@ -220,7 +254,7 @@ class ApiKeyBridge:
             raise BridgeError("BRIDGE_KEY_UNKNOWN")
         kv_id, provider_id, ref = rec["kv_id"], rec["provider_id"], rec["skap_ref"]
         prof = self.cfg["providers"][provider_id]
-        cap = self.cfg.get("windows", {}).get(kv_id)
+        cap = self.window_cap(kv_id)
         price = self.ensure_price_ledgered()
         margin = self.margin(provider_id)
         # pre-spend: maximum authorization for this call, at the

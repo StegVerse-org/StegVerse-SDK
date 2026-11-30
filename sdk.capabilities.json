@@ -169,7 +169,8 @@
   "usage_receipted_inside_the_kv": "built",
   "prespend_window_cap_fail_closed": "built",
   "console_command": "stegverse-api-bridge",
-  "production_provider_key_production": "not_claimed \u2014 key production at a real provider is the account owner's authenticated act; the exercise proves the bridge against a provider stand-in"
+  "production_provider_key_production": "not_claimed \u2014 key production at a real provider is the account owner's authenticated act; the exercise proves the bridge against a provider stand-in",
+  "five_tiers_governing_limits": "built \u2014 tiers as data (window cap + key capacity), K3 the developer tier; the unit price is not tiered"
  },
  "authority_boundaries": {
   "routing_grants_execution": false,
