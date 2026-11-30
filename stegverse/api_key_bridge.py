@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""stegverse.api_key_bridge — the KV API Key bridge.
+
+The simple model, as determined by the principal (2026-11-29):
+
+- ALL tiers use KV API Keys, period. A KV's API keys are produced for
+  that KV, are OWNED by the KV (not by the human owner, not by the
+  platform), and are sealed in the SKAP Vault under that KV. StegVerse
+  LLC API Keys are the same form at the ecosystem's own tier: property
+  of the Ecosystem KV, used for all ecosystem uses.
+- The bridge is the only enrolled SKAP component for these refs. It
+  releases USE, never possession: a call crosses the bridge, the bridge
+  releases the KV's provider key from the vault for that act, forwards
+  the call, and the raw key never crosses to the client side.
+- Every call is metered: token counts from the provider's response,
+  priced at that provider's API rates (data, entered per provider —
+  the pricing input is the providers' published API pricing, not a
+  tier schedule), plus the external-function fee. The metering is
+  written as a receipt pair in the bridge's own chain AND as a receipt
+  inside the KV itself (through the KV Assistant resident), so the
+  KV's own record carries its usage and its cost.
+- Spend is governed before it happens: a per-KV window cap is
+  evaluated against the call's maximum authorization before the
+  provider is called. Past the cap the call is refused, the refusal
+  is receipted on both sides, and zero calls are made (the
+  ME-PRESPEND-01 grammar).
+
+State: a directory holding config.json (vault URL, the bridge's
+component token, provider profiles + rates, window caps, resident
+roots), keys.json (bridge-key hashes only), and bridge_chain.jsonl.
+The provider keys themselves exist ONLY inside the SKAP Vault.
+"""
+import hashlib, importlib.util, json, os, secrets, sys, urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_chain_mod = _load_module("kv_assistant_chain_for_bridge",
+                          os.path.join(HERE, "kv_assistant", "chain.py"))
+Chain = _chain_mod.Chain
+
+
+def _sha(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+
+
+def _http_json(url, obj=None, headers=None, timeout=120):
+    data = json.dumps(obj).encode() if obj is not None else None
+    req = urllib.request.Request(url, data=data, method="POST" if data else "GET")
+    req.add_header("Content-Type", "application/json")
+    for k, v in (headers or {}).items():
+        req.add_header(k, v)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.status, json.loads(r.read().decode())
+
+
+class BridgeError(Exception):
+    def __init__(self, code, detail=None):
+        super().__init__(code)
+        self.code = code
+        self.detail = detail or {}
+
+
+class ApiKeyBridge:
+    def __init__(self, state_dir):
+        self.dir = state_dir
+        with open(os.path.join(state_dir, "config.json")) as f:
+            self.cfg = json.load(f)
+        self.chain = Chain(os.path.join(state_dir, "bridge_chain.jsonl"))
+        self.keys_path = os.path.join(state_dir, "keys.json")
+        self.keys = json.load(open(self.keys_path)) if os.path.exists(self.keys_path) else {}
+
+    # ------------------------------------------------------------ util --
+    def _save_keys(self):
+        with open(self.keys_path, "w") as f:
+            json.dump(self.keys, f, indent=1, sort_keys=True)
+
+    def _pair(self, kind, payload):
+        a = self.chain.append({**payload, "kind": kind, "side": "bridge"})
+        b = self.chain.append({**payload, "kind": kind, "side": "kv"})
+        return a, b
+
+    def _resident(self, kv_id):
+        root = self.cfg.get("kv_residents", {}).get(kv_id)
+        if not root:
+            return None
+        mod = _load_module("kv_assistant_resident_for_bridge",
+                           os.path.join(HERE, "kv_assistant", "resident.py"))
+        return mod.KVAssistantResident(root)
+
+    def _kv_receipt(self, kv_id, act):
+        res = self._resident(kv_id)
+        if res is not None:
+            return res.submit_act(act)
+        return None
+
+    def usage_total(self, kv_id):
+        total = 0
+        for e in self.chain.entries:
+            if e.get("kind") == "api_call" and e.get("side") == "bridge" \
+                    and e.get("kv_id") == kv_id:
+                total += e.get("cost_microusd", 0)
+        return total
+
+    # -------------------------------------------------- key production --
+    def produce_key(self, kv_id, provider_id, provider_key_value, vault_entry_code):
+        """Produce a KV API Key: the provider key is deposited into the
+        SKAP Vault under this KV (owned by the KV), and the KV receives
+        a bridge key — the credential it presents. The provider key
+        never leaves the vault except to this bridge, per act."""
+        if provider_id not in self.cfg["providers"]:
+            raise BridgeError("PROVIDER_UNKNOWN", {"provider_id": provider_id})
+        label = provider_id + "-api-key"
+        try:
+            _, dep = _http_json(self.cfg["vault_url"] + "/deposit",
+                                {"entry_code": vault_entry_code,
+                                 "value": provider_key_value,
+                                 "binding": "@" + kv_id, "label": label})
+        except urllib.error.HTTPError as e:
+            raise BridgeError("VAULT_DEPOSIT_REFUSED", {"status": e.code})
+        if dep.get("disposition") != "ALLOW":
+            raise BridgeError("VAULT_DEPOSIT_REFUSED", dep)
+        ref = dep["credential_ref"]
+        bridge_key = "kvbr_" + secrets.token_urlsafe(32)
+        kh = _sha(bridge_key)
+        self.keys[kh] = {"kv_id": kv_id, "provider_id": provider_id,
+                         "skap_ref": ref, "owner": kv_id}
+        self._save_keys()
+        a, b = self._pair("key_produced",
+                          {"kv_id": kv_id, "provider_id": provider_id,
+                           "skap_ref": ref, "owner": kv_id,
+                           "bridge_key_sha256": kh,
+                           "provider_key_sha256": dep["value_sha256"]})
+        self._kv_receipt(kv_id, {
+            "act_id": "KEY-" + kh[:16], "kind": "api_key_produced",
+            "summary": f"KV API Key produced for provider {provider_id}; "
+                       "the key is owned by this KV and sealed in the SKAP Vault",
+            "parties": [kv_id, "stegverse.api_key_bridge"],
+            "amount": None,
+            "refs": {"skap_ref": ref, "bridge_pair": [a["hash"], b["hash"]]}})
+        return {"bridge_key": bridge_key, "skap_ref": ref,
+                "owner": kv_id, "provider_id": provider_id}
+
+    # ------------------------------------------------------------ call --
+    def call(self, bridge_key, payload):
+        kh = _sha(bridge_key or "")
+        rec = self.keys.get(kh)
+        if rec is None:
+            self._pair("api_call_refused",
+                       {"failure_code": "BRIDGE_KEY_UNKNOWN",
+                        "bridge_key_sha256": kh})
+            raise BridgeError("BRIDGE_KEY_UNKNOWN")
+        kv_id, provider_id, ref = rec["kv_id"], rec["provider_id"], rec["skap_ref"]
+        prof = self.cfg["providers"][provider_id]
+        cap = self.cfg.get("windows", {}).get(kv_id)
+        # pre-spend: maximum authorization for this call
+        prompt_est = max(1, sum(len(json.dumps(m)) for m in
+                                payload.get("messages", [])) // 4)
+        max_out = int(payload.get("max_tokens", 1024))
+        auth = (prompt_est * prof["rate_in_microusd_per_1k"]
+                + max_out * prof["rate_out_microusd_per_1k"]) // 1000 \
+            + prof["fee_microusd_per_call"]
+        spent = self.usage_total(kv_id)
+        if cap is not None and spent + auth > cap:
+            a, b = self._pair("api_call_denied",
+                              {"kv_id": kv_id, "provider_id": provider_id,
+                               "failure_code": "WINDOW_CAP_EXCEEDED",
+                               "window_spent_microusd": spent,
+                               "window_cap_microusd": cap,
+                               "authorization_microusd": auth})
+            self._kv_receipt(kv_id, {
+                "act_id": "DENY-" + a["hash"][:16], "kind": "api_usage_denied",
+                "summary": "API call refused before spend: window cap exceeded",
+                "parties": [kv_id, "stegverse.api_key_bridge"], "amount": 0,
+                "refs": {"failure_code": "WINDOW_CAP_EXCEEDED",
+                         "bridge_pair": [a["hash"], b["hash"]]}})
+            raise BridgeError("WINDOW_CAP_EXCEEDED",
+                              {"window_spent_microusd": spent,
+                               "window_cap_microusd": cap})
+        # release of use: the KV's key, from the vault, for this act only
+        try:
+            _, rel = _http_json(self.cfg["vault_url"] + "/release",
+                                {"credential_ref": ref},
+                                headers={"X-Component-Token":
+                                         self.cfg["component_token"]})
+        except urllib.error.HTTPError as e:
+            body = {}
+            try:
+                body = json.loads(e.read().decode())
+            except Exception:
+                pass
+            self._pair("api_call_refused",
+                       {"kv_id": kv_id, "provider_id": provider_id,
+                        "failure_code": "VAULT_RELEASE_REFUSED",
+                        "detail": body.get("failure_code")})
+            raise BridgeError("VAULT_RELEASE_REFUSED",
+                              {"status": e.code, "detail": body})
+        if rel.get("disposition") != "ALLOW":
+            raise BridgeError("VAULT_RELEASE_REFUSED", rel)
+        provider_key = rel["value"]
+        # the call itself — the raw key goes to the provider, nowhere else
+        try:
+            _, resp = _http_json(prof["base_url"] + "/v1/chat/completions",
+                                 payload,
+                                 headers={"Authorization": "Bearer " + provider_key})
+        except urllib.error.HTTPError as e:
+            raise BridgeError("PROVIDER_ERROR", {"status": e.code})
+        usage = resp.get("usage", {})
+        tin = int(usage.get("prompt_tokens", prompt_est))
+        tout = int(usage.get("completion_tokens", 0))
+        cost = (tin * prof["rate_in_microusd_per_1k"]
+                + tout * prof["rate_out_microusd_per_1k"]) // 1000 \
+            + prof["fee_microusd_per_call"]
+        call_id = "CALL-" + secrets.token_hex(8)
+        a, b = self._pair("api_call",
+                          {"kv_id": kv_id, "provider_id": provider_id,
+                           "call_id": call_id, "tokens_in": tin,
+                           "tokens_out": tout, "cost_microusd": cost,
+                           "fee_microusd": prof["fee_microusd_per_call"],
+                           "rate_basis": "provider API pricing (config data)"})
+        self._kv_receipt(kv_id, {
+            "act_id": call_id, "kind": "api_usage",
+            "summary": f"Metered API call via {provider_id}: "
+                       f"{tin} in / {tout} out, {cost} microUSD",
+            "parties": [kv_id, "stegverse.api_key_bridge"],
+            "amount": cost,
+            "refs": {"bridge_pair": [a["hash"], b["hash"]],
+                     "tokens_in": tin, "tokens_out": tout}})
+        resp["_bridge"] = {"call_id": call_id, "cost_microusd": cost,
+                            "tokens_in": tin, "tokens_out": tout,
+                            "receipt_pair": [a["hash"], b["hash"]]}
+        return resp
+
+    def replay(self):
+        return self.chain.replay()
+
+
+def serve(state_dir, port):
+    bridge = ApiKeyBridge(state_dir)
+
+    class H(BaseHTTPRequestHandler):
+        def _json(self, code, obj):
+            body = json.dumps(obj).encode()
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self):
+            if self.path == "/health":
+                return self._json(200, {"status": "ok",
+                                        "service": "api-key-bridge"})
+            if self.path == "/replay":
+                return self._json(200, bridge.replay())
+            if self.path.startswith("/usage/"):
+                kv = self.path.split("/", 2)[2]
+                return self._json(200, {"kv_id": kv,
+                                        "metered_microusd": bridge.usage_total(kv)})
+            return self._json(404, {"error": "not found"})
+
+        def do_POST(self):
+            try:
+                body = json.loads(self.rfile.read(
+                    int(self.headers.get("Content-Length", 0))).decode())
+            except Exception:
+                return self._json(422, {"error": "bad json"})
+            try:
+                if self.path == "/keys":
+                    out = bridge.produce_key(body["kv_id"], body["provider_id"],
+                                             body["provider_key"],
+                                             body["vault_entry_code"])
+                    return self._json(201, out)
+                if self.path == "/v1/chat/completions":
+                    auth = self.headers.get("Authorization", "")
+                    key = auth[7:] if auth.startswith("Bearer ") else ""
+                    return self._json(200, bridge.call(key, body))
+            except BridgeError as e:
+                code = {"BRIDGE_KEY_UNKNOWN": 403,
+                        "WINDOW_CAP_EXCEEDED": 402,
+                        "VAULT_RELEASE_REFUSED": 409}.get(e.code, 422)
+                return self._json(code, {"error": e.code, **e.detail})
+            except KeyError as e:
+                return self._json(422, {"error": "missing field " + str(e)})
+            return self._json(404, {"error": "not found"})
+
+        def log_message(self, *a):
+            pass
+
+    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "serve":
+        state = os.environ.get("BRIDGE_STATE", argv[1] if len(argv) > 1 else ".")
+        port = int(os.environ.get("BRIDGE_PORT", "8850"))
+        serve(state, port)
+        return 0
+    print("usage: stegverse-api-bridge serve <state_dir> "
+          "(env BRIDGE_STATE, BRIDGE_PORT)")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
