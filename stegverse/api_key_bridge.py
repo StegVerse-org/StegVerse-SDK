@@ -24,6 +24,16 @@ The simple model, as determined by the principal (2026-11-29):
   provider is called. Past the cap the call is refused, the refusal
   is receipted on both sides, and zero calls are made (the
   ME-PRESPEND-01 grammar).
+- Pricing (principal, 2026-11-29): every receipt pair is priced.
+  There is ONE ecosystem token price: the current market rates for
+  tokens, weight-averaged (the weights are the ecosystem's own
+  metered usage), used as the StegVerse ecosystem and Build Lane
+  token price. A call's price is its tokens at that price plus a
+  margin — the margin is the cost of the services being provided,
+  and the aim is that all services are handled by the StegVerse
+  Ecosystem and Build Lanes as this grows. The ecosystem price is
+  itself ledgered as a pair whenever it moves, so the price stands
+  by the record. Refusals and denials carry a price of zero, stated.
 
 State: a directory holding config.json (vault URL, the bridge's
 component token, provider profiles + rates, window caps, resident
@@ -60,6 +70,23 @@ def _http_json(url, obj=None, headers=None, timeout=120):
         req.add_header(k, v)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.status, json.loads(r.read().decode())
+
+
+def compute_token_price(providers, weights=None):
+    """The ecosystem token price: the market rates for tokens,
+    weight-averaged into one value (microUSD per 1K tokens, in/out
+    blended). Weights default to equal; the bridge passes its own
+    metered usage per provider, so the price is derived from the
+    record of what the ecosystem actually runs."""
+    weights = weights or {}
+    num = den = 0
+    for pid, prof in providers.items():
+        w = weights.get(pid, 1)
+        blended = (int(prof["rate_in_microusd_per_1k"])
+                   + int(prof["rate_out_microusd_per_1k"])) // 2
+        num += w * blended
+        den += w
+    return num // den if den else 0
 
 
 class BridgeError(Exception):
@@ -102,6 +129,37 @@ class ApiKeyBridge:
             return res.submit_act(act)
         return None
 
+    def margin(self, provider_id=None):
+        if "margin_microusd_per_act" in self.cfg:
+            return int(self.cfg["margin_microusd_per_act"])
+        if provider_id and provider_id in self.cfg["providers"]:
+            return int(self.cfg["providers"][provider_id]
+                       .get("fee_microusd_per_call", 0))
+        return 0
+
+    def token_price(self):
+        weights = {}
+        for e in self.chain.entries:
+            if e.get("kind") == "api_call" and e.get("side") == "bridge":
+                pid = e.get("provider_id")
+                weights[pid] = weights.get(pid, 0) + int(e.get("tokens_in", 0)) \
+                    + int(e.get("tokens_out", 0))
+        return compute_token_price(self.cfg["providers"], weights), weights
+
+    def ensure_price_ledgered(self):
+        price, weights = self.token_price()
+        last = None
+        for e in self.chain.entries:
+            if e.get("kind") == "token_price":
+                last = e.get("price_microusd_per_1k")
+        if last != price:
+            self._pair("token_price",
+                       {"price_microusd_per_1k": price,
+                        "weights_basis": "metered usage per provider "
+                                         "(equal weights before any usage)",
+                        "price_microusd": 0})
+        return price
+
     def usage_total(self, kv_id):
         total = 0
         for e in self.chain.entries:
@@ -129,6 +187,7 @@ class ApiKeyBridge:
         if dep.get("disposition") != "ALLOW":
             raise BridgeError("VAULT_DEPOSIT_REFUSED", dep)
         ref = dep["credential_ref"]
+        self.ensure_price_ledgered()
         bridge_key = "kvbr_" + secrets.token_urlsafe(32)
         kh = _sha(bridge_key)
         self.keys[kh] = {"kv_id": kv_id, "provider_id": provider_id,
@@ -138,13 +197,14 @@ class ApiKeyBridge:
                           {"kv_id": kv_id, "provider_id": provider_id,
                            "skap_ref": ref, "owner": kv_id,
                            "bridge_key_sha256": kh,
-                           "provider_key_sha256": dep["value_sha256"]})
+                           "provider_key_sha256": dep["value_sha256"],
+                           "price_microusd": self.margin(provider_id)})
         self._kv_receipt(kv_id, {
             "act_id": "KEY-" + kh[:16], "kind": "api_key_produced",
             "summary": f"KV API Key produced for provider {provider_id}; "
                        "the key is owned by this KV and sealed in the SKAP Vault",
             "parties": [kv_id, "stegverse.api_key_bridge"],
-            "amount": None,
+            "amount": self.margin(provider_id),
             "refs": {"skap_ref": ref, "bridge_pair": [a["hash"], b["hash"]]}})
         return {"bridge_key": bridge_key, "skap_ref": ref,
                 "owner": kv_id, "provider_id": provider_id}
@@ -156,18 +216,19 @@ class ApiKeyBridge:
         if rec is None:
             self._pair("api_call_refused",
                        {"failure_code": "BRIDGE_KEY_UNKNOWN",
-                        "bridge_key_sha256": kh})
+                        "bridge_key_sha256": kh, "price_microusd": 0})
             raise BridgeError("BRIDGE_KEY_UNKNOWN")
         kv_id, provider_id, ref = rec["kv_id"], rec["provider_id"], rec["skap_ref"]
         prof = self.cfg["providers"][provider_id]
         cap = self.cfg.get("windows", {}).get(kv_id)
-        # pre-spend: maximum authorization for this call
+        price = self.ensure_price_ledgered()
+        margin = self.margin(provider_id)
+        # pre-spend: maximum authorization for this call, at the
+        # ecosystem token price plus the margin
         prompt_est = max(1, sum(len(json.dumps(m)) for m in
                                 payload.get("messages", [])) // 4)
         max_out = int(payload.get("max_tokens", 1024))
-        auth = (prompt_est * prof["rate_in_microusd_per_1k"]
-                + max_out * prof["rate_out_microusd_per_1k"]) // 1000 \
-            + prof["fee_microusd_per_call"]
+        auth = (prompt_est + max_out) * price // 1000 + margin
         spent = self.usage_total(kv_id)
         if cap is not None and spent + auth > cap:
             a, b = self._pair("api_call_denied",
@@ -175,7 +236,8 @@ class ApiKeyBridge:
                                "failure_code": "WINDOW_CAP_EXCEEDED",
                                "window_spent_microusd": spent,
                                "window_cap_microusd": cap,
-                               "authorization_microusd": auth})
+                               "authorization_microusd": auth,
+                               "price_microusd": 0})
             self._kv_receipt(kv_id, {
                 "act_id": "DENY-" + a["hash"][:16], "kind": "api_usage_denied",
                 "summary": "API call refused before spend: window cap exceeded",
@@ -200,7 +262,8 @@ class ApiKeyBridge:
             self._pair("api_call_refused",
                        {"kv_id": kv_id, "provider_id": provider_id,
                         "failure_code": "VAULT_RELEASE_REFUSED",
-                        "detail": body.get("failure_code")})
+                        "detail": body.get("failure_code"),
+                        "price_microusd": 0})
             raise BridgeError("VAULT_RELEASE_REFUSED",
                               {"status": e.code, "detail": body})
         if rel.get("disposition") != "ALLOW":
@@ -216,16 +279,18 @@ class ApiKeyBridge:
         usage = resp.get("usage", {})
         tin = int(usage.get("prompt_tokens", prompt_est))
         tout = int(usage.get("completion_tokens", 0))
-        cost = (tin * prof["rate_in_microusd_per_1k"]
-                + tout * prof["rate_out_microusd_per_1k"]) // 1000 \
-            + prof["fee_microusd_per_call"]
+        cost = (tin + tout) * price // 1000 + margin
         call_id = "CALL-" + secrets.token_hex(8)
         a, b = self._pair("api_call",
                           {"kv_id": kv_id, "provider_id": provider_id,
                            "call_id": call_id, "tokens_in": tin,
                            "tokens_out": tout, "cost_microusd": cost,
-                           "fee_microusd": prof["fee_microusd_per_call"],
-                           "rate_basis": "provider API pricing (config data)"})
+                           "price_microusd": cost,
+                           "token_price_microusd_per_1k": price,
+                           "margin_microusd": margin,
+                           "rate_basis": "the ecosystem token price: market "
+                                         "rates weight-averaged by metered "
+                                         "usage, plus the margin"})
         self._kv_receipt(kv_id, {
             "act_id": call_id, "kind": "api_usage",
             "summary": f"Metered API call via {provider_id}: "
