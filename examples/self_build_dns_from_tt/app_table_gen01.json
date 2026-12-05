@@ -1,0 +1,183 @@
+{
+ "spec": "StegApp transition table GEN 01: the app level of the generation discipline. The app is generated from this table the way the node is generated from its table. An app is a face, not a holder: it is born by invocation, derives its face from the record it faces at query time and holds no state of its own, submits and crosses only through InTr hops to records the holder is already connected to, and stands only as the faced record stands. The CROSSING aspect carries the node table's cured HELD exits (GEN 04) upward unchanged.",
+ "aspects": [
+  {
+   "aspect": "EXISTENCE",
+   "initial": "ABSENT",
+   "terminals": [
+    "ABSENT"
+   ],
+   "rows": [
+    {
+     "aspect": "EXISTENCE",
+     "block": "A1 INVOCATION",
+     "element": "EXISTENCE",
+     "from": "ABSENT",
+     "to": "PRESENT",
+     "guard": "an act invokes the app",
+     "receipt": "PAIR(birth_receipt, record_binding) - the binding names the record the app faces",
+     "row_digest": "sha256:aa32b7a43150f744f2f7c2b2abedbb8bbc3586bd2c90d46919d3cabd9e702874"
+    },
+    {
+     "aspect": "EXISTENCE",
+     "block": "A6 RELEASE",
+     "element": "EXISTENCE",
+     "from": "PRESENT",
+     "to": "ABSENT",
+     "guard": "the act completes",
+     "receipt": "the release record; the faced record persists, the app held none of it",
+     "row_digest": "sha256:504c409332aeaeb3340db54111fbf59b0e93cd18a4b1d637f970f9e5c1f62fc4"
+    }
+   ]
+  },
+  {
+   "aspect": "INPUT",
+   "initial": "UNSUBMITTED",
+   "terminals": [
+    "SUBMITTED"
+   ],
+   "rows": [
+    {
+     "aspect": "INPUT",
+     "block": "A2 SUBMISSION",
+     "element": "INPUT",
+     "from": "UNSUBMITTED",
+     "to": "SUBMITTED",
+     "guard": "none - submission is unconditional; the act enters only through an InTr hop",
+     "receipt": "the submission record on the app chain",
+     "row_digest": "sha256:bf27008e45733a142c5c9991eba1388ba5d20f14892f41d2e096b8dfb8adf745"
+    }
+   ]
+  },
+  {
+   "aspect": "READABILITY",
+   "initial": "UNDERIVED",
+   "terminals": [
+    "DERIVED"
+   ],
+   "rows": [
+    {
+     "aspect": "READABILITY",
+     "block": "A3 DERIVATION",
+     "element": "READABILITY",
+     "from": "UNDERIVED",
+     "to": "DERIVED",
+     "guard": "query",
+     "receipt": "the derivation record; the face is a pure derivation of the faced record and holds no state of its own",
+     "row_digest": "sha256:94e2b723c1067a8de10d5c3eccb9684403ac8d349507f15d245bf166cab6bb03"
+    },
+    {
+     "aspect": "READABILITY",
+     "block": "A3 DERIVATION",
+     "element": "READABILITY",
+     "from": "DERIVED",
+     "to": "STALE",
+     "guard": "a transition lands on the faced record after the last derivation",
+     "receipt": "the faced record's own transition record",
+     "row_digest": "sha256:311b32910e31ea74d0d418a0001664076aeda1063969a72daf299c0fcc31c077"
+    },
+    {
+     "aspect": "READABILITY",
+     "block": "A3 DERIVATION",
+     "element": "READABILITY",
+     "from": "STALE",
+     "to": "DERIVED",
+     "guard": "re-query, by relative change against the last derivation",
+     "receipt": "the derivation record",
+     "row_digest": "sha256:b4003880bad251ed10a7fde0275d7c624776a976e1aa68e6da76026fe3e6bdc2"
+    }
+   ]
+  },
+  {
+   "aspect": "CROSSING",
+   "initial": "INSIDE",
+   "terminals": [
+    "OUTSIDE",
+    "HELD"
+   ],
+   "rows": [
+    {
+     "aspect": "CROSSING",
+     "block": "A4 CROSSING",
+     "element": "CROSSING",
+     "from": "INSIDE",
+     "to": "OUTSIDE",
+     "guard": "governed door (InTr) admits, to a record the holder is already connected to; requires EXISTENCE=PRESENT",
+     "receipt": "PAIR(receipt_out, receipt_in)",
+     "row_digest": "sha256:1aa867c951c0457cd0c5985328fe55e894f00a2f4507c3c86fbca662418d463a"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "A4 CROSSING",
+     "element": "CROSSING",
+     "from": "INSIDE",
+     "to": "HELD",
+     "guard": "governed door denies; requires EXISTENCE=PRESENT",
+     "receipt": "VARIABLE(segment_after_last_good_receipt)",
+     "row_digest": "sha256:5ba95349b7dadb0f855a83be4b56bc596e0eeeb40f8c1752544106eff7e0b4aa"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "A4 CROSSING",
+     "element": "CROSSING",
+     "from": "HELD",
+     "to": "OUTSIDE",
+     "guard": "governed door (InTr) admits on re-presentation; requires EXISTENCE=PRESENT",
+     "receipt": "PAIR(receipt_out, receipt_in)",
+     "row_digest": "sha256:4d54206e40c577a963714ad39ce40623c3d5421ea21dd44ee316d45cc0dd5df4"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "A4 CROSSING",
+     "element": "CROSSING",
+     "from": "HELD",
+     "to": "INSIDE",
+     "guard": "the held act is withdrawn by its assertor",
+     "receipt": "the withdrawal record; the segment closes at the last good receipt",
+     "row_digest": "sha256:8e60d10cb28b7ec26d42fb4ac72db82649d217610035ec038b47c12755b0c289"
+    }
+   ]
+  },
+  {
+   "aspect": "STANDING",
+   "initial": "UNCLAIMED",
+   "terminals": [
+    "STANDING",
+    "NOT_STANDING"
+   ],
+   "rows": [
+    {
+     "aspect": "STANDING",
+     "block": "A5 STANDING",
+     "element": "STANDING",
+     "from": "UNCLAIMED",
+     "to": "CLAIMED",
+     "guard": "a claim is asserted against the faced record",
+     "receipt": "the claim record",
+     "row_digest": "sha256:caceab9234ff30dae1ba2b2146b96d376730a099f51884600dd5684451718323"
+    },
+    {
+     "aspect": "STANDING",
+     "block": "A5 STANDING",
+     "element": "STANDING",
+     "from": "CLAIMED",
+     "to": "STANDING",
+     "guard": "replay(faced_record) = MATCH - the app stands only as the record it faces stands",
+     "receipt": "the replay itself",
+     "row_digest": "sha256:08a5e040e2d085d3171534a544ec257efca35fd29b4811bd3fd2aacc71a8d9fd"
+    },
+    {
+     "aspect": "STANDING",
+     "block": "A5 STANDING",
+     "element": "STANDING",
+     "from": "CLAIMED",
+     "to": "NOT_STANDING",
+     "guard": "replay(faced_record) != MATCH",
+     "receipt": "the replay itself, with the break named",
+     "row_digest": "sha256:d33118542c34e03de44f66cc563f4b7e21537103491c66c012b1776a70743be2"
+    }
+   ]
+  }
+ ],
+ "table_digest": "sha256:7e3d9276b4c203931cd8992a2cafb76adfed87313f3bb98ff49ccbc8e33871ab"
+}
