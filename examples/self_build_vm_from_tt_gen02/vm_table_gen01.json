@@ -1,0 +1,183 @@
+{
+ "spec": "StegVM transition table GEN 01: the VM stage of the generation discipline. A VM is generated from this table the way the levels below it are generated from theirs. A VM is an ephemeral instance that exists when called: provisioned by the act that needs a machine, born from a restore record it is bound to at provision, and gone between acts. Replacement is a first-class transition, not a disaster: it is detected by relative change, work downstream reads SHADOWED until re-derivation, and the reborn machine stands as the same logical VM because the record, not the machine, is the continuity. Standing is by replay of the hosted records, and it survives replacement for the same reason. The cured HELD exits carry upward unchanged.",
+ "aspects": [
+  {
+   "aspect": "EXISTENCE",
+   "initial": "ABSENT",
+   "terminals": [
+    "ABSENT"
+   ],
+   "rows": [
+    {
+     "aspect": "EXISTENCE",
+     "block": "V1 PROVISION",
+     "element": "EXISTENCE",
+     "from": "ABSENT",
+     "to": "PROVISIONED",
+     "guard": "an act needs a machine",
+     "receipt": "PAIR(provision_receipt, record_binding) - the binding names the restore record the machine is born from and must re-derive",
+     "row_digest": "sha256:af12d6efb99625ad63892ecc533683274cb6a2a62dd770c69b6240b5da78d223"
+    },
+    {
+     "aspect": "EXISTENCE",
+     "block": "V6 RELEASE",
+     "element": "EXISTENCE",
+     "from": "PROVISIONED",
+     "to": "ABSENT",
+     "guard": "the act completes or the machine is replaced",
+     "receipt": "the release record; the machine holds nothing between acts - what stands is the record it can be reborn from",
+     "row_digest": "sha256:2f224a01210ec552281002cb95ed1bbb9836401ba1bec0d67695d1ad62b91fda"
+    }
+   ]
+  },
+  {
+   "aspect": "INPUT",
+   "initial": "UNRECORDED",
+   "terminals": [
+    "RECORDED"
+   ],
+   "rows": [
+    {
+     "aspect": "INPUT",
+     "block": "V2 DEMAND",
+     "element": "INPUT",
+     "from": "UNRECORDED",
+     "to": "RECORDED",
+     "guard": "none - a demand is unconditional at ingress; it summons the instance, governance binds what the instance does",
+     "receipt": "the demand record on the VM chain",
+     "row_digest": "sha256:3858c378686cb7d7109fff0fdca565e4002e2b7d4cb0fcec0253e54531164b9f"
+    }
+   ]
+  },
+  {
+   "aspect": "READABILITY",
+   "initial": "UNREAD",
+   "terminals": [
+    "CURRENT"
+   ],
+   "rows": [
+    {
+     "aspect": "READABILITY",
+     "block": "V3 REPLACEMENT",
+     "element": "READABILITY",
+     "from": "UNREAD",
+     "to": "CURRENT",
+     "guard": "query",
+     "receipt": "the derivation record; machine state is derived from the restore record and live probes at query time, never held",
+     "row_digest": "sha256:80cf126062b0d49a5436bbc3813af3c1a3d5e87b0db5945b88f1c68a44836a49"
+    },
+    {
+     "aspect": "READABILITY",
+     "block": "V3 REPLACEMENT",
+     "element": "READABILITY",
+     "from": "CURRENT",
+     "to": "REPLACED",
+     "guard": "a replacement is detected by relative change - the boot identity differs from the record",
+     "receipt": "the detection record naming the changed identity; work downstream of the change reads SHADOWED until re-derivation",
+     "row_digest": "sha256:86d369aa8a40132d14a2c80d809524063bc1be5f91a477fde5b6223d0a796fbf"
+    },
+    {
+     "aspect": "READABILITY",
+     "block": "V3 REPLACEMENT",
+     "element": "READABILITY",
+     "from": "REPLACED",
+     "to": "CURRENT",
+     "guard": "re-derivation from the restore record replays MATCH",
+     "receipt": "the derivation record; the reborn machine stands as the same logical VM because the record, not the machine, is the continuity",
+     "row_digest": "sha256:113fb90f54ca1b3f9d442ecbaaa48d265eaae8c67f4fb1dec650eb468de11719"
+    }
+   ]
+  },
+  {
+   "aspect": "CROSSING",
+   "initial": "INSIDE",
+   "terminals": [
+    "OUTSIDE",
+    "HELD"
+   ],
+   "rows": [
+    {
+     "aspect": "CROSSING",
+     "block": "V4 BOUNDARY",
+     "element": "CROSSING",
+     "from": "INSIDE",
+     "to": "OUTSIDE",
+     "guard": "governed door (InTr) admits the crossing; requires EXISTENCE=PROVISIONED",
+     "receipt": "PAIR(receipt_out, receipt_in)",
+     "row_digest": "sha256:f23e3d2dab31871c068ceec8a1ccba5e8128203b69dfc7829268dde43d47aebb"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "V4 BOUNDARY",
+     "element": "CROSSING",
+     "from": "INSIDE",
+     "to": "HELD",
+     "guard": "governed door denies the crossing; requires EXISTENCE=PROVISIONED",
+     "receipt": "VARIABLE(segment_after_last_good_receipt)",
+     "row_digest": "sha256:ec8494cad2349753f4b7eb2e3c3f4b2e79044cb3e16d19461ae79a39baa683de"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "V4 BOUNDARY",
+     "element": "CROSSING",
+     "from": "HELD",
+     "to": "OUTSIDE",
+     "guard": "governed door (InTr) admits on re-presentation; requires EXISTENCE=PROVISIONED",
+     "receipt": "PAIR(receipt_out, receipt_in)",
+     "row_digest": "sha256:ec045b224c494f69eb2c3f9be89cd6a12dd1d9c4254fc928d0d433c298767665"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "V4 BOUNDARY",
+     "element": "CROSSING",
+     "from": "HELD",
+     "to": "INSIDE",
+     "guard": "the held crossing is withdrawn by its assertor",
+     "receipt": "the withdrawal record; the segment closes at the last good receipt",
+     "row_digest": "sha256:5d6c86f2fb28f8b20775da309ac9b4919f33f6e6afbbdcf16a578475b65d66a7"
+    }
+   ]
+  },
+  {
+   "aspect": "STANDING",
+   "initial": "UNCLAIMED",
+   "terminals": [
+    "STANDING",
+    "NOT_STANDING"
+   ],
+   "rows": [
+    {
+     "aspect": "STANDING",
+     "block": "V5 STANDING",
+     "element": "STANDING",
+     "from": "UNCLAIMED",
+     "to": "CLAIMED",
+     "guard": "a claim is asserted against the hosted records",
+     "receipt": "the claim record",
+     "row_digest": "sha256:89680a9119612fde81430f779239201daf83d8b1f7b4e50ba67f01149432627b"
+    },
+    {
+     "aspect": "STANDING",
+     "block": "V5 STANDING",
+     "element": "STANDING",
+     "from": "CLAIMED",
+     "to": "STANDING",
+     "guard": "replay(hosted_records) = MATCH - a VM stands only as the records of the acts it hosted stand, and standing survives replacement because it was never the machine's",
+     "receipt": "the replay itself",
+     "row_digest": "sha256:3cb1a0fc9c9d0be5dd7e5f85c3b33e2b7c1853d1957bf975dd89df659ccc8c80"
+    },
+    {
+     "aspect": "STANDING",
+     "block": "V5 STANDING",
+     "element": "STANDING",
+     "from": "CLAIMED",
+     "to": "NOT_STANDING",
+     "guard": "replay(hosted_records) != MATCH",
+     "receipt": "the replay itself, with the break named",
+     "row_digest": "sha256:f54778d48d3ca639a1357ea0c5c96af66b89a5e2be03b474642c69cbeef9c332"
+    }
+   ]
+  }
+ ],
+ "table_digest": "sha256:7cc28a81f9a6cba19c4d9f956d68e7e9dea8dd03e616da8350b1e9292f737d76"
+}
