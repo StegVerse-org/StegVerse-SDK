@@ -1,0 +1,69 @@
+{
+ "demo": "SELF_BUILD_VM_FROM_TT_GEN02",
+ "library_form": "a claim in segment form: an initial state, a final state, and the receipted crossings between them; the replay is the verification",
+ "claim": "The VM stage of the generation discipline: a StegVM generated from the VM transition table alone, combined with the StegNetwork, StegOS, StegBrowser, StegApp, and StegNode from the stages below, the six derived separately and born together at the time of one crossing - and, mid-life, the VM is replaced, reborn from its restore record, and re-derived, with the standings taken before the replacement still standing after it.",
+ "initial_state": {
+  "vm": "ABSENT",
+  "vm_table": "TRANSITION__TABLE__VM__GEN01",
+  "vm_table_digest": "sha256:7cc28a81f9a6cba19c4d9f956d68e7e9dea8dd03e616da8350b1e9292f737d76",
+  "network_table_digest": "sha256:da55f6bc0702024f6dab5ec0b2a410cd8e7fdca0750b7d1a9f72ce50512dac58",
+  "os_table_digest": "sha256:cd6363fc877c83a96c46f5b452366db2719a39ef1373d077e6860194936dcafb",
+  "browser_table_digest": "sha256:d718c1e136a3b4ffadd4f157974b91234b5076bb3c8de1079bf7146ae15b61f9",
+  "app_table_digest": "sha256:7e3d9276b4c203931cd8992a2cafb76adfed87313f3bb98ff49ccbc8e33871ab",
+  "node_table_digest": "sha256:fcd31cd3ceab9c7dcbba1128297605927c86fe766525db3feca0d69fc2363042",
+  "faced_record": "SV-011 proof chain for crossing (SV-011/crossing), 6 entries",
+  "faced_head": "c65b47156918e56a4a6fcbc723be697a854e9f6396251a535693a2b3653c9ef7"
+ },
+ "crossings": [
+  {
+   "run": "COMBINED CROSSING, VM STAGE - regenerated under the GEN 02 cured node generator (2026-12-05), same combined drive as the filed GEN 01 run",
+   "chains": {
+    "node": {
+     "file": "crossings/node_chain.jsonl",
+     "entries": 8,
+     "head": "8d8be7482059685f3e5eb19a2894b71a7093923c106682eb98bb7b1a195f2f33",
+     "file_sha256": "8094304fe7a51d26ba24185b66a5d2e1e587c69f75fe1792f7d7a5dcf0d9f899"
+    },
+    "app": {
+     "file": "crossings/app_chain.jsonl",
+     "entries": 9,
+     "head": "d6dbcfa0ff7f3f8c4758b100636491e6a47fe384d9e5e1abd37920f4a2a73b71",
+     "file_sha256": "73c31d5d54c7b654a719157aae89044e20c462a1f0038afa3fc4ef48a17105c8"
+    },
+    "browser": {
+     "file": "crossings/browser_chain.jsonl",
+     "entries": 9,
+     "head": "72f9268f0db85919e360f7099275e5c54a4769fa1a8b1ebc3be22b03de9ec3f5",
+     "file_sha256": "9310e6ebe0b98baf96123fbc8b990b8468ed859bdf5b110e4fc6dda745e992ed"
+    },
+    "os": {
+     "file": "crossings/os_chain.jsonl",
+     "entries": 8,
+     "head": "35ff47bd5599155fd9280b60d5a8464dff2474379acdb18f3bf4f8f23daf14b4",
+     "file_sha256": "d958717ced36a95675d11a8b2bed327a9da6f1081995aa8a58b91d0e61820f69"
+    },
+    "network": {
+     "file": "crossings/network_chain.jsonl",
+     "entries": 9,
+     "head": "23c061b44855318c9964cc86f3ef9188aceb36ad4042fd856e099ad9690de0d0",
+     "file_sha256": "c7648f7b440fdbba65bd372153fe8c05ad63f92eff79745e2c32c1a355b2d35f"
+    },
+    "vm": {
+     "file": "crossings/vm_chain.jsonl",
+     "entries": 14,
+     "head": "a4d558e54bea8d7da28c3e2f66bfc0936c3ce5dbf8ec2d3560776274f76b107d",
+     "file_sha256": "0c609c975e809486d339eeece684852fc8bb5e44ca54c0207a5ce2ee8903219d"
+    }
+   },
+   "outcome": "one crossing_id on all six chains; six standings by six replays (node by its own chain, app by the faced proof chain, browser by the record it presented, OS by the hosted node record, network by the carried OS record, VM by the hosted network record); then the VM was REPLACED - detected by relative change, downstream SHADOWED - released, reborn from its restore record, and re-derived CURRENT, with its standing intact. The proof chain was read, never written."
+  }
+ ],
+ "final_state": {
+  "all_levels": "released; nothing resident at any level between crossings",
+  "standings": "STANDING at all six levels, each by its own replay basis, the VM's standing surviving its replacement"
+ },
+ "verify": "python3 combined_crossing.py regenerates the combined birth; python3 replay_segment.py verifies the packaged segment AND re-runs the combined birth from the packaged generators, requiring all six regenerated chains byte-identical to the packaged ones (prints VM STAGE REPLAY: MATCH). Standard library only, no network.",
+ "bounds": "VM stage only; cloud and DNS are their own experiments and inherit nothing. Generator authorship bound as in SELF_BUILD_FROM_TT.",
+ "generation": "GEN 02 - the cured generation. GEN 01 (examples/self_build_vm_from_tt) stands as filed; nothing in it was edited.",
+ "generation_note": "The combined package carried the GEN 01-lineage node generator, which minted the node genesis identity from os.urandom. GEN 02 cures the bundled node generator (identity derived: sha256(table digest | birth act), the production StegNode derivation) and extends the replay with regeneration byte-identity gates. Measured at the cure: the regenerated APP chain, BROWSER chain, OS chain, NETWORK chain, and VM chain are all byte-identical to GEN 01's filed chains (app head d6dbcfa0ff7f3f8c4758b100636491e6a47fe384d9e5e1abd37920f4a2a73b71; browser head 72f9268f0db85919e360f7099275e5c54a4769fa1a8b1ebc3be22b03de9ec3f5; OS head 35ff47bd5599155fd9280b60d5a8464dff2474379acdb18f3bf4f8f23daf14b4; network head 23c061b44855318c9964cc86f3ef9188aceb36ad4042fd856e099ad9690de0d0; VM head a4d558e54bea8d7da28c3e2f66bfc0936c3ce5dbf8ec2d3560776274f76b107d) - none of those levels carried the defect; the regenerated NODE chain differs from GEN 01's filed node chain only through the cured genesis identity and its hash cascade (same 8 entries, same trajectory). A second, mechanical fix rides in this generation: GEN 01's combined_crossing.py copied the produced chains into crossings/ without creating the directory - it worked only inside the shipped package, where the directory already exists; GEN 02's driver creates its output directory, so the birth re-runs from a bare copy of the package files."
+}
