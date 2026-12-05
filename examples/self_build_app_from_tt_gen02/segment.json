@@ -1,0 +1,41 @@
+{
+ "demo": "SELF_BUILD_APP_FROM_TT_GEN02",
+ "library_form": "a claim in segment form: an initial state, a final state, and the receipted crossings between them; the replay is the verification",
+ "claim": "The app stage of the generation discipline: a StegApp generated from the APP transition table alone, facing the SV-011 proof chain (SV-011/crossing) read-only; node and app derived separately, combined, and born together at the time of one crossing - the app deriving the Entity's face from the proof chain inside the same act in which the node crosses - and both released at its receipt.",
+ "initial_state": {
+  "app": "ABSENT - no app exists",
+  "app_table": "TRANSITION__TABLE__APP__GEN01",
+  "app_table_digest": "sha256:7e3d9276b4c203931cd8992a2cafb76adfed87313f3bb98ff49ccbc8e33871ab",
+  "node_table": "TRANSITION__TABLE__GEN04",
+  "node_table_digest": "sha256:fcd31cd3ceab9c7dcbba1128297605927c86fe766525db3feca0d69fc2363042",
+  "faced_record": "SV-011 proof chain for crossing (SV-011/crossing), 6 entries",
+  "faced_head": "c65b47156918e56a4a6fcbc723be697a854e9f6396251a535693a2b3653c9ef7"
+ },
+ "crossings": [
+  {
+   "run": "COMBINED CROSSING, APP STAGE - regenerated under the GEN 02 cured node generator (2026-12-05), same combined drive as the filed GEN 01 run",
+   "node_chain": {
+    "file": "crossings/node_chain.jsonl",
+    "entries": 8,
+    "head": "359f339722cde7433edcd0f38ad5ca6da79fcc83e86f0cb3a8b5821fd46c5c99",
+    "file_sha256": "344cf8b383a66ad1e9fe5951bb189a4a23437d81a792903379f1d4010e9dfee8"
+   },
+   "app_chain": {
+    "file": "crossings/app_chain.jsonl",
+    "entries": 9,
+    "head": "92324b62a86bf09b6bea2efe122c2335f886e134c2d87336fa5b702c601114f3",
+    "file_sha256": "3dfdad5f3241c2972e905098b8123c011f8d90790e172d7aefae0ff45ba8ab45"
+   },
+   "outcome": "app invoked bound to the faced chain (head cited at invocation); derived face = the founding segment (6 acts, replay MATCH); one combined crossing (a single crossing_id on both chains) in which the app submitted and the node crossed; both standings reached by replay; both released. The faced proof chain was read, never written."
+  }
+ ],
+ "final_state": {
+  "node": "released (EXISTENCE ABSENT), STANDING reached by replay",
+  "app": "released (EXISTENCE ABSENT), STANDING reached by the faced record's replay",
+  "between_crossings": "nothing resident at either level; the derivations and the chains stand"
+ },
+ "verify": "python3 combined_crossing.py regenerates the combined birth; python3 replay_segment.py verifies the packaged segment AND re-runs the combined birth from the packaged generators, requiring both regenerated chains byte-identical to the packaged ones (prints APP STAGE REPLAY: MATCH). Standard library only, no network.",
+ "bounds": "App stage only; the browser, OS, network, VM, cloud, and DNS stages are their own experiments and inherit nothing from this segment. The app faced a packaged copy of the proof chain (head-verified at invocation); the live repo is SV-011/crossing. Generator authorship bound stands as in SELF_BUILD_FROM_TT.",
+ "generation": "GEN 02 - the cured generation. GEN 01 (examples/self_build_app_from_tt) stands as filed; nothing in it was edited.",
+ "generation_note": "The combined package carried the GEN 01-lineage node generator, which minted the node genesis identity from os.urandom. GEN 02 cures the bundled node generator (identity derived: sha256(table digest | birth act), the production StegNode derivation) and extends the replay with regeneration byte-identity gates. Measured at the cure: the regenerated APP chain is byte-identical to GEN 01's filed app chain (head 92324b62a86bf09b6bea2efe122c2335f886e134c2d87336fa5b702c601114f3) - the app level never carried the defect; the regenerated NODE chain differs from GEN 01's filed node chain only through the cured genesis identity and its hash cascade (same 8 entries, same trajectory). A second, mechanical fix rides in this generation: GEN 01's combined_crossing.py copied the produced chains into crossings/ without creating the directory - it worked only inside the shipped package, where the directory already exists; GEN 02's driver creates its output directory, so the birth re-runs from a bare copy of the package files."
+}

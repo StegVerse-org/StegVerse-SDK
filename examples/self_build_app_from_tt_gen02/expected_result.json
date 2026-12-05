@@ -1,0 +1,13 @@
+{
+ "expected": "APP STAGE REPLAY: MATCH",
+ "checks": [
+  "faced proof chain replays",
+  "both chains replay",
+  "both trajectories are table rows ending STANDING",
+  "app bound to faced head at invocation",
+  "one combined crossing_id links both chains",
+  "combined birth re-runs clean from the packaged generators",
+  "regenerated node_chain byte-identical to packaged chain",
+  "regenerated app_chain byte-identical to packaged chain"
+ ]
+}
