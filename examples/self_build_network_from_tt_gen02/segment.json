@@ -1,0 +1,82 @@
+{
+ "demo": "SELF_BUILD_NETWORK_FROM_TT_GEN02",
+ "library_form": "a claim in segment form: an initial state, a final state, and the receipted crossings between them; the replay is the verification",
+ "claim": "The network stage of the generation discipline: a StegNetwork generated from the NETWORK transition table alone, combined with the StegOS, StegBrowser, StegApp, and StegNode from the stages below, the five derived separately and born together at the time of one crossing - the network linking for the act, localizing a degradation mid-act, and carrying the crossing - and all five released at the crossing's receipt.",
+ "initial_state": {
+  "network": "ABSENT",
+  "network_table": "TRANSITION__TABLE__NETWORK__GEN01",
+  "network_table_digest": "sha256:da55f6bc0702024f6dab5ec0b2a410cd8e7fdca0750b7d1a9f72ce50512dac58",
+  "os_table_digest": "sha256:cd6363fc877c83a96c46f5b452366db2719a39ef1373d077e6860194936dcafb",
+  "browser_table_digest": "sha256:d718c1e136a3b4ffadd4f157974b91234b5076bb3c8de1079bf7146ae15b61f9",
+  "app_table_digest": "sha256:7e3d9276b4c203931cd8992a2cafb76adfed87313f3bb98ff49ccbc8e33871ab",
+  "node_table_digest": "sha256:fcd31cd3ceab9c7dcbba1128297605927c86fe766525db3feca0d69fc2363042",
+  "faced_record": "SV-011 proof chain for crossing (SV-011/crossing), 6 entries",
+  "faced_head": "c65b47156918e56a4a6fcbc723be697a854e9f6396251a535693a2b3653c9ef7"
+ },
+ "crossings": [
+  {
+   "run": "COMBINED CROSSING, NETWORK STAGE (2026-12-05)",
+   "chains": {
+    "node": {
+     "file": "crossings/node_chain.jsonl",
+     "entries": 8,
+     "head": "7a758922a57862f89bf7edbbf7e382ccc4fb4c8ed84a444eaeccd76a90685a34",
+     "file_sha256": "cf09364471445b87eb17ab6c72eacbcd4110224b2442d2c01038a9aec1e193e1"
+    },
+    "app": {
+     "file": "crossings/app_chain.jsonl",
+     "entries": 9,
+     "head": "db428b0cc9de87ca97944c3e3fcf4b2c3997c646f544bcd105a4227eacdf60fe",
+     "file_sha256": "342400bf7624fe47df8fe94986ff9203bfd64ea2dcee484600f1997cbc5579ad"
+    },
+    "browser": {
+     "file": "crossings/browser_chain.jsonl",
+     "entries": 9,
+     "head": "b71d5e34c57b101d0a570619413612ef093009c1fcc109f5902c974b1ebc1748",
+     "file_sha256": "7ebcf942045e7b140def0f3ad875b3cd27e030891adbf5defa6d4576ace499d1"
+    },
+    "os": {
+     "file": "crossings/os_chain.jsonl",
+     "entries": 8,
+     "head": "446a6766b4f08477d5776a28dc1c33de4dbbd67225e1a25478c2a0dcefc35fc0",
+     "file_sha256": "cee6e49038f4b0f607c174883eecedb2224736e5901b55cfbafacc9419a8be20"
+    },
+    "network": {
+     "file": "crossings/network_chain.jsonl",
+     "entries": 11,
+     "head": "2915deb1fc992ab1737d851d0061cbf66614794eecd0de40b59ee82e873603fe",
+     "file_sha256": "b83ad2f0da818da42b553916d6beedec07205a657f50d72712827e08e55c7309"
+    }
+   },
+   "outcome": "one crossing_id on all five chains; mid-act the network localized a loss on a named segment (downstream SHADOWED) and the path returned to CURRENT by re-derivation before transit; five standings by five replays - node by its own chain, app by the faced proof chain, browser by the record it presented, OS by the hosted node record, network by the carried OS record; the network unlinked last. The proof chain was read, never written."
+  }
+ ],
+ "final_state": {
+  "all_levels": "released; nothing resident at any level between crossings",
+  "standings": "STANDING at all five levels, each by its own replay basis"
+ },
+ "verify": "python3 -I -B replay_segment.py; verifies pinned node identity and regenerates five chains in a fresh temporary directory, requiring byte identity. Author candidate, not independent acceptance.",
+ "bounds": "Network stage only; VM, cloud, and DNS are their own experiments and inherit nothing. Generator authorship bound as in SELF_BUILD_FROM_TT.",
+ "generation": "GEN02 identity-mint cure candidate",
+ "predecessor": {
+  "repo": "StegVerse-org/StegVerse-SDK",
+  "commit": "b5dda1d8fe62baf97c9d14999a96a151a749b3f4",
+  "path": "examples/self_build_network_from_tt",
+  "GEN01_preserved": true
+ },
+ "cure": {
+  "identity_derivation": "sha256(node table_digest | birth act)",
+  "byte_equal_to_GEN01": {
+   "node": false,
+   "app": true,
+   "browser": true,
+   "os": true,
+   "network": true
+  },
+  "regeneration_gates": 6,
+  "explicit_identity_gate": true,
+  "bare_copy_crossings_directory_created": true,
+  "production_adoption": false,
+  "native_authority": "NONE"
+ }
+}
