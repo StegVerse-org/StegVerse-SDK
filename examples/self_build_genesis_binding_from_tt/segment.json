@@ -1,0 +1,70 @@
+{
+ "segment": "GENESIS BINDING PROOF GEN 01 — one genesis, bifurcated and bound (the seed rule)",
+ "parent_item": "QUEUE__WORK__COMPANY__KV__CAPABILITY__PROOFS__01 (cure generation following the W-3 Assistant proof; the principal's correction, 2026-12-05)",
+ "claim": "components built with a KV build are not born independently: one genesis receipt bifurcates, each branch chain begins from that same genesis, and a bifurcation receipt binds each branch to it; a branch's standing is its replay MATCH plus the binding check against the shared genesis, never its internal replay alone",
+ "table_digest": "sha256:a7a1c370104d8099c217fce4f6d7c5715a148b44e77761b106a117100ce84d33",
+ "initial_state": {
+  "entries": 0,
+  "chain_head": "GENESIS"
+ },
+ "crossings": {
+  "genesis_digest": "aa667b6946f3db6fe37e46bf2ced7b4f77de8be10282affc65f0cba094828d24",
+  "kv_trunk": {
+   "file": "crossings/kv_chain.jsonl",
+   "entries": 6,
+   "head": "1801bb4e14baecf7df0f91340103448f8b3b553eb8d5e6cf11221255eede5a1d",
+   "file_sha256": "e11497676fca98a114a65989855acd9142214b10a7227a4fe6d4aebc83171c6e"
+  },
+  "assistant_branch": {
+   "file": "crossings/assistant_chain.jsonl",
+   "entries": 13,
+   "head": "66440e54a559e4a9e9dc34cae78f98b64b8f916b7fd50f634a14411c5884364f",
+   "file_sha256": "b1d48bbb278ddefac63635394f3cb294607a5ea72dadd344a56ad20a00f4266f",
+   "first_prev": "aa667b6946f3db6fe37e46bf2ced7b4f77de8be10282affc65f0cba094828d24",
+   "root": "ba4196a15c4833b3f97c9ea37e197f27c159dffbc8b2a110e6366c548bb0a17a",
+   "identity": "7ee6543b5f81f27d374912315a3ab4999b0f30d12da02c55c3dbb36d9ee4067f"
+  },
+  "node_branch": {
+   "file": "crossings/node_chain.jsonl",
+   "entries": 3,
+   "head": "389c3a1e2fce70b5ce61be3212f2a50f642b920f7f9087b531b4bc7a797fdfe3",
+   "file_sha256": "c51e3c445683f96d79c270947cd0c1a0260a6892b9823744e0e38c0430638506",
+   "first_prev": "aa667b6946f3db6fe37e46bf2ced7b4f77de8be10282affc65f0cba094828d24",
+   "root": "8f539a918a6272e9e2c66ce3e0d59d3ebbb2b02af4b98d8ba7a906c9054177c5",
+   "identity": "0e00f2abf9bcf86f78f00186c9be27ca922b92ca32320c313d159141d4e5d6be"
+  }
+ },
+ "w3_rundown_from_bound_branch": {
+  "head_seq": 13,
+  "items": 10,
+  "categories": {
+   "report": 3,
+   "blocked": 3,
+   "work": 4
+  },
+  "rundown_sha256": "d870a34f8f04d0ab25a948d7eae25b6cf536bdf8a128b469fcfc8426e546c0b7",
+  "deriver": "w3/derive_rundown.py, byte-identical to ~/workspace/assistant-proof/derive_rundown.py (sha256 d5e16bc18e94a1dcab626efdaafdaeb38e6447c82d6426ce24c2f6074f34363c)"
+ },
+ "tamper_controls": {
+  "foreign_branch": {
+   "construction": "the same Assistant acts rooted in a different genesis (foreign-kv)",
+   "internal_replay": "MATCH",
+   "binding": "FAIL",
+   "failed_predicate": "GENESIS_MISMATCH"
+  },
+  "mutated_bifurcation_receipt": {
+   "mutated": "branch_root of the NODE bifurcation receipt on a copy of the trunk",
+   "trunk_replay": "NON_MATCH",
+   "binding_recompute": "FAIL (BIFURCATION_RECOMPUTE)"
+  }
+ },
+ "final_state": {
+  "kv_entries": 6,
+  "kv_head": "1801bb4e14baecf7df0f91340103448f8b3b553eb8d5e6cf11221255eede5a1d",
+  "assistant_entries": 13,
+  "assistant_head": "66440e54a559e4a9e9dc34cae78f98b64b8f916b7fd50f634a14411c5884364f",
+  "node_entries": 3,
+  "node_head": "389c3a1e2fce70b5ce61be3212f2a50f642b920f7f9087b531b4bc7a797fdfe3"
+ },
+ "verdict": "GENESIS BINDING REPLAY: MATCH"
+}
