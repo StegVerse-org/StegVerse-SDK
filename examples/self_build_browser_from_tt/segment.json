@@ -1,0 +1,46 @@
+{
+ "demo": "SELF_BUILD_BROWSER_FROM_TT",
+ "library_form": "a claim in segment form: an initial state, a final state, and the receipted crossings between them; the replay is the verification",
+ "claim": "The browser stage of the generation discipline: a StegBrowser generated from the BROWSER transition table alone, combined with a StegApp (APP GEN 01) and a StegNode (GEN 04), the three derived separately and born together at the time of one crossing - the browser presenting what the app derives from the SV-011 proof chain - and all three released at the crossing's receipt.",
+ "initial_state": {
+  "browser": "ABSENT",
+  "browser_table": "TRANSITION__TABLE__BROWSER__GEN01",
+  "browser_table_digest": "sha256:d718c1e136a3b4ffadd4f157974b91234b5076bb3c8de1079bf7146ae15b61f9",
+  "app_table_digest": "sha256:7e3d9276b4c203931cd8992a2cafb76adfed87313f3bb98ff49ccbc8e33871ab",
+  "node_table_digest": "sha256:fcd31cd3ceab9c7dcbba1128297605927c86fe766525db3feca0d69fc2363042",
+  "faced_record": "SV-011 proof chain for crossing (SV-011/crossing), 6 entries",
+  "faced_head": "c65b47156918e56a4a6fcbc723be697a854e9f6396251a535693a2b3653c9ef7"
+ },
+ "crossings": [
+  {
+   "run": "COMBINED CROSSING, BROWSER STAGE (2026-12-05)",
+   "chains": {
+    "node": {
+     "file": "crossings/node_chain.jsonl",
+     "entries": 8,
+     "head": "0478c85ddff9063dde619a9596c64f2784aef176a6612fcc70f203e4a36bb5ba",
+     "file_sha256": "93e0db5577ffb070fc2f2bfd66cd3ed26beb16f813ae78c6f289b7bdb66fa99c"
+    },
+    "app": {
+     "file": "crossings/app_chain.jsonl",
+     "entries": 9,
+     "head": "18f587639da4b9a8efa41e1ee3f5d76c366ef1b8b20eb41b4e93d607fd1b91af",
+     "file_sha256": "49eb6464209dc325bd61829f5d24100faa28723e0dc28f0da3612c825717697e"
+    },
+    "browser": {
+     "file": "crossings/browser_chain.jsonl",
+     "entries": 9,
+     "head": "56bf840da2e53e694033591b3cee0538f877c766d3ca7320cc41f579810dd788",
+     "file_sha256": "fccf4519303e963de391c99e34d3bde41032f94a9163c3cb88b8e40a57a51b2e"
+    }
+   },
+   "outcome": "one crossing_id on all three chains; the browser opened bound to the app chain and presented it (replay MATCH); standings reached by replay - the node's by its own chain, the app's by the faced proof chain, the browser's by the record it presented; all three released. The proof chain was read, never written."
+  }
+ ],
+ "final_state": {
+  "all_levels": "released; nothing resident at any level between crossings",
+  "standings": "STANDING at all three levels, each by its own replay basis"
+ },
+ "verify": "python3 combined_crossing.py regenerates the combined birth; python3 replay_segment.py verifies the packaged segment (prints BROWSER STAGE REPLAY: MATCH). Standard library only, no network.",
+ "bounds": "Browser stage only; OS, network, VM, cloud, and DNS are their own experiments and inherit nothing. Generator authorship bound as in SELF_BUILD_FROM_TT."
+}
