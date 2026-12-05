@@ -1,0 +1,58 @@
+{
+ "segment": "ASSISTANT STAGE PROOF GEN 01 — the rundown as a derivation (W-3)",
+ "parent_item": "QUEUE__WORK__COMPANY__KV__CAPABILITY__PROOFS__01, W-3",
+ "claim": "the Assistant's rundown is a derivation from its receipt chain at query time, not a stored state: recomputed from the chain alone, it equals the rundown the surface presents, at every checkpoint in the chain's growth",
+ "table_digest": "sha256:29470dc9dd5a328f889d76a926e1403370cbfd7e452e237e1b8743c23fab08bd",
+ "initial_state": {
+  "entries": 0,
+  "chain_head": "GENESIS"
+ },
+ "checkpoints": [
+  {
+   "name": "genesis",
+   "upto": 0,
+   "since_seq": 0,
+   "chain_head": "GENESIS",
+   "surface_rundown_sha256": "31bbd34078b265eeb9a0d1fd611390e6fe00a15bb6e5a5a9ddb24ec566af26a5",
+   "blind_rundown_sha256": "31bbd34078b265eeb9a0d1fd611390e6fe00a15bb6e5a5a9ddb24ec566af26a5",
+   "byte_identical": true
+  },
+  {
+   "name": "mid-chain",
+   "upto": 5,
+   "since_seq": 0,
+   "chain_head": "43ff3ee39a9beaf44e1c1af074e5f53a4e9eac76c6c3df1b70d424b2b7c43240",
+   "surface_rundown_sha256": "0f72534abb0c48d3dd0a2bc0699eed4554a881486d55dd51175aa2c1ead0cf1e",
+   "blind_rundown_sha256": "0f72534abb0c48d3dd0a2bc0699eed4554a881486d55dd51175aa2c1ead0cf1e",
+   "byte_identical": true
+  },
+  {
+   "name": "full-chain",
+   "upto": 10,
+   "since_seq": 0,
+   "chain_head": "18c02fc14f3f912bed48ba0cb41d16d11cf978d2eec5e274f4d893a387c30215",
+   "surface_rundown_sha256": "3eba404f9c067dc42edca8d5e69d39dbbcdd0dce46b95a2f9535b5e1af4a93a8",
+   "blind_rundown_sha256": "3eba404f9c067dc42edca8d5e69d39dbbcdd0dce46b95a2f9535b5e1af4a93a8",
+   "byte_identical": true
+  },
+  {
+   "name": "after-growth",
+   "upto": 13,
+   "since_seq": 10,
+   "chain_head": "5f24008cbbdd650f29875c8aa477ddc09316cf9e12ae08dfa306b406f5109176",
+   "surface_rundown_sha256": "ed5050499050ad3afaf17159f6dffbc1459eb0b8e9313fd934daccfc8d4172b1",
+   "blind_rundown_sha256": "ed5050499050ad3afaf17159f6dffbc1459eb0b8e9313fd934daccfc8d4172b1",
+   "byte_identical": true
+  }
+ ],
+ "tamper_controls": {
+  "mutated": "payload.summary of seq 2 (assistant receipt ORD-1)",
+  "chain_replay": "NON_MATCH",
+  "rederived_rundown_diverges": true
+ },
+ "final_state": {
+  "entries": 13,
+  "chain_head": "5f24008cbbdd650f29875c8aa477ddc09316cf9e12ae08dfa306b406f5109176"
+ },
+ "verdict": "ASSISTANT STAGE REPLAY: MATCH"
+}
