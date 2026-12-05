@@ -1,0 +1,4 @@
+{"hash":"65691d5c812f27b6f10a7979d9f026a717d2a7b40a71dfd54e95ef2adfd83388","payload":{"kind":"KV_SPIN","kv":"FixtureKV","template":"agent-plan"},"prev":"GENESIS","seq":1}
+{"hash":"f082985c1b6249958f3db01d4eff4d9aefe948b1351ef89321cf1ed2872a5df6","payload":{"act":"intake received","kind":"ACT_RECORDED","kv":"FixtureKV"},"prev":"65691d5c812f27b6f10a7979d9f026a717d2a7b40a71dfd54e95ef2adfd83388","seq":2}
+{"hash":"75557a64d908ee3f68dad2225c7c6b5e5e6dbaba6f2de9edc4fae264e2668a73","payload":{"act":"projection issued","kind":"ACT_RECORDED","kv":"FixtureKV"},"prev":"f082985c1b6249958f3db01d4eff4d9aefe948b1351ef89321cf1ed2872a5df6","seq":3}
+{"hash":"6336770cee5e0fe44be143966fcbe508904e7734dc48e5a928b6f6210cb16c82","payload":{"act":"escrow opened","kind":"ACT_RECORDED","kv":"FixtureKV"},"prev":"75557a64d908ee3f68dad2225c7c6b5e5e6dbaba6f2de9edc4fae264e2668a73","seq":4}

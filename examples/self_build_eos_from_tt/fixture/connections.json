@@ -1,0 +1,10 @@
+{
+ "user": "fixture-user",
+ "connected": [
+  "FixtureKV"
+ ],
+ "known": [
+  "FixtureKV",
+  "OtherKV"
+ ]
+}

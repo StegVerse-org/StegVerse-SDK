@@ -1,0 +1,26 @@
+{
+ "matters": [
+  {
+   "matter": "M1",
+   "question": "What is the ratified price of the standalone anchor?",
+   "state": "DETERMINED"
+  },
+  {
+   "matter": "M2",
+   "question": "Which rail carries the anchor tier, and in what asset?",
+   "state": "DETERMINED"
+  },
+  {
+   "matter": "M3",
+   "question": "Should the witness be priced?",
+   "state": "OPEN"
+  },
+  {
+   "matter": "MATTER-7F6EB8EF",
+   "question": "What registry generation will stand at year end?",
+   "state": "OPEN"
+  }
+ ],
+ "open": 2,
+ "determined": 2
+}
