@@ -1,0 +1,48 @@
+{
+ "demo": "SELF_BUILD_BROWSER_FROM_TT_GEN02",
+ "library_form": "a claim in segment form: an initial state, a final state, and the receipted crossings between them; the replay is the verification",
+ "claim": "The browser stage of the generation discipline: a StegBrowser generated from the BROWSER transition table alone, combined with a StegApp (APP GEN 01) and a StegNode (GEN 04), the three derived separately and born together at the time of one crossing - the browser presenting what the app derives from the SV-011 proof chain - and all three released at the crossing's receipt.",
+ "initial_state": {
+  "browser": "ABSENT",
+  "browser_table": "TRANSITION__TABLE__BROWSER__GEN01",
+  "browser_table_digest": "sha256:d718c1e136a3b4ffadd4f157974b91234b5076bb3c8de1079bf7146ae15b61f9",
+  "app_table_digest": "sha256:7e3d9276b4c203931cd8992a2cafb76adfed87313f3bb98ff49ccbc8e33871ab",
+  "node_table_digest": "sha256:fcd31cd3ceab9c7dcbba1128297605927c86fe766525db3feca0d69fc2363042",
+  "faced_record": "SV-011 proof chain for crossing (SV-011/crossing), 6 entries",
+  "faced_head": "c65b47156918e56a4a6fcbc723be697a854e9f6396251a535693a2b3653c9ef7"
+ },
+ "crossings": [
+  {
+   "run": "COMBINED CROSSING, BROWSER STAGE - regenerated under the GEN 02 cured node generator (2026-12-05), same combined drive as the filed GEN 01 run",
+   "chains": {
+    "node": {
+     "file": "crossings/node_chain.jsonl",
+     "entries": 8,
+     "head": "4af1ccf7a354d752fe425603290a0f88fa44982fd9f28cfd94ac5b755ab7e178",
+     "file_sha256": "875a2bbc814888192bf99914daec168c10b6d9c2418af567335e71c8037c8cac"
+    },
+    "app": {
+     "file": "crossings/app_chain.jsonl",
+     "entries": 9,
+     "head": "18f587639da4b9a8efa41e1ee3f5d76c366ef1b8b20eb41b4e93d607fd1b91af",
+     "file_sha256": "49eb6464209dc325bd61829f5d24100faa28723e0dc28f0da3612c825717697e"
+    },
+    "browser": {
+     "file": "crossings/browser_chain.jsonl",
+     "entries": 9,
+     "head": "56bf840da2e53e694033591b3cee0538f877c766d3ca7320cc41f579810dd788",
+     "file_sha256": "fccf4519303e963de391c99e34d3bde41032f94a9163c3cb88b8e40a57a51b2e"
+    }
+   },
+   "outcome": "one crossing_id on all three chains; the browser opened bound to the app chain and presented it (replay MATCH); standings reached by replay - the node's by its own chain, the app's by the faced proof chain, the browser's by the record it presented; all three released. The proof chain was read, never written."
+  }
+ ],
+ "final_state": {
+  "all_levels": "released; nothing resident at any level between crossings",
+  "standings": "STANDING at all three levels, each by its own replay basis"
+ },
+ "verify": "python3 combined_crossing.py regenerates the combined birth; python3 replay_segment.py verifies the packaged segment AND re-runs the combined birth from the packaged generators, requiring all three regenerated chains byte-identical to the packaged ones (prints BROWSER STAGE REPLAY: MATCH). Standard library only, no network.",
+ "bounds": "Browser stage only; OS, network, VM, cloud, and DNS are their own experiments and inherit nothing from this segment. The browser faced a packaged copy of the proof chain (head-verified); the live repo is SV-011/crossing. Generator authorship bound as in SELF_BUILD_FROM_TT.",
+ "generation": "GEN 02 - the cured generation. GEN 01 (examples/self_build_browser_from_tt) stands as filed; nothing in it was edited.",
+ "generation_note": "The combined package carried the GEN 01-lineage node generator, which minted the node genesis identity from os.urandom. GEN 02 cures the bundled node generator (identity derived: sha256(table digest | birth act), the production StegNode derivation) and extends the replay with regeneration byte-identity gates. Measured at the cure: the regenerated APP chain and the regenerated BROWSER chain are both byte-identical to GEN 01's filed chains (app head 18f587639da4b9a8efa41e1ee3f5d76c366ef1b8b20eb41b4e93d607fd1b91af; browser head 56bf840da2e53e694033591b3cee0538f877c766d3ca7320cc41f579810dd788) - neither level carried the defect; the regenerated NODE chain differs from GEN 01's filed node chain only through the cured genesis identity and its hash cascade (same 8 entries, same trajectory). A second, mechanical fix rides in this generation: GEN 01's combined_crossing.py copied the produced chains into crossings/ without creating the directory - it worked only inside the shipped package, where the directory already exists; GEN 02's driver creates its output directory, so the birth re-runs from a bare copy of the package files."
+}
