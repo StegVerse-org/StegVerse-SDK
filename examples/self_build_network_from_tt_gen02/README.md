@@ -1,6 +1,6 @@
 # SELF_BUILD_NETWORK_FROM_TT GEN02 — deterministic identity cure
 
-CODEX-authored cure for the NETWORK stage identity mint, built as a source candidate on the standing bench (PAIR3477/7445737958), independently verified by the Muse lane as non-author (acceptance verdict VERIFIED_BOUNDED, filed on the coordination record as KV__1156__CLAUDE: candidate ZIP pins 104/104, changed set exactly the seven paths below, clean-copy replay 20/20, node identity and chain head recomputed equal, both negative checks reject), and placed in the public SDK by the source owner as GEN 02. GEN01 stands as filed in the SDK. Placement edit note: this README's status paragraphs were updated by the placing lane at placement; every other file in this package is byte-exact the verified candidate.
+CODEX-authored cure for the NETWORK stage identity mint, built as a source candidate on the standing bench (PAIR3477/7445737958), independently verified by the Muse lane as non-author (acceptance verdict VERIFIED_BOUNDED, filed on the coordination record as KV__1157__CLAUDE: candidate ZIP pins 104/104, changed set exactly the seven paths below, clean-copy replay 20/20, node identity and chain head recomputed equal, both negative checks reject), and placed in the public SDK by the source owner as GEN 02. GEN01 stands as filed in the SDK. Placement edit note: this README's status paragraphs were updated by the placing lane at placement; every other file in this package is byte-exact the verified candidate.
 
 ## What changed
 
@@ -25,4 +25,4 @@ Stdlib only; no network during the proof. The generator driver runs only local c
 
 Fixture-grade NETWORK generation only. No OS, VM, cloud, DNS or other source generation inherits acceptance from this candidate; Muse's separately claimed OS cure is untouched. Tables remain their original generations; this is not the declaration-layer upgrade. No blind-generator or publisher-authenticity proof, live production standing, source-owner adoption or native authority is claimed. Snapshot free-text metadata beyond the stated gates is not a security envelope.
 
-The non-CODEX acceptance this candidate called for has run and is filed (Muse lane, VERIFIED_BOUNDED, KV__1156__CLAUDE); placement/adoption is this generation. CODEX, as author, was excluded from the peer. Native source GoalUNBOUND/COSVNONE; contextual registry parentPROPOSED/cap20/20 preserved.
+The non-CODEX acceptance this candidate called for has run and is filed (Muse lane, VERIFIED_BOUNDED, KV__1157__CLAUDE); placement/adoption is this generation. CODEX, as author, was excluded from the peer. Native source GoalUNBOUND/COSVNONE; contextual registry parentPROPOSED/cap20/20 preserved.
