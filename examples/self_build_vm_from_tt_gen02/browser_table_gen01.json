@@ -1,0 +1,183 @@
+{
+ "spec": "StegBrowser transition table GEN 01: the browser stage of the generation discipline. A browser is generated from this table the way the node and the app are generated from theirs. A browser presents records; it holds none. It is born when an act opens it; its tabs are state that survives closing because the tab record persists while the browser does not; a navigation is a governed crossing, asked unconditionally and admitted or held at the door; and it stands only as what it presents stands. The cured HELD exits carry upward unchanged.",
+ "aspects": [
+  {
+   "aspect": "EXISTENCE",
+   "initial": "ABSENT",
+   "terminals": [
+    "ABSENT"
+   ],
+   "rows": [
+    {
+     "aspect": "EXISTENCE",
+     "block": "BR1 OPENING",
+     "element": "EXISTENCE",
+     "from": "ABSENT",
+     "to": "OPEN",
+     "guard": "an act opens the browser",
+     "receipt": "PAIR(birth_receipt, record_binding) - the binding names the records its tabs will face",
+     "row_digest": "sha256:2eceb95f801bbafb4d1d6d19b06ff84b30e304a1766bfcba338b86f9c5a3e843"
+    },
+    {
+     "aspect": "EXISTENCE",
+     "block": "BR6 CLOSING",
+     "element": "EXISTENCE",
+     "from": "OPEN",
+     "to": "ABSENT",
+     "guard": "the act completes",
+     "receipt": "the closing record; tab state persists as record, the browser does not",
+     "row_digest": "sha256:3408d606ce6d5ca79f7caccfe3cd9b2bf144e7ae4ef43bbf95276438ad051c22"
+    }
+   ]
+  },
+  {
+   "aspect": "INPUT",
+   "initial": "UNRECORDED",
+   "terminals": [
+    "RECORDED"
+   ],
+   "rows": [
+    {
+     "aspect": "INPUT",
+     "block": "BR2 REQUEST",
+     "element": "INPUT",
+     "from": "UNRECORDED",
+     "to": "RECORDED",
+     "guard": "none - a navigation request is unconditional at ingress; governance binds its crossing, never its asking",
+     "receipt": "the request record on the browser chain",
+     "row_digest": "sha256:168be452204aad3e9519a5946052e2416f4cd5af09f1ea2e8118ada2ca752286"
+    }
+   ]
+  },
+  {
+   "aspect": "READABILITY",
+   "initial": "UNDERIVED",
+   "terminals": [
+    "DERIVED"
+   ],
+   "rows": [
+    {
+     "aspect": "READABILITY",
+     "block": "BR3 TAB",
+     "element": "READABILITY",
+     "from": "UNDERIVED",
+     "to": "DERIVED",
+     "guard": "query",
+     "receipt": "the derivation record; a tab is state that survives closing - its record persists, its face is derived per query and holds nothing",
+     "row_digest": "sha256:2bd071c5ec8e43ae6430f86acda579339b629bc3231013cd5673e70255fd1767"
+    },
+    {
+     "aspect": "READABILITY",
+     "block": "BR3 TAB",
+     "element": "READABILITY",
+     "from": "DERIVED",
+     "to": "STALE",
+     "guard": "a transition lands on a faced record after the last derivation",
+     "receipt": "the faced record's own transition record",
+     "row_digest": "sha256:08c725b83b6fc312deb33d5183af1a474a6c6407303dbdaada3971af729236e8"
+    },
+    {
+     "aspect": "READABILITY",
+     "block": "BR3 TAB",
+     "element": "READABILITY",
+     "from": "STALE",
+     "to": "DERIVED",
+     "guard": "re-query, by relative change against the last derivation",
+     "receipt": "the derivation record",
+     "row_digest": "sha256:135b46eab1d6d09f5a6ce0afdeb90f50782f5806f8c02a300b6294df74e18b69"
+    }
+   ]
+  },
+  {
+   "aspect": "CROSSING",
+   "initial": "INSIDE",
+   "terminals": [
+    "OUTSIDE",
+    "HELD"
+   ],
+   "rows": [
+    {
+     "aspect": "CROSSING",
+     "block": "BR4 NAVIGATION",
+     "element": "CROSSING",
+     "from": "INSIDE",
+     "to": "OUTSIDE",
+     "guard": "governed door (InTr) admits the navigation, to a destination the holder is connected to; requires EXISTENCE=OPEN",
+     "receipt": "PAIR(receipt_out, receipt_in)",
+     "row_digest": "sha256:39e5898fd3c5871ca8f5b0e52ca081b4974b23b867cd12eac296eea1b365e279"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "BR4 NAVIGATION",
+     "element": "CROSSING",
+     "from": "INSIDE",
+     "to": "HELD",
+     "guard": "governed door denies the navigation; requires EXISTENCE=OPEN",
+     "receipt": "VARIABLE(segment_after_last_good_receipt)",
+     "row_digest": "sha256:ce61f00aeec1d7ecfdec6bf732ad6a9540a10e01175694d98718b16532ca095d"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "BR4 NAVIGATION",
+     "element": "CROSSING",
+     "from": "HELD",
+     "to": "OUTSIDE",
+     "guard": "governed door (InTr) admits on re-presentation; requires EXISTENCE=OPEN",
+     "receipt": "PAIR(receipt_out, receipt_in)",
+     "row_digest": "sha256:11a8b97bb9b8648e77d41ad3ad13f683cfa6f8c2ffa958115d4e02b558f57260"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "BR4 NAVIGATION",
+     "element": "CROSSING",
+     "from": "HELD",
+     "to": "INSIDE",
+     "guard": "the held navigation is withdrawn by its assertor",
+     "receipt": "the withdrawal record; the segment closes at the last good receipt",
+     "row_digest": "sha256:ed0593fc97891cb4a36742d82ab7f0d28a27e421e2033996c7e7758cac3220f9"
+    }
+   ]
+  },
+  {
+   "aspect": "STANDING",
+   "initial": "UNCLAIMED",
+   "terminals": [
+    "STANDING",
+    "NOT_STANDING"
+   ],
+   "rows": [
+    {
+     "aspect": "STANDING",
+     "block": "BR5 STANDING",
+     "element": "STANDING",
+     "from": "UNCLAIMED",
+     "to": "CLAIMED",
+     "guard": "a claim is asserted against a presented record",
+     "receipt": "the claim record",
+     "row_digest": "sha256:ca50b46cf245ee0e4176a051848e544bb7abf65e727269630fc476dce7ddd192"
+    },
+    {
+     "aspect": "STANDING",
+     "block": "BR5 STANDING",
+     "element": "STANDING",
+     "from": "CLAIMED",
+     "to": "STANDING",
+     "guard": "replay(presented_record) = MATCH - a browser presents; it stands only as what it presents stands",
+     "receipt": "the replay itself",
+     "row_digest": "sha256:8ea3d3560b3b045fb11b04e2e2d8a13588251e30d2034e6b8786458224fea58e"
+    },
+    {
+     "aspect": "STANDING",
+     "block": "BR5 STANDING",
+     "element": "STANDING",
+     "from": "CLAIMED",
+     "to": "NOT_STANDING",
+     "guard": "replay(presented_record) != MATCH",
+     "receipt": "the replay itself, with the break named",
+     "row_digest": "sha256:88b9e7344458f0953e544e7152e9c52c9e96557098ac9ced8e87d68b49ddc5e3"
+    }
+   ]
+  }
+ ],
+ "table_digest": "sha256:d718c1e136a3b4ffadd4f157974b91234b5076bb3c8de1079bf7146ae15b61f9"
+}

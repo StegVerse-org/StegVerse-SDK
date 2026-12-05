@@ -1,0 +1,19 @@
+{
+ "expected": "VM STAGE REPLAY: MATCH",
+ "checks": [
+  "faced proof chain replays",
+  "all six chains replay",
+  "all six trajectories are table rows ending STANDING",
+  "VM provision bound to the faced proof chain head",
+  "one combined crossing_id links all six chains",
+  "the VM trajectory was REPLACED, reborn, and re-derived CURRENT",
+  "the VM standing taken before replacement still stands after it",
+  "combined birth re-runs clean from the packaged generators",
+  "regenerated node_chain byte-identical to packaged chain",
+  "regenerated app_chain byte-identical to packaged chain",
+  "regenerated browser_chain byte-identical to packaged chain",
+  "regenerated os_chain byte-identical to packaged chain",
+  "regenerated network_chain byte-identical to packaged chain",
+  "regenerated vm_chain byte-identical to packaged chain"
+ ]
+}
