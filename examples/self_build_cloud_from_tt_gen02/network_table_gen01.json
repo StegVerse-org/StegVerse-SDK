@@ -1,0 +1,183 @@
+{
+ "spec": "StegNetwork transition table GEN 01: the network stage of the generation discipline. A network is generated from this table the way the levels below it are generated from theirs. The network is the one intended dependency - the thing that connects the nodes - and it is still not a residence: a path is born for a crossing and dies at its receipt. Path state, including degradation, is a derivation at query time: a loss is localized on a named segment (StegNeuro), work downstream of it reads SHADOWED, and the shadow lifts only for work after the segment replays clean. Transit is a governed crossing. And the network stands only as the records of what it carried stand. The cured HELD exits carry upward unchanged.",
+ "aspects": [
+  {
+   "aspect": "EXISTENCE",
+   "initial": "ABSENT",
+   "terminals": [
+    "ABSENT"
+   ],
+   "rows": [
+    {
+     "aspect": "EXISTENCE",
+     "block": "N1 LINK",
+     "element": "EXISTENCE",
+     "from": "ABSENT",
+     "to": "LINKED",
+     "guard": "an act needs a path",
+     "receipt": "PAIR(link_receipt, record_binding) - the binding names the record the carried acts will stand on",
+     "row_digest": "sha256:05f15327fba5b0ecc2e2696fa0952b2ab188260a233493ed1f4b5efd9765f5f0"
+    },
+    {
+     "aspect": "EXISTENCE",
+     "block": "N6 UNLINK",
+     "element": "EXISTENCE",
+     "from": "LINKED",
+     "to": "ABSENT",
+     "guard": "the act completes",
+     "receipt": "the unlink record; no path persists between crossings - the network is the dependency, never a residence",
+     "row_digest": "sha256:d0e40329018ceb5cf6610d66db3b0399bac8b8aef570a5d7b8f012fb9fc18c63"
+    }
+   ]
+  },
+  {
+   "aspect": "INPUT",
+   "initial": "UNRECORDED",
+   "terminals": [
+    "RECORDED"
+   ],
+   "rows": [
+    {
+     "aspect": "INPUT",
+     "block": "N2 TRANSMISSION",
+     "element": "INPUT",
+     "from": "UNRECORDED",
+     "to": "RECORDED",
+     "guard": "none - a transmission request is unconditional at ingress; governance binds its transit, never its asking",
+     "receipt": "the request record on the network chain",
+     "row_digest": "sha256:1c798fdcd1bd62964fdeb32014ed0dc5edc360ee6adcd70eb2d0bfcc05d10dcb"
+    }
+   ]
+  },
+  {
+   "aspect": "READABILITY",
+   "initial": "UNREAD",
+   "terminals": [
+    "CURRENT"
+   ],
+   "rows": [
+    {
+     "aspect": "READABILITY",
+     "block": "N3 SIGNAL",
+     "element": "READABILITY",
+     "from": "UNREAD",
+     "to": "CURRENT",
+     "guard": "query",
+     "receipt": "the derivation record; path state is derived from the chain at query time, never held",
+     "row_digest": "sha256:40ce06b05150a20a4f0fc440ad918c345fa3a56db6aae76880325c4a56a1e502"
+    },
+    {
+     "aspect": "READABILITY",
+     "block": "N3 SIGNAL",
+     "element": "READABILITY",
+     "from": "CURRENT",
+     "to": "DEGRADED",
+     "guard": "a loss is localized on a named segment (StegNeuro)",
+     "receipt": "the localization record naming the segment; work downstream of the loss reads SHADOWED until the segment replays clean",
+     "row_digest": "sha256:bfd7e9643854f34d629fba355d0890f3a553e3229126080f4be3f30768ec6d73"
+    },
+    {
+     "aspect": "READABILITY",
+     "block": "N3 SIGNAL",
+     "element": "READABILITY",
+     "from": "DEGRADED",
+     "to": "CURRENT",
+     "guard": "re-query after the degraded segment replays MATCH",
+     "receipt": "the derivation record; the shadow lifts only for work after the last good receipt",
+     "row_digest": "sha256:a641fb957e92c2a2f9711202b0c8f615b9c36f9093ae9ceebce4cf2b36bc24d9"
+    }
+   ]
+  },
+  {
+   "aspect": "CROSSING",
+   "initial": "INSIDE",
+   "terminals": [
+    "OUTSIDE",
+    "HELD"
+   ],
+   "rows": [
+    {
+     "aspect": "CROSSING",
+     "block": "N4 TRANSIT",
+     "element": "CROSSING",
+     "from": "INSIDE",
+     "to": "OUTSIDE",
+     "guard": "governed door (InTr) admits the transit; requires EXISTENCE=LINKED",
+     "receipt": "PAIR(receipt_out, receipt_in)",
+     "row_digest": "sha256:3aafa1a63b9b140357c03ed47fe0b48d33227f2053f6aa58a2090a573c43be1f"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "N4 TRANSIT",
+     "element": "CROSSING",
+     "from": "INSIDE",
+     "to": "HELD",
+     "guard": "governed door denies the transit; requires EXISTENCE=LINKED",
+     "receipt": "VARIABLE(segment_after_last_good_receipt)",
+     "row_digest": "sha256:896bd60bd1e335c926e02a051b10325b472355c1a64719ddd405fe8a19421ff6"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "N4 TRANSIT",
+     "element": "CROSSING",
+     "from": "HELD",
+     "to": "OUTSIDE",
+     "guard": "governed door (InTr) admits on re-presentation; requires EXISTENCE=LINKED",
+     "receipt": "PAIR(receipt_out, receipt_in)",
+     "row_digest": "sha256:722da5e52643dfc91926db7023d73e2fa90fcc57ac9e77242e6f336b17c5e986"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "N4 TRANSIT",
+     "element": "CROSSING",
+     "from": "HELD",
+     "to": "INSIDE",
+     "guard": "the held transit is withdrawn by its assertor",
+     "receipt": "the withdrawal record; the segment closes at the last good receipt",
+     "row_digest": "sha256:27320d1a4494e75d52b3ab2f903694c3b21916973d491f92a7204357962a5771"
+    }
+   ]
+  },
+  {
+   "aspect": "STANDING",
+   "initial": "UNCLAIMED",
+   "terminals": [
+    "STANDING",
+    "NOT_STANDING"
+   ],
+   "rows": [
+    {
+     "aspect": "STANDING",
+     "block": "N5 STANDING",
+     "element": "STANDING",
+     "from": "UNCLAIMED",
+     "to": "CLAIMED",
+     "guard": "a claim is asserted against the carried records",
+     "receipt": "the claim record",
+     "row_digest": "sha256:f44af081882d004dee0b12ea6e8dba09e7d9235e93a32ec51cb0bcb94d0a086e"
+    },
+    {
+     "aspect": "STANDING",
+     "block": "N5 STANDING",
+     "element": "STANDING",
+     "from": "CLAIMED",
+     "to": "STANDING",
+     "guard": "replay(carried_records) = MATCH - a network stands only as the records of what it carried stand",
+     "receipt": "the replay itself",
+     "row_digest": "sha256:a60f5024972ebed2ee09764c3d4f5f55ea8abdac96e6448fb32bad2f8b483a89"
+    },
+    {
+     "aspect": "STANDING",
+     "block": "N5 STANDING",
+     "element": "STANDING",
+     "from": "CLAIMED",
+     "to": "NOT_STANDING",
+     "guard": "replay(carried_records) != MATCH",
+     "receipt": "the replay itself, with the break named",
+     "row_digest": "sha256:159df0d8e99109e1d2fd3ae8021c4b5a023490a0cab1d26e427bab91b8bd93d0"
+    }
+   ]
+  }
+ ],
+ "table_digest": "sha256:da55f6bc0702024f6dab5ec0b2a410cd8e7fdca0750b7d1a9f72ce50512dac58"
+}

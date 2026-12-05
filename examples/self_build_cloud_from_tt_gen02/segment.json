@@ -1,0 +1,77 @@
+{
+ "bounds": "Cloud stage only; DNS is its own experiment and inherits nothing. The CLOUD table is the first stage table born with the GEN 05 declaration layer (exit declarations and terminal bindings). Generator authorship bound as in SELF_BUILD_FROM_TT.",
+ "claim": "The cloud stage of the generation discipline: a StegCloud generated from the CLOUD transition table alone, combined with the StegVM, StegNetwork, StegOS, StegBrowser, StegApp, and StegNode (GEN 05) from the stages below, the seven derived separately and born together at the time of one crossing - and, mid-life, a member of the pool is lost, the loss is localized, downstream work reads SHADOWED, the pool re-derives CURRENT from the member records, and its standing is derived from the placement records.",
+ "crossings": [
+  {
+   "chains": {
+    "app": {
+     "entries": 9,
+     "file": "crossings/app_chain.jsonl",
+     "file_sha256": "e927ef89945f326ea4b26294396f83ff8368b07f0d8ed50b867cecca28cbba4f",
+     "head": "23ec2b4e80298a5153c865b35bd26e24b208002d5c086ce4b765bef94a563c04"
+    },
+    "browser": {
+     "entries": 9,
+     "file": "crossings/browser_chain.jsonl",
+     "file_sha256": "8dbf417283bc4b8fa580bf65958f35c0adce25e7efbb590e30df9406f266453d",
+     "head": "658865b927c106db011e515b0b8ff19bba0d72f426568bd2e09b689dc98f965d"
+    },
+    "cloud": {
+     "entries": 11,
+     "file": "crossings/cloud_chain.jsonl",
+     "file_sha256": "7e561e430066a897c365a20de05a53cc1200f451ba674c52877628c213f03a9d",
+     "head": "e432cd329351f22ac9c0f4c2388e006e62f089ed04982c3d30a94a53963865c4"
+    },
+    "network": {
+     "entries": 9,
+     "file": "crossings/network_chain.jsonl",
+     "file_sha256": "5d6bc24429915d7ae73e92d62d5e52a231fad09b017fc6d7c73262377c1e92dd",
+     "head": "52d9d92f56014e9e07034f8d16ebdda8219c888cb7c756604cd71f5680d1dd45"
+    },
+    "node": {
+     "entries": 8,
+     "file": "crossings/node_chain.jsonl",
+     "file_sha256": "2e712642efe7886a287587243e194edc7c80ce9daad56edbe7d22c9bcd40a0b6",
+     "head": "40902451e78d8cb0187a4e7315fcd89509a1e669b41d5baeb0f13d9dc1a6f4f8"
+    },
+    "os": {
+     "entries": 8,
+     "file": "crossings/os_chain.jsonl",
+     "file_sha256": "364a0ab2ee19c107e1d8f625f4d63d19792c02082e033cc60ca852b345fa7748",
+     "head": "54fd2c2ecc00835a50ee178d76c20d9a65db617b2c4400f6481829020869ba50"
+    },
+    "vm": {
+     "entries": 9,
+     "file": "crossings/vm_chain.jsonl",
+     "file_sha256": "98eb80126cd7758dda7987b8dcabd5216f38309859feea26f84c7a18a5ff494b",
+     "head": "bcf0821afaa702085b6125c087a0a9ee1a83d935440e46f8f4de1237e459d217"
+    }
+   },
+   "outcome": "one crossing_id on all seven chains; seven standings by seven replays (node by its own chain, app by the faced proof chain, browser by the record it presented, OS by the hosted node record, network by the carried OS record, VM by the hosted network record, cloud by the placement records); mid-life a member loss was localized on member vm-2, downstream read SHADOWED, the pool re-derived CURRENT from the member records, and its standing - derived after the loss - stands. The proof chain was read, never written.",
+   "run": "COMBINED CROSSING, CLOUD STAGE - regenerated under the GEN 02 cured node generator (2026-12-05), same combined drive as the filed GEN 01 run"
+  }
+ ],
+ "demo": "SELF_BUILD_CLOUD_FROM_TT_GEN02",
+ "final_state": {
+  "all_levels": "released; nothing resident at any level between crossings",
+  "standings": "STANDING at all seven levels, each by its own replay basis"
+ },
+ "generation": "GEN 02 - the cured generation. GEN 01 (examples/self_build_cloud_from_tt) stands as filed; nothing in it was edited.",
+ "generation_note": "The combined package carried the GEN 01-lineage node generator, which minted the node genesis identity from os.urandom. GEN 02 cures the bundled node generator (identity derived: sha256(table digest | birth act), the production StegNode derivation) and extends the replay with regeneration byte-identity gates. Measured at the cure: the regenerated APP chain, BROWSER chain, OS chain, NETWORK chain, VM chain, and CLOUD chain are all byte-identical to GEN 01's filed chains (app head 23ec2b4e80298a5153c865b35bd26e24b208002d5c086ce4b765bef94a563c04; browser head 658865b927c106db011e515b0b8ff19bba0d72f426568bd2e09b689dc98f965d; OS head 54fd2c2ecc00835a50ee178d76c20d9a65db617b2c4400f6481829020869ba50; network head 52d9d92f56014e9e07034f8d16ebdda8219c888cb7c756604cd71f5680d1dd45; VM head bcf0821afaa702085b6125c087a0a9ee1a83d935440e46f8f4de1237e459d217; cloud head e432cd329351f22ac9c0f4c2388e006e62f089ed04982c3d30a94a53963865c4) - none of those levels carried the defect; the regenerated NODE chain differs from GEN 01's filed node chain only through the cured genesis identity and its hash cascade (same 8 entries, same trajectory). A second, mechanical fix rides in this generation: GEN 01's combined_crossing.py copied the produced chains into crossings/ without creating the directory - it worked only inside the shipped package, where the directory already exists; GEN 02's driver creates its output directory, so the birth re-runs from a bare copy of the package files.",
+ "initial_state": {
+  "app_table_digest": "sha256:7e3d9276b4c203931cd8992a2cafb76adfed87313f3bb98ff49ccbc8e33871ab",
+  "browser_table_digest": "sha256:d718c1e136a3b4ffadd4f157974b91234b5076bb3c8de1079bf7146ae15b61f9",
+  "cloud": "ABSENT",
+  "cloud_table": "TRANSITION__TABLE__CLOUD__GEN01",
+  "cloud_table_digest": "sha256:17d04ed9b8a03120659482a64cb4c82c1282a0e96018ecaa43717b2d6af98ae2",
+  "faced_head": "c65b47156918e56a4a6fcbc723be697a854e9f6396251a535693a2b3653c9ef7",
+  "faced_record": "SV-011 proof chain for crossing (SV-011/crossing), 6 entries",
+  "network_table_digest": "sha256:da55f6bc0702024f6dab5ec0b2a410cd8e7fdca0750b7d1a9f72ce50512dac58",
+  "node_table": "TRANSITION__TABLE__GEN05 (declaration layer in force)",
+  "node_table_digest": "sha256:c96bb790ad7cef1f81ea005d5ec780808991a0265503dcccbf4ef0faf4d7a5ca",
+  "os_table_digest": "sha256:cd6363fc877c83a96c46f5b452366db2719a39ef1373d077e6860194936dcafb",
+  "vm_table_digest": "sha256:7cc28a81f9a6cba19c4d9f956d68e7e9dea8dd03e616da8350b1e9292f737d76"
+ },
+ "library_form": "a claim in segment form: an initial state, a final state, and the receipted crossings between them; the replay is the verification",
+ "verify": "python3 combined_crossing.py regenerates the combined birth; python3 replay_segment.py verifies the packaged segment AND re-runs the combined birth from the packaged generators, requiring all seven regenerated chains byte-identical to the packaged ones (prints CLOUD STAGE REPLAY: MATCH). Standard library only, no network."
+}
