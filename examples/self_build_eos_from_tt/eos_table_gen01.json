@@ -1,0 +1,159 @@
+{
+ "spec": "EOS governing elements GEN 01: the table from which an EOS answering instance is generated. EOS is the answering layer over a chamber and the KVs a user is connected to: it derives answers only from named records and cites them, docketing what it cannot ground instead of fabricating, connects only where the user is already connected, runs in Hive ON or Hive OFF attribution modes, answers at four depths, and meters every query act. This table is data; the instance is generated from it alone and pins its digest.",
+ "stage": "EOS",
+ "generation": "GEN 01",
+ "aspects": [
+  {
+   "aspect": "GROUNDING",
+   "rows": [
+    {
+     "aspect": "GROUNDING",
+     "block": "E1 GROUNDING",
+     "element": "GROUNDING_SOURCE",
+     "rule": "answers derive only from named records: chamber determinations and positions, and the connected KV's own chain",
+     "binding": "no record outside the named set may ground an answer; an answer with no grounding in the named set is not an answer",
+     "receipt": "the answer receipt names its grounding records by digest",
+     "row_digest": "sha256:38deaa7305df2f4d3c7d9ebdc6ca32238633aed75f445e872834510c1d87217c"
+    },
+    {
+     "aspect": "GROUNDING",
+     "block": "E1 GROUNDING",
+     "element": "CITATION",
+     "rule": "every answer carries grounding citations: the digests of the records it derives from, one citation per fragment of the answer",
+     "binding": "a fragment whose value does not recompute from its cited record voids the answer",
+     "receipt": "the answer receipt carries citations[] and fragments[] bound to the cited digests",
+     "row_digest": "sha256:a3e81c6db31f8a7c1b83826b62dc8bda1f3aa7bd929edcf7991ac7bb4113086c"
+    }
+   ]
+  },
+  {
+   "aspect": "CONNECTION_SCOPE",
+   "rows": [
+    {
+     "aspect": "CONNECTION_SCOPE",
+     "block": "E2 CONNECTION",
+     "element": "SCOPE",
+     "rule": "EOS connects externally only to a KV or StegWS the asking user is already connected to",
+     "binding": "the asking user's connections record is the whole scope; reachability is not connection",
+     "receipt": "each query receipt names the target KV and the connections record digest it was judged against",
+     "row_digest": "sha256:cfb658ae7ab610059e595d41db7c8e81c4dd2bfb91c927e22c4cddd17bcc4703"
+    },
+    {
+     "aspect": "CONNECTION_SCOPE",
+     "block": "E2 CONNECTION",
+     "element": "REFUSAL",
+     "rule": "a query against a KV outside the connections record is refused, and no content from that KV enters the answer, the receipts, or the docket beyond the refusal itself",
+     "binding": "the refusal is a governed act: receipted, metered, and final for that query",
+     "receipt": "the refusal receipt cites the SCOPE row digest and the connections record digest",
+     "row_digest": "sha256:162f368f12420fca0d04994e2650e28af7d86ecb2ceabb6288f16a0d6cdef529"
+    }
+   ]
+  },
+  {
+   "aspect": "OPEN_MATTER",
+   "rows": [
+    {
+     "aspect": "OPEN_MATTER",
+     "block": "E3 DOCKET",
+     "element": "DOCKET",
+     "rule": "a question not answerable from what stands determined is an OPEN MATTER: it is docketed, never answered by fabrication",
+     "binding": "absence of grounding is a docket entry, not an invitation to invent",
+     "receipt": "the open-matter receipt carries the question and the derived matter id; the docket is derived at query time",
+     "row_digest": "sha256:c510e44d5efa5612f849fbfeb5015884a54423e2d566200758e209b41f8424c0"
+    },
+    {
+     "aspect": "OPEN_MATTER",
+     "block": "E3 DOCKET",
+     "element": "STANDING",
+     "rule": "an open matter stands on the docket until a determination closes it; the docket's state is a derivation from the chamber chain and the query chain, never a stored copy",
+     "binding": "no answer may cite an open matter as grounding for a determination",
+     "receipt": "the derived docket lists determined and open matters with their counts",
+     "row_digest": "sha256:220c549be9983b8208b711e926fb3a53877af9f82a269cfedb61d9e07077b12f"
+    }
+   ]
+  },
+  {
+   "aspect": "HIVE",
+   "rows": [
+    {
+     "aspect": "HIVE",
+     "block": "E4 HIVE",
+     "element": "HIVE_ON",
+     "rule": "Hive ON: a query may draw on the shared receipted history, and the query's own acts join that history",
+     "binding": "history drawn on is cited like any other grounding record; joining is an append, never an edit",
+     "receipt": "the answer receipt cites the shared-history entries it used; the act is appended to the shared history chain",
+     "row_digest": "sha256:b245194db918959640fe68cc08c74da898b5e281d1211e88e1b8c5af0c01882d"
+    },
+    {
+     "aspect": "HIVE",
+     "block": "E4 HIVE",
+     "element": "HIVE_OFF",
+     "rule": "Hive OFF: zero attribution to the shared history - nothing is drawn from it and nothing is attributed back to it",
+     "binding": "provable from the query's own chain: the OFF chain carries no shared-history digest and replays standalone",
+     "receipt": "the OFF query receipts onto its own chain, which begins at its own GENESIS",
+     "row_digest": "sha256:2f83d66afba40ae561ad6e920ab8b34ef560e092c6bc87c7bc8de416356f4cef"
+    }
+   ]
+  },
+  {
+   "aspect": "ANSWER_DEPTHS",
+   "rows": [
+    {
+     "aspect": "ANSWER_DEPTHS",
+     "block": "E5 DEPTHS",
+     "element": "DIRECT",
+     "rule": "direct: answered from a single standing determination",
+     "binding": "one determination grounds a direct answer; if none stands, the question is an open matter",
+     "receipt": "the answer receipt cites the determination's digest",
+     "row_digest": "sha256:d6d724db9a163f8850222d2c47d247fcd6b6122b5bfa1927a4db1def77920b12"
+    },
+    {
+     "aspect": "ANSWER_DEPTHS",
+     "block": "E5 DEPTHS",
+     "element": "QUICK",
+     "rule": "quick: answered by derivation from the connected KV's own chain at query time",
+     "binding": "the derivation holds no state; it stands only while the chain replays",
+     "receipt": "the answer receipt cites the chain head digest and the derived values as fragments",
+     "row_digest": "sha256:6d5d8dfdd37b389649db8f3a9c5eca3fdc209cc180a4b33671df105c974c3d52"
+    },
+    {
+     "aspect": "ANSWER_DEPTHS",
+     "block": "E5 DEPTHS",
+     "element": "DELIBERATED",
+     "rule": "deliberated: answered from the positions standing on a matter; where no determination stands, the answer states the positions and that no determination stands",
+     "binding": "positions are reported, never resolved by the answerer",
+     "receipt": "the answer receipt cites every position it reports",
+     "row_digest": "sha256:4f2bab93046223fef735f258b846de4a7c6336d4b08f0ea8d26b110964a85277"
+    },
+    {
+     "aspect": "ANSWER_DEPTHS",
+     "block": "E5 DEPTHS",
+     "element": "DEEP",
+     "rule": "deep: answered by a governed lane query - a receipted sub-derivation over the records, discharged with its own receipt before the answer receipts",
+     "binding": "the lane query's inputs are the records it read; its receipt precedes the answer that cites it",
+     "receipt": "the lane-query receipt and the answer receipt both stand on the query chain",
+     "row_digest": "sha256:c8de3df592232750310b05346ddc785daa206bdb804127c3ef6cdf0996156a26"
+    }
+   ]
+  },
+  {
+   "aspect": "METERING",
+   "params": {
+    "fixture_tier": "K1",
+    "queries_per_run": 10
+   },
+   "rows": [
+    {
+     "aspect": "METERING",
+     "block": "E6 METERING",
+     "element": "METER",
+     "rule": "every query act is metered against the asking KV's K-tier limits: answers, dockets, and refusals alike",
+     "binding": "a query that would exceed the limit is refused on the meter, before any grounding is read",
+     "receipt": "each query receipt carries its meter position and the limit it was judged against",
+     "row_digest": "sha256:48d368cf7b43ae0a4f4391363192c689ea88514db836fcf97796cc81554d8101"
+    }
+   ]
+  }
+ ],
+ "table_digest": "sha256:f7e07d881a7cb3f30e528b50f21c805cd3daaeceb4d2d32baaeae2cbed82150d"
+}

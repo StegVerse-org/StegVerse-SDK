@@ -1,0 +1,2 @@
+{"hash":"b2fb27d05399735c1a84236bf1b2c830d91f4af5cdf41623d1f3c44458292dec","payload":{"kind":"KV_SPIN","kv":"OtherKV","template":"agent-plan"},"prev":"GENESIS","seq":1}
+{"hash":"9f7f0776592de844f32e8123496a4120a6321cd97a03c07a11afc953b8e645c2","payload":{"act":"OTHERKV-UNCONNECTED-MARKER","kind":"ACT_RECORDED","kv":"OtherKV"},"prev":"b2fb27d05399735c1a84236bf1b2c830d91f4af5cdf41623d1f3c44458292dec","seq":2}
