@@ -1,0 +1,10 @@
+{
+ "expected": "APP STAGE REPLAY: MATCH",
+ "checks": [
+  "faced proof chain replays",
+  "both chains replay",
+  "both trajectories are table rows ending STANDING",
+  "app bound to faced head at invocation",
+  "one combined crossing_id links both chains"
+ ]
+}

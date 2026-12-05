@@ -1,0 +1,39 @@
+{
+ "demo": "SELF_BUILD_APP_FROM_TT",
+ "library_form": "a claim in segment form: an initial state, a final state, and the receipted crossings between them; the replay is the verification",
+ "claim": "The app stage of the generation discipline: a StegApp generated from the APP transition table alone, facing the SV-011 proof chain (SV-011/crossing) read-only; node and app derived separately, combined, and born together at the time of one crossing - the app deriving the Entity's face from the proof chain inside the same act in which the node crosses - and both released at its receipt.",
+ "initial_state": {
+  "app": "ABSENT - no app exists",
+  "app_table": "TRANSITION__TABLE__APP__GEN01",
+  "app_table_digest": "sha256:7e3d9276b4c203931cd8992a2cafb76adfed87313f3bb98ff49ccbc8e33871ab",
+  "node_table": "TRANSITION__TABLE__GEN04",
+  "node_table_digest": "sha256:fcd31cd3ceab9c7dcbba1128297605927c86fe766525db3feca0d69fc2363042",
+  "faced_record": "SV-011 proof chain for crossing (SV-011/crossing), 6 entries",
+  "faced_head": "c65b47156918e56a4a6fcbc723be697a854e9f6396251a535693a2b3653c9ef7"
+ },
+ "crossings": [
+  {
+   "run": "COMBINED CROSSING, APP STAGE (2026-12-05)",
+   "node_chain": {
+    "file": "crossings/node_chain.jsonl",
+    "entries": 8,
+    "head": "687a382d3f76f3df8af83442d6a8519fef9ab15f699ed96e766078a023f46395",
+    "file_sha256": "9b4296692578bbf5576ba754b88ac7eff249db329e622bc1afde5dfbfc5ed581"
+   },
+   "app_chain": {
+    "file": "crossings/app_chain.jsonl",
+    "entries": 9,
+    "head": "92324b62a86bf09b6bea2efe122c2335f886e134c2d87336fa5b702c601114f3",
+    "file_sha256": "3dfdad5f3241c2972e905098b8123c011f8d90790e172d7aefae0ff45ba8ab45"
+   },
+   "outcome": "app invoked bound to the faced chain (head cited at invocation); derived face = the founding segment (6 acts, replay MATCH); one combined crossing (a single crossing_id on both chains) in which the app submitted and the node crossed; both standings reached by replay; both released. The faced proof chain was read, never written."
+  }
+ ],
+ "final_state": {
+  "node": "released (EXISTENCE ABSENT), STANDING reached by replay",
+  "app": "released (EXISTENCE ABSENT), STANDING reached by the faced record's replay",
+  "between_crossings": "nothing resident at either level; the derivations and the chains stand"
+ },
+ "verify": "python3 combined_crossing.py regenerates the combined birth; python3 replay_segment.py verifies the packaged segment (prints APP STAGE REPLAY: MATCH). Standard library only, no network.",
+ "bounds": "App stage only; the browser, OS, network, VM, cloud, and DNS stages are their own experiments and inherit nothing from this segment. The app faced a packaged copy of the proof chain (head-verified at invocation); the live repo is SV-011/crossing. Generator authorship bound stands as in SELF_BUILD_FROM_TT."
+}
