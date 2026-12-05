@@ -1,0 +1,148 @@
+{
+ "chain_grammar": "entry = {seq, prev, hash, payload}; hash = sha256 over canonical JSON of {seq, prev, payload} (sorted keys, separators (',',':'), ensure_ascii=False); the KV trunk's first prev = GENESIS; every other chain's first prev = the digest it binds to (the Assistant branch and a capability chain born of requirement bind to the KV genesis digest; the CRM chain binds to the contacts genesis digest)",
+ "contacts_derivation_rule": {
+  "contact_record": "per contact, a fold of the contacts chain at query time: {contact, contexts (distinct, first-appearance order), channels, referred_by, crossings by form (counts), amounts_cents by form (totals), last_contact_ts, operational_crossings (the hashes of that contact's act crossings)}; contacts are ordered by first appearance on the chain",
+  "crossing_forms": {
+   "invoice": {
+    "contributes": [
+     "contexts",
+     "amounts_cents",
+     "last_contact_ts"
+    ],
+    "reading": "an invoice names the contact's commercial context and its amount; kept as a fact, or standing as a payable to act on when its disposition is act"
+   },
+   "message": {
+    "contributes": [
+     "identity",
+     "channel",
+     "contexts",
+     "last_contact_ts"
+    ],
+    "reading": "a message to or from a person establishes the contact: who they are, a channel that reaches them, the business context it belongs to, and when contact last happened"
+   },
+   "order": {
+    "contributes": [
+     "contexts",
+     "amounts_cents",
+     "last_contact_ts"
+    ],
+    "reading": "an order names the contact's commercial context and its amount; kept about the contact as a fact, or standing as an operation to fulfill when its disposition is act"
+   },
+   "payable": {
+    "contributes": [
+     "contexts",
+     "amounts_cents",
+     "last_contact_ts"
+    ],
+    "reading": "a payable names the contact, its context, and its amount; as a fact it is kept, as an act it is an obligation the holder must discharge"
+   },
+   "referral": {
+    "contributes": [
+     "referred_by",
+     "contexts",
+     "last_contact_ts"
+    ],
+    "reading": "a referral establishes the contact and records who referred them \u2014 the referring contact is part of what is kept"
+   }
+  },
+  "primary_context": "a contact's primary context is the context of their first crossing; the record's context list is every crossing's context, distinct, in first-appearance order across the chain"
+ },
+ "crm_genesis_binding": {
+  "bound_to": "the contacts genesis digest \u2014 NOT the KV genesis digest; the lineage replays KV genesis <- contacts genesis <- CRM genesis",
+  "crm_chain_first_prev": "the contacts genesis digest",
+  "genesis_payload_cites": [
+   "contacts_genesis_digest",
+   "kv_genesis_digest (for lineage)",
+   "escalation_trigger (the trigger entry's hash)",
+   "inherited_state_digest"
+  ]
+ },
+ "crm_standing_forms": {
+  "automation_rules": [
+   {
+    "action": "enqueue_follow_up",
+    "detail": "send the qualification pack and book the follow-up call",
+    "on_stage": "qualified"
+   },
+   {
+    "action": "enqueue_onboarding",
+    "detail": "open customer onboarding for the won lead",
+    "on_stage": "won"
+   }
+  ],
+  "commission_defaults": {
+   "agent_bps": 7000,
+   "rate_bps": 1000
+  },
+  "commission_derivation": "house_bps = 10000 - agent_bps; total = floor(amount_cents * rate_bps / 10000); agent_payout = floor(total * agent_bps / 10000); house = total - agent_payout. All money integer cents; all rates basis points, as data.",
+  "follow_up_cadence_days": {
+   "contacted": 3,
+   "negotiation": 2,
+   "new_lead": 2,
+   "proposal": 4,
+   "qualified": 5
+  },
+  "payout_terms": {
+   "destination": "the sale's agent",
+   "standing": "the commission crossing receipts the payout as its destination action; the crossing stands only while the chain replays",
+   "trigger": "on_won"
+  },
+  "pipeline": {
+   "exit_stages": [
+    "lost"
+   ],
+   "stages": [
+    "new_lead",
+    "contacted",
+    "qualified",
+    "proposal",
+    "negotiation",
+    "won"
+   ],
+   "terminal": [
+    "won",
+    "lost"
+   ],
+   "transition_policy": {
+    "advance": "next_only",
+    "exit_from": "any_open_stage"
+   }
+  }
+ },
+ "escalation_predicate": {
+  "mechanical": "trigger = the first contacts-chain entry after the genesis whose payload.form is in {order, invoice, payable} AND whose payload.disposition == 'act'; evaluated over the chain in order; fires at most once; the CRM genesis cites the trigger entry's hash",
+  "non_triggers": "messages and referrals carry no disposition and never trigger; an order, invoice, or payable with disposition 'fact' is kept about the contact and never triggers, however large",
+  "statement": "the contacts record has become more than contacts at the first crossing that stands as an operation rather than a fact: an order, invoice, or payable the KV's holder must perform \u2014 to fulfill, to settle, to pay \u2014 as opposed to a fact about the contact that is merely kept"
+ },
+ "generation": "GEN 01",
+ "inheritance_rule": {
+  "inherited_state_digest": "sha256 of the canonical contacts derivation at escalation (the derivation folded from the contacts chain through the trigger entry, inclusive)",
+  "intake_derivation": "the CRM's intake is derived from the accumulated record: business units = the record's context list, each carrying the standing commission defaults; agents = the owner alone, assigned to every unit; company = the holder named in the KV genesis; pipeline, cadence, payout terms, and automation = the standing forms below (the shipped CRM elements). The derived intake is digest-pinned like any intake generation, and the CRM is generated from it by the W-1 generator, unmodified",
+  "lead_derivation": "one lead per contact, in first-appearance order, ids L-1..L-n; unit = the contact's primary context; agent = the KV owner; stage = 'contacted' (every inherited contact stands in contact by construction)",
+  "statement": "the CRM's initial state is the contacts derivation at the escalation moment \u2014 every contact a lead, no data re-entered anywhere"
+ },
+ "kv_id": "fixture-kv",
+ "owner": {
+  "id": "owner",
+  "name": "R. Vale"
+ },
+ "requirement_rule": {
+  "form": "an ask or act that names a shipped capability as its object generates that capability's genesis receipt at the moment of the act",
+  "genesis_binding": "the capability chain's first prev = the KV genesis digest; the genesis payload cites the requiring act by {chain, entry_hash} and the KV genesis digest \u2014 the birth is bound to the act that needed it and to the build that shipped it",
+  "recognition_scope": "the fixture models recognition by the ask naming its object (its capability_required field); the production judgment \u2014 an Assistant recognizing that an ask requires a capability \u2014 is separate work, not claimed here",
+  "unrequired": "a shipped capability never required generates no genesis and stands as nothing in the KV: no chain, no cost, no residue"
+ },
+ "shipped_capabilities": [
+  {
+   "form": "governing elements shipped with the build: the contacts derivation rule below. No chain, no genesis, no standing until required.",
+   "id": "BUSINESS_CONTACTS"
+  },
+  {
+   "form": "governing elements shipped with the build. The fixture never requires it \u2014 the bystander: at segment close it must still have no genesis anywhere.",
+   "id": "INVOICING"
+  }
+ ],
+ "spec": "Contacts genesis governing table GEN 01 (shipping is not birth; the genesis escalation). A cure-class segment under QUEUE__WORK__COMPANY__KV__CAPABILITY__PROOFS__01 GEN 07, from the principal's construction of 2026-12-05: anything the KV build shipped with, that the user requires after installation, generates its genesis receipt at the moment of requirement \u2014 and when a born capability's record becomes more than its birth contemplated, the next capability's genesis generates bound to the first, not to the build. Two claims are stated as data: (1) a KV build ships with a capability as governing elements; installation installs the build; the capability is born only when required, its genesis receipt generated at the moment of the requiring act, bound to the KV genesis; a shipped capability never required has no genesis and stands as nothing in that KV. (2) A business-contacts capability born this way accumulates a record folded from communication crossings; when the record crosses the escalation predicate, a CRM genesis receipt generates, bound to the CONTACTS genesis, and the CRM inherits the contacts record as its initial state derivation \u2014 its intake is that accumulation, not a cold-start form.",
+ "stage": "CONTACTS_GENESIS",
+ "table_digest": "sha256:f5f57c3e99ec5823715de3b05df353d613ced2aa13c6347e8afa052886951fcc"
+}
