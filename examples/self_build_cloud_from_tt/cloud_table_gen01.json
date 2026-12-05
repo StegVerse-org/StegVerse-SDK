@@ -1,0 +1,325 @@
+{
+ "spec": "StegCloud transition table GEN 01: the cloud stage of the generation discipline, and the first stage table born with the GEN 05 declaration layer (exit declarations and terminal bindings) in force. A cloud is generated from this table the way the levels below it are generated from theirs. A cloud is not a place and not a residence: it is capacity born by placement. An act that needs capacity beyond one machine summons the pool; placement is a governed crossing; the capacity picture is a derivation at query time from the records of the machines pooled, never resident state. A member loss is localized on a named member (StegNeuro) and work downstream of it reads SHADOWED until re-derivation. Between acts the cloud holds nothing - what stands is the placement record. Standing is by replay of the placement records and the hosted records they name.",
+ "aspects": [
+  {
+   "aspect": "EXISTENCE",
+   "initial": "ABSENT",
+   "terminals": [
+    "ABSENT"
+   ],
+   "rows": [
+    {
+     "aspect": "EXISTENCE",
+     "block": "C1 SUMMON",
+     "element": "EXISTENCE",
+     "from": "ABSENT",
+     "to": "POOLED",
+     "guard": "an act needs capacity beyond one machine",
+     "receipt": "PAIR(summon_receipt, pool_binding) - the binding names the member records the pool is born from and must re-derive",
+     "row_digest": "sha256:e3a76188104d2dffe598c415e4992d776571a9775c8f1f92525a5c7191e3c1e3"
+    },
+    {
+     "aspect": "EXISTENCE",
+     "block": "C6 DISSOLVE",
+     "element": "EXISTENCE",
+     "from": "POOLED",
+     "to": "ABSENT",
+     "guard": "the act completes",
+     "receipt": "the dissolve record; the cloud holds nothing between acts - what stands is the placement record it can be reborn from",
+     "row_digest": "sha256:9a2dc8f164d3ffbefc00df835a1ff8fd632882e3503248a1aa281503c8b308a4"
+    }
+   ],
+   "exit_declarations": [
+    {
+     "aspect": "EXISTENCE",
+     "from": "ABSENT",
+     "required_to": [
+      "POOLED"
+     ]
+    },
+    {
+     "aspect": "EXISTENCE",
+     "from": "POOLED",
+     "required_to": [
+      "ABSENT"
+     ]
+    }
+   ],
+   "terminal_bindings": [
+    {
+     "aspect": "EXISTENCE",
+     "state": "ABSENT",
+     "kind": "resting",
+     "exits": "declared",
+     "note": "gone between acts; rebirth is by the declared summon exit"
+    }
+   ]
+  },
+  {
+   "aspect": "INPUT",
+   "initial": "UNRECORDED",
+   "terminals": [
+    "RECORDED"
+   ],
+   "rows": [
+    {
+     "aspect": "INPUT",
+     "block": "C2 DEMAND",
+     "element": "INPUT",
+     "from": "UNRECORDED",
+     "to": "RECORDED",
+     "guard": "none - a demand for capacity is unconditional at ingress; it summons the pool, governance binds placement",
+     "receipt": "the demand record on the cloud chain",
+     "row_digest": "sha256:952530084804d9206334a005100893628257b300b9dcb32c403832818f525bce"
+    }
+   ],
+   "exit_declarations": [
+    {
+     "aspect": "INPUT",
+     "from": "UNRECORDED",
+     "required_to": [
+      "RECORDED"
+     ]
+    }
+   ],
+   "terminal_bindings": [
+    {
+     "aspect": "INPUT",
+     "state": "RECORDED",
+     "kind": "sink",
+     "exits": "none",
+     "note": "a demand, once recorded, does not un-record"
+    }
+   ]
+  },
+  {
+   "aspect": "READABILITY",
+   "initial": "UNREAD",
+   "terminals": [
+    "CURRENT"
+   ],
+   "rows": [
+    {
+     "aspect": "READABILITY",
+     "block": "C3 CAPACITY",
+     "element": "READABILITY",
+     "from": "UNREAD",
+     "to": "CURRENT",
+     "guard": "query",
+     "receipt": "the derivation record; capacity is derived from the member records at query time, never carried as resident state",
+     "row_digest": "sha256:7f1cca0c3d62d4a1d115822e3c721e12e0a4591ccd38fa99d9e544a6266ee636"
+    },
+    {
+     "aspect": "READABILITY",
+     "block": "C3 CAPACITY",
+     "element": "READABILITY",
+     "from": "CURRENT",
+     "to": "DEGRADED",
+     "guard": "a member loss is localized on a named member",
+     "receipt": "the degradation record (StegNeuro): the loss is localized to the named member segment; work downstream of it reads SHADOWED until re-derivation",
+     "row_digest": "sha256:21c2ceb817f0115d7234c9d61f97fe136d4c385f159eb99c75c9d3db624aca99"
+    },
+    {
+     "aspect": "READABILITY",
+     "block": "C3 CAPACITY",
+     "element": "READABILITY",
+     "from": "DEGRADED",
+     "to": "CURRENT",
+     "guard": "re-derivation from the member records after the lost member replays clean or is re-placed",
+     "receipt": "the re-derivation record; capacity is known by relative change against the member records",
+     "row_digest": "sha256:94aaf05ed1d06304a14617d721adcd080b41992843a473b826e4361ddbb20f06"
+    }
+   ],
+   "exit_declarations": [
+    {
+     "aspect": "READABILITY",
+     "from": "UNREAD",
+     "required_to": [
+      "CURRENT"
+     ]
+    },
+    {
+     "aspect": "READABILITY",
+     "from": "CURRENT",
+     "required_to": [
+      "DEGRADED"
+     ]
+    },
+    {
+     "aspect": "READABILITY",
+     "from": "DEGRADED",
+     "required_to": [
+      "CURRENT"
+     ]
+    }
+   ],
+   "terminal_bindings": [
+    {
+     "aspect": "READABILITY",
+     "state": "CURRENT",
+     "kind": "resting",
+     "exits": "declared",
+     "note": "current until a member loss is localized"
+    }
+   ]
+  },
+  {
+   "aspect": "CROSSING",
+   "initial": "INSIDE",
+   "terminals": [
+    "OUTSIDE",
+    "HELD"
+   ],
+   "rows": [
+    {
+     "aspect": "CROSSING",
+     "block": "C4 PLACEMENT",
+     "element": "CROSSING",
+     "from": "INSIDE",
+     "to": "OUTSIDE",
+     "guard": "governed door (InTr) admits the placement; requires EXISTENCE=POOLED",
+     "receipt": "PAIR(receipt_out, receipt_in) at the placement boundary",
+     "row_digest": "sha256:d1f1c1705041bf1909800dffba9154bc055453c14d4cb5fec7e14aa8bdf5608a"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "C4 PLACEMENT",
+     "element": "CROSSING",
+     "from": "INSIDE",
+     "to": "HELD",
+     "guard": "governed door denies the placement; requires EXISTENCE=POOLED",
+     "receipt": "the hold record; a denied placement is HELD, not lost",
+     "row_digest": "sha256:de804954f230c6cd35ce8e6f86e3a16f107624910e6b0b9aed1dd4e4d76ca589"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "C4 PLACEMENT",
+     "element": "CROSSING",
+     "from": "HELD",
+     "to": "OUTSIDE",
+     "guard": "governed door (InTr) admits on re-presentation; requires EXISTENCE=POOLED",
+     "receipt": "PAIR(receipt_out, receipt_in) at the placement boundary",
+     "row_digest": "sha256:524bc9d01540b60869766abeafc00790c589150d0cef6a795741325336f81c44"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "C4 PLACEMENT",
+     "element": "CROSSING",
+     "from": "HELD",
+     "to": "INSIDE",
+     "guard": "the placed act is withdrawn by its assertor",
+     "receipt": "the withdrawal record; withdrawal is the assertor act, not a door refusal",
+     "row_digest": "sha256:645b99c8f66af3552f225df0de3b434b35b92315b33bd0b65d48b74e7c72959c"
+    }
+   ],
+   "exit_declarations": [
+    {
+     "aspect": "CROSSING",
+     "from": "INSIDE",
+     "required_to": [
+      "HELD",
+      "OUTSIDE"
+     ]
+    },
+    {
+     "aspect": "CROSSING",
+     "from": "HELD",
+     "required_to": [
+      "INSIDE",
+      "OUTSIDE"
+     ]
+    }
+   ],
+   "terminal_bindings": [
+    {
+     "aspect": "CROSSING",
+     "state": "OUTSIDE",
+     "kind": "sink",
+     "exits": "none",
+     "note": "the placement completed; nothing leaves OUTSIDE"
+    },
+    {
+     "aspect": "CROSSING",
+     "state": "HELD",
+     "kind": "held",
+     "exits": "declared",
+     "note": "a trajectory may end held; the held state is bound to its declared exits - re-presentation (HELD->OUTSIDE) and withdrawal by the assertor (HELD->INSIDE)"
+    }
+   ]
+  },
+  {
+   "aspect": "STANDING",
+   "initial": "UNCLAIMED",
+   "terminals": [
+    "STANDING",
+    "NOT_STANDING"
+   ],
+   "rows": [
+    {
+     "aspect": "STANDING",
+     "block": "C5 STANDING",
+     "element": "STANDING",
+     "from": "UNCLAIMED",
+     "to": "CLAIMED",
+     "guard": "a claim is asserted against the record",
+     "receipt": "the claim record",
+     "row_digest": "sha256:2bbbd8ee63fee53e31f80d3460b423b1632843ee6578856249c26366280cc9fc"
+    },
+    {
+     "aspect": "STANDING",
+     "block": "C5 STANDING",
+     "element": "STANDING",
+     "from": "CLAIMED",
+     "to": "STANDING",
+     "guard": "replay(placement_records) = MATCH",
+     "receipt": "the standing derivation; the cloud stands only as the records of what it placed stand",
+     "row_digest": "sha256:7e293cfb8635ae720f9f39cf6ce3d9be17d16eae35adae088fcd0266ec0dd821"
+    },
+    {
+     "aspect": "STANDING",
+     "block": "C5 STANDING",
+     "element": "STANDING",
+     "from": "CLAIMED",
+     "to": "NOT_STANDING",
+     "guard": "replay(placement_records) != MATCH",
+     "receipt": "the not-standing derivation; a pool whose placement records do not replay does not stand",
+     "row_digest": "sha256:bf7811b2a97eb0ecb957c8dedcc702184ec06f28356b900374ee76bc6abfed96"
+    }
+   ],
+   "exit_declarations": [
+    {
+     "aspect": "STANDING",
+     "from": "UNCLAIMED",
+     "required_to": [
+      "CLAIMED"
+     ]
+    },
+    {
+     "aspect": "STANDING",
+     "from": "CLAIMED",
+     "required_to": [
+      "NOT_STANDING",
+      "STANDING"
+     ]
+    }
+   ],
+   "terminal_bindings": [
+    {
+     "aspect": "STANDING",
+     "state": "STANDING",
+     "kind": "sink",
+     "exits": "none",
+     "note": "standing, once derived by replay, is the terminal of the claim"
+    },
+    {
+     "aspect": "STANDING",
+     "state": "NOT_STANDING",
+     "kind": "sink",
+     "exits": "none",
+     "note": "a claim whose replay fails terminates not standing"
+    }
+   ]
+  }
+ ],
+ "table_digest": "sha256:17d04ed9b8a03120659482a64cb4c82c1282a0e96018ecaa43717b2d6af98ae2"
+}
