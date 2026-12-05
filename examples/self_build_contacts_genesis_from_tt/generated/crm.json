@@ -1,0 +1,112 @@
+{
+ "agents": {
+  "owner": {
+   "name": "R. Vale",
+   "units": [
+    "advisory",
+    "workshops"
+   ]
+  }
+ },
+ "automation_rules": [
+  {
+   "action": "enqueue_follow_up",
+   "detail": "send the qualification pack and book the follow-up call",
+   "on_stage": "qualified"
+  },
+  {
+   "action": "enqueue_onboarding",
+   "detail": "open customer onboarding for the won lead",
+   "on_stage": "won"
+  }
+ ],
+ "commission_formula": "total = floor(amount_cents * rate_bps / 10000); agent_payout = floor(total * agent_bps / 10000); house = total - agent_payout",
+ "company": "Vale Consulting",
+ "crm_digest": "sha256:562febd968deb70abb7180ec29494944dea1f9d6c6f3e52ec5c39644ba3f0dc5",
+ "exit_stages": [
+  "lost"
+ ],
+ "follow_up_cadence_days": {
+  "contacted": 3,
+  "negotiation": 2,
+  "new_lead": 2,
+  "proposal": 4,
+  "qualified": 5
+ },
+ "generation": "GEN 01",
+ "intake_digest": "sha256:7debfd7c1cf5c99d43702c8ef033fddcc0fd8d80ea6d260ac4e5a2bffcf56e85",
+ "kv_id": "fixture-kv",
+ "spec": "CRM generated from intake GEN 01 \u2014 a derivation, never hand-configured. The transition table, commission rules, cadence, roster, and automation rules below are folds of the intake record; a business change is a new intake generation and a new CRM generation.",
+ "stages": [
+  "new_lead",
+  "contacted",
+  "qualified",
+  "proposal",
+  "negotiation",
+  "won"
+ ],
+ "terminal": [
+  "won",
+  "lost"
+ ],
+ "transitions": [
+  {
+   "from": "contacted",
+   "to": "lost"
+  },
+  {
+   "from": "contacted",
+   "to": "qualified"
+  },
+  {
+   "from": "negotiation",
+   "to": "lost"
+  },
+  {
+   "from": "negotiation",
+   "to": "won"
+  },
+  {
+   "from": "new_lead",
+   "to": "contacted"
+  },
+  {
+   "from": "new_lead",
+   "to": "lost"
+  },
+  {
+   "from": "proposal",
+   "to": "lost"
+  },
+  {
+   "from": "proposal",
+   "to": "negotiation"
+  },
+  {
+   "from": "qualified",
+   "to": "lost"
+  },
+  {
+   "from": "qualified",
+   "to": "proposal"
+  }
+ ],
+ "units": {
+  "advisory": {
+   "commission": {
+    "agent_bps": 7000,
+    "house_bps": 3000,
+    "rate_bps": 1000
+   },
+   "name": "advisory"
+  },
+  "workshops": {
+   "commission": {
+    "agent_bps": 7000,
+    "house_bps": 3000,
+    "rate_bps": 1000
+   },
+   "name": "workshops"
+  }
+ }
+}

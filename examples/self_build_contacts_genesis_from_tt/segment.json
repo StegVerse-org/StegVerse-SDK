@@ -1,0 +1,191 @@
+{
+ "segment": "CONTACTS GENESIS PROOF GEN 01 — shipping is not birth; the genesis escalation (contacts, then CRM)",
+ "parent_item": "QUEUE__WORK__COMPANY__KV__CAPABILITY__PROOFS__01 GEN 07 (the genesis escalation; census row business-contacts; W-1 read in the escalation light)",
+ "claim": "a KV build ships with a capability as governing elements and installation installs the build, not the birth: the capability's genesis receipt is generated at the moment of the requiring act, bound to the KV genesis, and a never-required capability stands as nothing in the KV; and when the born contacts record crosses the escalation predicate, the CRM genesis generates bound to the contacts genesis, inheriting the contacts record as its initial state — its intake is that accumulation, derived, never re-entered",
+ "table_digest": "sha256:f5f57c3e99ec5823715de3b05df353d613ced2aa13c6347e8afa052886951fcc",
+ "initial_state": {
+  "phase": "build close (installation)",
+  "kv_entries": 3,
+  "kv_head": "477b46fd47f1105a1073d90a5819c62da21334046e407938ee25d733cb617439",
+  "assistant_entries": 1,
+  "assistant_head": "cd2650ed623e62725d29c3930fe2dd665dc789df81c0739fa34babc923ba25cf",
+  "capability_geneses": [],
+  "shipped_capabilities": [
+   "BUSINESS_CONTACTS",
+   "INVOICING"
+  ],
+  "note": "both shipped capabilities unborn at build close: no capability genesis in any chain"
+ },
+ "lineage": {
+  "kv_genesis": "395241013808db81ea0e834ea978b1d93f0f732fd7d13fa5f2a38b7e70e400e7",
+  "contacts_genesis": "8c45971b6642fd47b5e93e4f7bcd9a3bfef59c532e210b77a9d1b64af106f844",
+  "crm_genesis": "de6b8de9975f84b9c2b2d8b6cc015d960c2096514d12a580a77bdd47f68152be",
+  "order": "KV genesis <- contacts genesis <- CRM genesis"
+ },
+ "crossings": {
+  "kv_trunk": {
+   "file": "crossings/kv_chain.jsonl",
+   "entries": 3,
+   "head": "477b46fd47f1105a1073d90a5819c62da21334046e407938ee25d733cb617439",
+   "file_sha256": "087844571f021b6d17613a553f98c4cfa02f7941edd218178a170e9b85ef4108"
+  },
+  "assistant_branch": {
+   "file": "crossings/assistant_chain.jsonl",
+   "entries": 2,
+   "head": "c35aa56103f559a12f1bd4ba296ffa2abcd46a0dc9a42cf61d25bb978f0b3e27",
+   "file_sha256": "d9042a6eb2e6e5e06e436dc1e3828507c294dfc49c70a15ef71ffe994416e1f8"
+  },
+  "contacts_chain": {
+   "file": "crossings/contacts_chain.jsonl",
+   "entries": 7,
+   "head": "edabd3a3f3a7b4e6d88d4eb917101a30542256569a76c26ee552becea3dc9581",
+   "file_sha256": "e7d4d6f97710ebfa13b19ced79b554a39af43003cda0976c774da873bd56b6e3"
+  },
+  "crm_chain": {
+   "file": "crossings/crm_chain.jsonl",
+   "entries": 3,
+   "head": "b0668c2c997b7c65134bf47dbdc6066241207da53ceb8995ae2846e810b8e5bc",
+   "file_sha256": "f8dc8f0226e1c856de9f56822ffcc099991e0d3b53ceeb035b9595a548b68866"
+  }
+ },
+ "ask": {
+  "entry_hash": "c35aa56103f559a12f1bd4ba296ffa2abcd46a0dc9a42cf61d25bb978f0b3e27",
+  "act_kind": "message_request",
+  "to": "Marta Iversen",
+  "capability_required": "BUSINESS_CONTACTS",
+  "contacts_genesis_cites_it": true
+ },
+ "contacts": {
+  "crossings": 6,
+  "derivation_at_escalation": {
+   "contacts": [
+    {
+     "contact": "Marta Iversen",
+     "contexts": [
+      "advisory"
+     ],
+     "channels": [
+      "email"
+     ],
+     "referred_by": [],
+     "crossings": {
+      "message": 1,
+      "order": 1
+     },
+     "amounts_cents": {
+      "order": 180000
+     },
+     "last_contact_ts": "2026-12-05T11:00:00Z",
+     "operational_crossings": []
+    },
+    {
+     "contact": "Tomas Rey",
+     "contexts": [
+      "advisory"
+     ],
+     "channels": [
+      "email"
+     ],
+     "referred_by": [],
+     "crossings": {
+      "message": 1,
+      "invoice": 1
+     },
+     "amounts_cents": {
+      "invoice": 42000
+     },
+     "last_contact_ts": "2026-12-05T12:30:00Z",
+     "operational_crossings": []
+    },
+    {
+     "contact": "Priya Nair",
+     "contexts": [
+      "advisory",
+      "workshops"
+     ],
+     "channels": [],
+     "referred_by": [
+      "Marta Iversen"
+     ],
+     "crossings": {
+      "referral": 1,
+      "invoice": 1
+     },
+     "amounts_cents": {
+      "invoice": 265000
+     },
+     "last_contact_ts": "2026-12-05T13:45:00Z",
+     "operational_crossings": [
+      "edabd3a3f3a7b4e6d88d4eb917101a30542256569a76c26ee552becea3dc9581"
+     ]
+    }
+   ],
+   "contexts": [
+    "advisory",
+    "workshops"
+   ],
+   "escalation": {
+    "triggered": true,
+    "trigger_entry": "edabd3a3f3a7b4e6d88d4eb917101a30542256569a76c26ee552becea3dc9581",
+    "trigger_form": "invoice",
+    "trigger_contact": "Priya Nair"
+   }
+  },
+  "inherited_state_digest": "e6d5d9cac59dc3807c5f6f12ccbad84599aa8ac8bb21c1c83a79baf58508c063"
+ },
+ "escalation": {
+  "trigger_entry": "edabd3a3f3a7b4e6d88d4eb917101a30542256569a76c26ee552becea3dc9581",
+  "trigger_form": "invoice",
+  "trigger_disposition": "act",
+  "trigger_contact": "Priya Nair",
+  "fact_crossings_before_trigger": [
+   "67e79d082bc487b35cb50b5f31cf5dfd763f5bcacfbeb45eb743ef81b6caac6f",
+   "c22cc42406e234c4983e937014831030c9074522536debff943f1f81fc47f857"
+  ]
+ },
+ "crm": {
+  "intake_digest": "sha256:7debfd7c1cf5c99d43702c8ef033fddcc0fd8d80ea6d260ac4e5a2bffcf56e85",
+  "intake_source": "derived from the accumulated contacts record at escalation",
+  "crm_digest": "sha256:562febd968deb70abb7180ec29494944dea1f9d6c6f3e52ec5c39644ba3f0dc5",
+  "leads": [
+   {
+    "lead": "L-1",
+    "contact": "Marta Iversen",
+    "unit": "advisory",
+    "agent": "owner",
+    "stage": "contacted"
+   },
+   {
+    "lead": "L-2",
+    "contact": "Tomas Rey",
+    "unit": "advisory",
+    "agent": "owner",
+    "stage": "contacted"
+   },
+   {
+    "lead": "L-3",
+    "contact": "Priya Nair",
+    "unit": "advisory",
+    "agent": "owner",
+    "stage": "contacted"
+   }
+  ],
+  "generator": "vendor/generate_crm.py, byte-identical to ~/workspace/crm-proof/generate_crm.py (sha256 270a0928...23afb)"
+ },
+ "bystander": {
+  "capability": "INVOICING",
+  "genesis_at_close": null,
+  "note": "shipped in the same register, never required: no genesis in any chain at segment close"
+ },
+ "final_state": {
+  "kv_entries": 3,
+  "kv_head": "477b46fd47f1105a1073d90a5819c62da21334046e407938ee25d733cb617439",
+  "assistant_entries": 2,
+  "assistant_head": "c35aa56103f559a12f1bd4ba296ffa2abcd46a0dc9a42cf61d25bb978f0b3e27",
+  "contacts_entries": 7,
+  "contacts_head": "edabd3a3f3a7b4e6d88d4eb917101a30542256569a76c26ee552becea3dc9581",
+  "crm_entries": 3,
+  "crm_head": "b0668c2c997b7c65134bf47dbdc6066241207da53ceb8995ae2846e810b8e5bc"
+ },
+ "verdict": "CONTACTS GENESIS REPLAY: MATCH"
+}
