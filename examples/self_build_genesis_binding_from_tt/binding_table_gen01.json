@@ -1,0 +1,44 @@
+{
+ "branch_roles": [
+  "ASSISTANT",
+  "NODE"
+ ],
+ "chain_grammar": "entry = {seq, prev, hash, payload}; hash = sha256 over canonical JSON of {seq, prev, payload} (sorted keys, separators (',',':'), ensure_ascii=False); the KV trunk's first prev = GENESIS; a branch chain's first prev = the genesis digest, never the string GENESIS",
+ "generation": "GEN 01",
+ "kv_id": "fixture-kv",
+ "seed_rule": {
+  "bifurcation": {
+   "binds": [
+    "genesis_digest",
+    "branch_role",
+    "branch_root"
+   ],
+   "branch_root": "the hash of the branch chain's first entry; it depends only on the genesis and the branch's first act, never on the bifurcation receipt itself, so the binding is not circular",
+   "form": "a receipt on the KV trunk chain, one per branch, recorded after the branch is rooted"
+  },
+  "branch_genesis": {
+   "first_prev": "the genesis digest — the branch does not start from the string GENESIS; that shared root is the point of the construction"
+  },
+  "branch_identity": {
+   "derivation": "identity = sha256(genesis_digest | branch_role), hex digest of the UTF-8 string",
+   "echoes": "the StegNode production identity cure: identity_binding = sha256(table_digest | birth act) — here the genesis is the birth act, and the branch role distinguishes the branches born of it; identity is a derivation, never a mint"
+  },
+  "genesis": {
+   "count_per_kv_build": 1,
+   "digest": "the genesis entry's hash under the chain grammar — the single value every branch of the build hangs from",
+   "form": "the KV trunk chain's first entry; payload kind = genesis, carrying the build's seed"
+  },
+  "verification_rule": {
+   "failed_predicates": [
+    "GENESIS_MISMATCH",
+    "BIFURCATION_MISSING",
+    "BIFURCATION_RECOMPUTE"
+   ],
+   "internal_replay_alone": "necessary, not sufficient: a foreign branch can replay MATCH against its own genesis and still hold no standing in this build",
+   "standing": "branch replay MATCH AND bifurcation receipt recompute AND genesis equality"
+  }
+ },
+ "spec": "Genesis binding governing table GEN 01 (the seed rule; a cure generation under QUEUE__WORK__COMPANY__KV__CAPABILITY__PROOFS__01, following the principal's correction of 2026-12-05: 'The Assistant is meant to be built with the KV build by seed. Same genesis receipt bifurcated and bound. And the KV node. Same thing.'). Components built with a KV build are not born independently: one genesis receipt — the KV build's genesis — bifurcates, each component's chain begins from that same genesis, and a bifurcation receipt binds each branch to the genesis. A branch's internal replay MATCH is therefore not its standing; its standing is replay MATCH plus the binding check against the shared genesis. This table states the seed rule as data.",
+ "stage": "GENESIS_BINDING",
+ "table_digest": "sha256:a7a1c370104d8099c217fce4f6d7c5715a148b44e77761b106a117100ce84d33"
+}
