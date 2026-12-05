@@ -1,0 +1,20 @@
+{
+ "expected": "DNS STAGE REPLAY: MATCH",
+ "checks": [
+  "faced proof chain replays",
+  "all eight chains replay",
+  "all eight trajectories are table rows ending STANDING",
+  "DNS registration bound to the faced proof chain head",
+  "one combined crossing_id links all eight chains",
+  "the name read STALE when the bound record moved and re-derived CURRENT, standing intact",
+  "combined birth re-runs clean from the packaged generators",
+  "regenerated node_chain byte-identical to packaged chain",
+  "regenerated app_chain byte-identical to packaged chain",
+  "regenerated browser_chain byte-identical to packaged chain",
+  "regenerated os_chain byte-identical to packaged chain",
+  "regenerated network_chain byte-identical to packaged chain",
+  "regenerated vm_chain byte-identical to packaged chain",
+  "regenerated cloud_chain byte-identical to packaged chain",
+  "regenerated dns_chain byte-identical to packaged chain"
+ ]
+}
