@@ -1,0 +1,83 @@
+{
+ "funded": "StegVerse ecosystem build (internal fixture proof; no external or customer funds)",
+ "generation": "GEN 01",
+ "members": [
+  {
+   "path": "FUNDING__STATEMENT.md",
+   "sha256": "d003005a596a672f58fb43fe2774ccf81a1e5737d2233b7ad3f9fc603d2d2408",
+   "size": 643
+  },
+  {
+   "path": "README.md",
+   "sha256": "698459cfc17e8f0940c6daa27b80fe456f9e9fe75a6f9fc66251a604dfc6b1a3",
+   "size": 5565
+  },
+  {
+   "path": "build_manifest.py",
+   "sha256": "17f1d2009b2116cb3528abc89f6c44ef448156e233981831ab4cffce0e7e2359",
+   "size": 1286
+  },
+  {
+   "path": "check_intake.py",
+   "sha256": "dce0d192750e0f0f07787a171deab314c0e5f5faa1e0048910614b197e6c0237",
+   "size": 2588
+  },
+  {
+   "path": "crm_engine.py",
+   "sha256": "9a09dfb53f48beca7bd9c1773f5a2d1ed9b7d40b8318b3559706f228fc1b9735",
+   "size": 3485
+  },
+  {
+   "path": "crossings/companykv_chain.jsonl",
+   "sha256": "583888f61a2ef8d88192a71b7b3f3875498ce751ebeb7325aa5c2a923915a007",
+   "size": 7926
+  },
+  {
+   "path": "demo.md",
+   "sha256": "2ebd17efcd43653803154ccf20171b54c88313dfef16502474c75c05c7f9c010",
+   "size": 1769
+  },
+  {
+   "path": "expected_result.json",
+   "sha256": "a0e082983bb752f518bb107eeaac8feb2dcb11c81841ff73e0421097bccbc47e",
+   "size": 1130
+  },
+  {
+   "path": "generate_crm.py",
+   "sha256": "270a09281944bb2d59a9d656d03c0567279c6cdaa9cf77d37f18d03042523afb",
+   "size": 3884
+  },
+  {
+   "path": "generated/crm.json",
+   "sha256": "6ab3f2583c8ec0ee9c88dc39fb1b595fc6bc12838fbe7ab565d85f753fabba0d",
+   "size": 2552
+  },
+  {
+   "path": "intake_gen01.json",
+   "sha256": "ccaf117cf6abaa0fa5c397f973c59398195fcaa714c47b83ca1dc9359a8220ae",
+   "size": 2689
+  },
+  {
+   "path": "run_proof.py",
+   "sha256": "c03c20d6088b0d78d7fc2d28f8e675d4e950dcef706e7354d0b681be1f124424",
+   "size": 8448
+  },
+  {
+   "path": "run_segment.py",
+   "sha256": "6a875fb4416c86e5246db223bf01156ca630bca9a85075d64ba3d03d651bf907",
+   "size": 8473
+  },
+  {
+   "path": "segment.json",
+   "sha256": "21136b17af2736c4a4084d9ecb907f19d1a2cd4a7928425850728f36154880fe",
+   "size": 2848
+  },
+  {
+   "path": "self_check.py",
+   "sha256": "5c2f12971f03f8afd6d0d76d34f0672fa2aa710373ca1afef18d1c8d3a377df6",
+   "size": 2410
+  }
+ ],
+ "package": "CRM CAPABILITY PROOF (CompanyKV CRM, W-1)",
+ "project_id": "COMPANY-KV-CRM-001"
+}
