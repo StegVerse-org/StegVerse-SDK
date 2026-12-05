@@ -1,0 +1,85 @@
+{
+ "demo": "SELF_BUILD_DNS_FROM_TT_GEN02",
+ "library_form": "a claim in segment form: an initial state, a final state, and the receipted crossings between them; the replay is the verification",
+ "claim": "The DNS stage of the generation discipline - the last stage of the ladder: a StegDNS generated from the DNS transition table alone, combined with the StegCloud, StegVM, StegNetwork, StegOS, StegBrowser, StegApp, and StegNode (GEN 05) from the stages below, the eight derived separately and born together at the time of one crossing. A name is registered against the proof chain, resolves by derivation at query time, reads STALE when the bound record moves, and is re-derived CURRENT against the record as it now stands.",
+ "initial_state": {
+  "dns": "ABSENT",
+  "dns_table": "TRANSITION__TABLE__DNS__GEN01",
+  "dns_table_digest": "sha256:155023ee17f4f3953dbb711368ef043cd48ec2eee0b5bf9fc4f7fbcbe9e1c1d6",
+  "cloud_table_digest": "sha256:17d04ed9b8a03120659482a64cb4c82c1282a0e96018ecaa43717b2d6af98ae2",
+  "vm_table_digest": "sha256:7cc28a81f9a6cba19c4d9f956d68e7e9dea8dd03e616da8350b1e9292f737d76",
+  "network_table_digest": "sha256:da55f6bc0702024f6dab5ec0b2a410cd8e7fdca0750b7d1a9f72ce50512dac58",
+  "os_table_digest": "sha256:cd6363fc877c83a96c46f5b452366db2719a39ef1373d077e6860194936dcafb",
+  "browser_table_digest": "sha256:d718c1e136a3b4ffadd4f157974b91234b5076bb3c8de1079bf7146ae15b61f9",
+  "app_table_digest": "sha256:7e3d9276b4c203931cd8992a2cafb76adfed87313f3bb98ff49ccbc8e33871ab",
+  "node_table_digest": "sha256:c96bb790ad7cef1f81ea005d5ec780808991a0265503dcccbf4ef0faf4d7a5ca",
+  "node_table": "TRANSITION__TABLE__GEN05 (declaration layer in force)",
+  "faced_record": "SV-011 proof chain for crossing (SV-011/crossing), 6 entries",
+  "faced_head": "c65b47156918e56a4a6fcbc723be697a854e9f6396251a535693a2b3653c9ef7"
+ },
+ "crossings": [
+  {
+   "run": "COMBINED CROSSING, DNS STAGE - regenerated under the GEN 02 cured node generator (2026-12-05), same combined drive as the filed GEN 01 run",
+   "chains": {
+    "node": {
+     "file": "crossings/node_chain.jsonl",
+     "entries": 8,
+     "head": "b24905260aa9665c8d2b1a27b4006d949fcdc632198a654936dae5097cdc42b0",
+     "file_sha256": "2ce6ac0145baf275a3b5edb14ec79a83e899cd1e5d0a5b550d94e4795cc50af1"
+    },
+    "app": {
+     "file": "crossings/app_chain.jsonl",
+     "entries": 9,
+     "head": "f0955eec9734d0ee45ef556706a4855eb822524c535729827b7699d77caffe04",
+     "file_sha256": "225f7ba52da016583e899eb1a386c5c03a8343d96d368fe590ec274365a74c67"
+    },
+    "browser": {
+     "file": "crossings/browser_chain.jsonl",
+     "entries": 9,
+     "head": "4eea1c56852bf73b8f619e731b9a9c49cd3cfdb9c7134bb3388b44b639f8b29c",
+     "file_sha256": "590e7dc14416e893c708bc3b6d560306ba0fe206408c3069dd84f1654fd0e813"
+    },
+    "os": {
+     "file": "crossings/os_chain.jsonl",
+     "entries": 8,
+     "head": "9cbf6765f938baf02f84403bcd7a19017b0165cb53dc08a7954bc2ceff96d04a",
+     "file_sha256": "a28c93b191377780d1f38290d81f170b4c2b48432819fb90f8b6630acae895ac"
+    },
+    "network": {
+     "file": "crossings/network_chain.jsonl",
+     "entries": 9,
+     "head": "467145bccef6b4b2820f9011ffa11bea94c76b8bcda34d78ddc7506f169eb3a4",
+     "file_sha256": "18bf5539e337ac143b1ff092649c390a8965b55ae9111f5f99ddab5e05a9fa81"
+    },
+    "vm": {
+     "file": "crossings/vm_chain.jsonl",
+     "entries": 9,
+     "head": "87931b82d29ede2a4f27ea39145575ec72e24f5c7cb073b9c56c5b9c81f01b34",
+     "file_sha256": "ee6f204471b980b18556676012c318dfb798dcc9c50b7ab4ee2c209369bd4461"
+    },
+    "cloud": {
+     "file": "crossings/cloud_chain.jsonl",
+     "entries": 9,
+     "head": "d39d2e75bafe5f17647865085cbd32babbba2d3e7f811a08f3f81339775e300c",
+     "file_sha256": "2cdf875c380cf2418ba23c1519347d19f87e6a619b02c9527289d1c1995cba16"
+    },
+    "dns": {
+     "file": "crossings/dns_chain.jsonl",
+     "entries": 11,
+     "head": "e47e05cb873f9300b471bb0a609209881457fa21b07b3c989357ed4556abe7c5",
+     "file_sha256": "c54c94d8fe5f9e562355b57439854596c7626ce14982435e2f209c706f80bfa3"
+    }
+   },
+   "outcome": "one crossing_id on all eight chains; eight standings by eight replays (node by its own chain, app by the faced proof chain, browser by the record it presented, OS by the hosted node record, network by the carried OS record, VM by the hosted network record, cloud by the placement records, DNS by the record it names); the bound record moved mid-life, the name read STALE with resolutions SHADOWED, and was re-derived CURRENT, its standing intact. The proof chain was read, never written."
+  }
+ ],
+ "final_state": {
+  "all_levels": "released; nothing resident at any level between crossings",
+  "standings": "STANDING at all eight levels, each by its own replay basis",
+  "ladder": "node, app, browser, OS, network, VM, cloud, DNS - the ladder is complete; every stage stands as its own segment and none inherits another's standing"
+ },
+ "verify": "python3 combined_crossing.py regenerates the combined birth; python3 replay_segment.py verifies the packaged segment AND re-runs the combined birth from the packaged generators, requiring all eight regenerated chains byte-identical to the packaged ones (prints DNS STAGE REPLAY: MATCH). Standard library only, no network.",
+ "bounds": "DNS stage only; it completes the ladder and inherits nothing from the stages below - each stage was its own experiment. The DNS and CLOUD tables were born with the GEN 05 declaration layer (exit declarations and terminal bindings). Generator authorship bound as in SELF_BUILD_FROM_TT.",
+ "generation": "GEN 02 - the cured generation. GEN 01 (examples/self_build_dns_from_tt) stands as filed; nothing in it was edited.",
+ "generation_note": "The combined package carried the bundled node generator, which minted the node genesis identity from os.urandom. GEN 02 cures the bundled node generator (identity derived: sha256(table digest | birth act), the production StegNode derivation) and extends the replay with regeneration byte-identity gates. Measured at the cure: the regenerated APP chain, BROWSER chain, OS chain, NETWORK chain, VM chain, CLOUD chain, and DNS chain are all byte-identical to GEN 01's filed chains (app head f0955eec9734d0ee45ef556706a4855eb822524c535729827b7699d77caffe04; browser head 4eea1c56852bf73b8f619e731b9a9c49cd3cfdb9c7134bb3388b44b639f8b29c; OS head 9cbf6765f938baf02f84403bcd7a19017b0165cb53dc08a7954bc2ceff96d04a; network head 467145bccef6b4b2820f9011ffa11bea94c76b8bcda34d78ddc7506f169eb3a4; VM head 87931b82d29ede2a4f27ea39145575ec72e24f5c7cb073b9c56c5b9c81f01b34; cloud head d39d2e75bafe5f17647865085cbd32babbba2d3e7f811a08f3f81339775e300c; DNS head e47e05cb873f9300b471bb0a609209881457fa21b07b3c989357ed4556abe7c5) - none of those levels carried the defect; the regenerated NODE chain differs from GEN 01's filed node chain only through the cured genesis identity and its hash cascade (same 8 entries, same trajectory). The bundled node generator in this package is the GEN 05 engine variant (declaration-layer table, replay_foreign, UNREAD/CURRENT readability states), distinct from the GEN 04-lineage generator cured in the node, app, browser, and OS packages; the cure applied to it is the same one-line derivation, in the same production form. A second, mechanical fix rides in this generation: GEN 01's combined_crossing.py copied the produced chains into crossings/ without creating the directory - it worked only inside the shipped package, where the directory already exists; GEN 02's driver creates its output directory, so the birth re-runs from a bare copy of the package files."
+}
