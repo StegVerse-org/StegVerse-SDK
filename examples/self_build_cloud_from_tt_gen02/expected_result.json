@@ -1,0 +1,19 @@
+{
+ "checks": [
+  "faced proof chain replays",
+  "all seven chains replay",
+  "all seven trajectories are table rows ending STANDING",
+  "cloud summon bound to the faced proof chain head",
+  "one combined crossing_id links all seven chains",
+  "cloud trajectory DEGRADED by a localized member loss and re-derived CURRENT, standing intact",
+  "combined birth re-runs clean from the packaged generators",
+  "regenerated node_chain byte-identical to packaged chain",
+  "regenerated app_chain byte-identical to packaged chain",
+  "regenerated browser_chain byte-identical to packaged chain",
+  "regenerated os_chain byte-identical to packaged chain",
+  "regenerated network_chain byte-identical to packaged chain",
+  "regenerated vm_chain byte-identical to packaged chain",
+  "regenerated cloud_chain byte-identical to packaged chain"
+ ],
+ "expected": "CLOUD STAGE REPLAY: MATCH"
+}
