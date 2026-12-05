@@ -1,0 +1,53 @@
+{
+ "demo": "SELF_BUILD_OS_FROM_TT",
+ "library_form": "a claim in segment form: an initial state, a final state, and the receipted crossings between them; the replay is the verification",
+ "claim": "The OS stage of the generation discipline: a StegOS generated from the OS transition table alone, combined with the StegBrowser, StegApp, and StegNode from the stages below, the four derived separately and born together at the time of one crossing - the OS booting to host the act and dispatching its crossing - and all four released at the crossing's receipt.",
+ "initial_state": {
+  "os": "ABSENT",
+  "os_table": "TRANSITION__TABLE__OS__GEN01",
+  "os_table_digest": "sha256:cd6363fc877c83a96c46f5b452366db2719a39ef1373d077e6860194936dcafb",
+  "browser_table_digest": "sha256:d718c1e136a3b4ffadd4f157974b91234b5076bb3c8de1079bf7146ae15b61f9",
+  "app_table_digest": "sha256:7e3d9276b4c203931cd8992a2cafb76adfed87313f3bb98ff49ccbc8e33871ab",
+  "node_table_digest": "sha256:fcd31cd3ceab9c7dcbba1128297605927c86fe766525db3feca0d69fc2363042",
+  "faced_record": "SV-011 proof chain for crossing (SV-011/crossing), 6 entries",
+  "faced_head": "c65b47156918e56a4a6fcbc723be697a854e9f6396251a535693a2b3653c9ef7"
+ },
+ "crossings": [
+  {
+   "run": "COMBINED CROSSING, OS STAGE (2026-12-05)",
+   "chains": {
+    "node": {
+     "file": "crossings/node_chain.jsonl",
+     "entries": 8,
+     "head": "ce887f7672a28da99f4fb5d15c20e6faa35c47c3defe35c78d2f0c8116320d8e",
+     "file_sha256": "421ae73826b64ba6c95caaeb9897cd2e85804904f6a2ea9ad951f1f69e1314ed"
+    },
+    "app": {
+     "file": "crossings/app_chain.jsonl",
+     "entries": 9,
+     "head": "5da2037ea52271a5a326a50ccaef89b0b975da770c331d2a3a88dec74cc00eae",
+     "file_sha256": "2505073468e0dcc7127b8c26274909deaeea2dc03bbebd308e8458a255818e4e"
+    },
+    "browser": {
+     "file": "crossings/browser_chain.jsonl",
+     "entries": 9,
+     "head": "f189cc57a880edd8df9674138f271a98a199889bad9781fd9c62d00a152a1ec6",
+     "file_sha256": "18679f064234e86aac168f9785cf0a89efecde5eb1a75ce29bb4d75a52481d60"
+    },
+    "os": {
+     "file": "crossings/os_chain.jsonl",
+     "entries": 9,
+     "head": "b93988085a668baae4dcb93fcf3e735f8a801789194882ecba28a0f23cbfbfd2",
+     "file_sha256": "74ab94c23869f675ce674012bda16747e2b0b67941f3f031944a53cc9341d645"
+    }
+   },
+   "outcome": "one crossing_id on all four chains; the OS booted bound to the proof chain, hosted the act, and dispatched the crossing; four standings by four replays - node by its own chain, app by the faced proof chain, browser by the record it presented, OS by the hosted node record; shutdown last. The proof chain was read, never written."
+  }
+ ],
+ "final_state": {
+  "all_levels": "released; nothing resident at any level between crossings",
+  "standings": "STANDING at all four levels, each by its own replay basis"
+ },
+ "verify": "python3 combined_crossing.py regenerates the combined birth; python3 replay_segment.py verifies the packaged segment (prints OS STAGE REPLAY: MATCH). Standard library only, no network.",
+ "bounds": "OS stage only; network, VM, cloud, and DNS are their own experiments and inherit nothing. Generator authorship bound as in SELF_BUILD_FROM_TT."
+}
