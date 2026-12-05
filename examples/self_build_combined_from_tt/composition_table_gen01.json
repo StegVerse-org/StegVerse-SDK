@@ -1,0 +1,128 @@
+{
+ "aspects": [
+  {
+   "aspect": "SEED_BINDING",
+   "rows": [
+    {
+     "aspect": "SEED_BINDING",
+     "binding": "the genesis digest is that entry's hash under the chain grammar; no component of the build may root anywhere else",
+     "block": "C1 SEED",
+     "element": "GENESIS",
+     "receipt": "the genesis entry stands at seq 1 of the KV/CRM chain, carrying the build seed and the intake digest",
+     "row_digest": "sha256:58ae8a050d2d1891c97579115d2bee6f08a3048b260153b703d06e392e817de5",
+     "rule": "one genesis receipt per CompanyKV build: it is the KV/CRM chain's first entry and the single root every component of the build hangs from"
+    },
+    {
+     "aspect": "SEED_BINDING",
+     "binding": "branch standing is the conjunction: branch replay MATCH AND bifurcation receipt recompute AND genesis equality; the failed predicates are GENESIS_MISMATCH, BIFURCATION_MISSING, BIFURCATION_RECOMPUTE",
+     "block": "C1 SEED",
+     "element": "BIFURCATION",
+     "receipt": "the bifurcation receipt stands on the KV/CRM chain after the branch is rooted; the branch root is the hash of the branch's first entry, so the binding is not circular",
+     "row_digest": "sha256:5a18cfaaba97332ca4979c9fbe6ca1e944fcf4ae598605b2f664e980a77d3ea1",
+     "rule": "the Assistant branch is born from the genesis: its chain's first prev is the genesis digest, never the string GENESIS, and a bifurcation receipt on the KV/CRM chain binds {genesis digest, branch role ASSISTANT, branch root}"
+    },
+    {
+     "aspect": "SEED_BINDING",
+     "binding": "the identity recomputes from the genesis digest and the role alone",
+     "block": "C1 SEED",
+     "element": "BRANCH_IDENTITY",
+     "receipt": "the bifurcation receipt carries the derived identity beside the genesis and the root",
+     "row_digest": "sha256:2fe6bdebb46cf9aed6912f68ef04217537423fc2cbdb38813af716d36bbf4bd8",
+     "rule": "branch identity = sha256(genesis_digest | branch_role): a derivation, never a mint (the StegNode identity cure with the genesis as the birth act)"
+    }
+   ]
+  },
+  {
+   "aspect": "CRM_GENERATION",
+   "rows": [
+    {
+     "aspect": "CRM_GENERATION",
+     "binding": "no element of the CRM may come from anywhere else; a change in the business is a new intake generation, not an edit",
+     "block": "C2 CRM",
+     "element": "INTAKE",
+     "receipt": "the crm_generated act on the KV/CRM chain binds the intake digest",
+     "row_digest": "sha256:1f761d3375b12e1599e46b614959c818c992a315888a9fd5fd6baebeb45b3169",
+     "rule": "the CRM's governing table is the W-1 intake record, reused byte-identical (vendor/intake_gen01.json) and pinned by the W-1 intake digest"
+    },
+    {
+     "aspect": "CRM_GENERATION",
+     "binding": "regeneration from the intake must be byte-identical to the generated CRM the segment ran on",
+     "block": "C2 CRM",
+     "element": "GENERATION",
+     "receipt": "the crm_generated act binds the generated CRM's digest beside the intake digest",
+     "row_digest": "sha256:59853b7dc01ae8faf860b66a50c1b6d19d20c319d18d7c84c36888b56fff03af",
+     "rule": "the CRM - transition table, commission rules, follow-up cadence, agent roster, automation rules - derives from the intake by the W-1 generator form (vendored byte-identical, provenance noted in the README)"
+    }
+   ]
+  },
+  {
+   "aspect": "ASSISTANT_SCOPE",
+   "rows": [
+    {
+     "aspect": "ASSISTANT_SCOPE",
+     "binding": "an act over the CRM that stands on neither record does not exist in this composition; a branch mirror whose refs name no standing KV entry is void",
+     "block": "C3 ASSISTANT",
+     "element": "ACT_SCOPE",
+     "receipt": "branch mirrors carry refs.kv_entry = the KV/CRM chain entry hash; follow_up receipts carry refs.due_entry = the KV entry that set the lead's current stage",
+     "row_digest": "sha256:71d3bc0d8d097646d507abdf8946d7273ccb34a12cd0155c215677c375e864d5",
+     "rule": "the Assistant's acts over the CRM are exactly: the CRM state acts (crm_generated, lead_created, stage_transition, transition_refused, automation, commission_crossing), receipted on the KV/CRM chain with actor = assistant and mirrored as W-3 receipts on the bound branch whose refs name the KV entry performed; and the Assistant's working acts (follow_up), receipted on the branch alone, each citing the KV entry that grounds the obligation it answers"
+    },
+    {
+     "aspect": "ASSISTANT_SCOPE",
+     "binding": "the refusal is final for that act; pipeline state is a fold of successful transitions only",
+     "block": "C3 ASSISTANT",
+     "element": "GOVERNANCE",
+     "receipt": "the transition_refused entry stands on the KV/CRM chain and its stage_refused mirror stands on the branch",
+     "row_digest": "sha256:cf9cfe618191adcfe80a90606f1f5e40d4268bfac652f862b10455fc9ee6f13e",
+     "rule": "a stage transition outside the generated table is refused: receipted on the KV/CRM chain with predicate TRANSITION_NOT_ADMISSIBLE, the lead unmoved, and mirrored on the branch as a blocked act"
+    },
+    {
+     "aspect": "ASSISTANT_SCOPE",
+     "binding": "the derivation reads the branch and the W-3 table and nothing else; a rundown line that is not a fold of branch entries does not exist",
+     "block": "C3 ASSISTANT",
+     "element": "RUNDOWN",
+     "receipt": "the segment records the derived rundown and its digest; the replay re-derives it blind and compares",
+     "row_digest": "sha256:33edc722c33db9fa4ca5dca935261e07e3e6a21e5771fbbca8c843a692e41a80",
+     "rule": "the Assistant's rundown over this composition is the W-3 derivation - the vendored deriver and governing table, byte-identical - run on the bound branch: a fold of the branch's assistant receipts at query time, nothing stored"
+    }
+   ]
+  },
+  {
+   "aspect": "EOS_GROUNDING",
+   "rows": [
+    {
+     "aspect": "EOS_GROUNDING",
+     "binding": "an answer citing a record outside the named two is not an answer of this composition",
+     "block": "C4 EOS",
+     "element": "TWO_RECORDS",
+     "receipt": "every fragment of every answer names its record of origin",
+     "row_digest": "sha256:416827df6179998b35a234a1d6764177a337fdff8e20c935913f5ae903752b50",
+     "rule": "EOS grounds over exactly two records in this composition: RECORD_KV, the KV/CRM chain, and RECORD_ASSISTANT, the bound Assistant branch; no other record grounds an answer"
+    },
+    {
+     "aspect": "EOS_GROUNDING",
+     "binding": "a fragment whose value does not recompute against the record it names voids the answer; an answer whose fragments span both records stands only while both records stand - withheld, either record leaves it ungrounded",
+     "block": "C4 EOS",
+     "element": "JOIN_RULE",
+     "receipt": "the answer receipt carries fragments[] with record tags and citations[] as the cited entry digests",
+     "row_digest": "sha256:cbe3c097f200a8e7549ebd6d63192925ee25afe3261303c01df90097a0099d09",
+     "rule": "an answer may cite across both records; every fragment names its record of origin, the entry digest within that record, the field, and the value; derived fields name their derivation and may carry a subject"
+    },
+    {
+     "aspect": "EOS_GROUNDING",
+     "binding": "absence of grounding in the joined record is a docket entry, not an invitation to invent",
+     "block": "C4 EOS",
+     "element": "OPEN_MATTER",
+     "receipt": "the open-matter receipt carries the question and the derived matter id; the docket is derived at query time from the answers chain",
+     "row_digest": "sha256:db55b1cee9477745fd918acd646d330b8f94024e375a3bac9f09de8a01ca5b53",
+     "rule": "a question with no grounding in either record is an OPEN MATTER: it is docketed, never answered by fabrication"
+    }
+   ]
+  }
+ ],
+ "generation": "GEN 01",
+ "kv_id": "fixture-companykv",
+ "spec": "Combined governing elements GEN 01 (W-4, QUEUE__WORK__COMPANY__KV__CAPABILITY__PROOFS__01): the composition of three proven capabilities in one CompanyKV - the Assistant born bound to the KV by seed (the genesis binding), a CRM generated from the W-1 intake, and EOS answering over the joined record of both chains. A composition of proven capabilities is not thereby proven; this table states the composition's own governing elements as data, and the segment's replay verifies the composition-specific properties: the binding in situ, the mirrors between the records, the rundown over the bound branch, cross-record citation with its withheld-record control, and the docketing of the ungrounded.",
+ "stage": "COMBINED_CRM_ASSISTANT_EOS",
+ "table_digest": "sha256:fca7113f8fc858bf23add3ab4c09bd95a5f017db53588b870f55764cddf01daf"
+}

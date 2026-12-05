@@ -1,0 +1,11 @@
+{
+ "determined": 0,
+ "matters": [
+  {
+   "matter": "MATTER-ECF5F48A",
+   "question": "What will next quarter's pipeline conversion rate be?",
+   "state": "OPEN"
+  }
+ ],
+ "open": 1
+}

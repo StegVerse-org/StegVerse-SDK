@@ -1,0 +1,138 @@
+{
+ "agents": {
+  "ana": {
+   "name": "Ana Ruiz",
+   "units": [
+    "north"
+   ]
+  },
+  "ben": {
+   "name": "Ben Osei",
+   "units": [
+    "north",
+    "south"
+   ]
+  },
+  "cid": {
+   "name": "Cid Park",
+   "units": [
+    "online"
+   ]
+  },
+  "dee": {
+   "name": "Dee Novak",
+   "units": [
+    "south"
+   ]
+  }
+ },
+ "automation_rules": [
+  {
+   "action": "enqueue_follow_up",
+   "detail": "send the qualification pack and book the follow-up call",
+   "on_stage": "qualified"
+  },
+  {
+   "action": "enqueue_onboarding",
+   "detail": "open customer onboarding for the won lead",
+   "on_stage": "won"
+  }
+ ],
+ "commission_formula": "total = floor(amount_cents * rate_bps / 10000); agent_payout = floor(total * agent_bps / 10000); house = total - agent_payout",
+ "company": "Harbor & Vale Group",
+ "crm_digest": "sha256:da8e0c3b5f734af16945be2ca54813e910de80716901ac92bb985c7f4101e245",
+ "exit_stages": [
+  "lost"
+ ],
+ "follow_up_cadence_days": {
+  "contacted": 3,
+  "negotiation": 2,
+  "new_lead": 2,
+  "proposal": 4,
+  "qualified": 5
+ },
+ "generation": "GEN 01",
+ "intake_digest": "sha256:7b3e9b1636fbb360cd88ab2a5386237e53811757924a4a2fd0af99cc13a96c87",
+ "kv_id": "fixture-companykv",
+ "spec": "CRM generated from intake GEN 01 \u2014 a derivation, never hand-configured. The transition table, commission rules, cadence, roster, and automation rules below are folds of the intake record; a business change is a new intake generation and a new CRM generation.",
+ "stages": [
+  "new_lead",
+  "contacted",
+  "qualified",
+  "proposal",
+  "negotiation",
+  "won"
+ ],
+ "terminal": [
+  "won",
+  "lost"
+ ],
+ "transitions": [
+  {
+   "from": "contacted",
+   "to": "lost"
+  },
+  {
+   "from": "contacted",
+   "to": "qualified"
+  },
+  {
+   "from": "negotiation",
+   "to": "lost"
+  },
+  {
+   "from": "negotiation",
+   "to": "won"
+  },
+  {
+   "from": "new_lead",
+   "to": "contacted"
+  },
+  {
+   "from": "new_lead",
+   "to": "lost"
+  },
+  {
+   "from": "proposal",
+   "to": "lost"
+  },
+  {
+   "from": "proposal",
+   "to": "negotiation"
+  },
+  {
+   "from": "qualified",
+   "to": "lost"
+  },
+  {
+   "from": "qualified",
+   "to": "proposal"
+  }
+ ],
+ "units": {
+  "north": {
+   "commission": {
+    "agent_bps": 7000,
+    "house_bps": 3000,
+    "rate_bps": 1000
+   },
+   "name": "North Retail"
+  },
+  "online": {
+   "commission": {
+    "agent_bps": 8000,
+    "house_bps": 2000,
+    "rate_bps": 800
+   },
+   "name": "Online Direct"
+  },
+  "south": {
+   "commission": {
+    "agent_bps": 6000,
+    "house_bps": 4000,
+    "rate_bps": 1200
+   },
+   "name": "South Retail"
+  }
+ }
+}
