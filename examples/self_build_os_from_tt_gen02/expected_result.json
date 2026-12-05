@@ -1,0 +1,17 @@
+{
+ "expected": "OS STAGE REPLAY: MATCH",
+ "checks": [
+  "faced proof chain replays",
+  "all four chains replay",
+  "all four trajectories are table rows ending STANDING",
+  "app bound to the faced proof chain head",
+  "browser bound to an app-chain head in the final app chain",
+  "OS boot bound to the faced proof chain head",
+  "one combined crossing_id links all four chains",
+  "combined birth re-runs clean from the packaged generators",
+  "regenerated node_chain byte-identical to packaged chain",
+  "regenerated app_chain byte-identical to packaged chain",
+  "regenerated browser_chain byte-identical to packaged chain",
+  "regenerated os_chain byte-identical to packaged chain"
+ ]
+}
