@@ -1,0 +1,120 @@
+{
+ "claim": "the CRM is generated from the intake alone (the intake is its governing table), its acts are governed by the generated table, its commission is the intake rule computed, and its state \u2014 performance, follow-ups, answers \u2014 is a derivation from its own chain at query time",
+ "crm_digest": "sha256:da8e0c3b5f734af16945be2ca54813e910de80716901ac92bb985c7f4101e245",
+ "crossings": {
+  "chain_file": "crossings/companykv_chain.jsonl",
+  "entries": 22,
+  "file_sha256": "583888f61a2ef8d88192a71b7b3f3875498ce751ebeb7325aa5c2a923915a007",
+  "head": "0faa5eef800042948a394a8dbd2de31807991f69fa9b9b135bd1485db35bbbd7"
+ },
+ "derivations_at_query": {
+  "eos_answer": {
+   "commission_paid_out_cents": 17500,
+   "leads_at_or_after_proposal": [
+    "L-1"
+   ],
+   "paid_to": [
+    "ana"
+   ]
+  },
+  "follow_ups_due": [
+   {
+    "due_at": "2026-12-05T12:00:00Z",
+    "lead": "L-2",
+    "stage": "contacted"
+   },
+   {
+    "due_at": "2026-12-04T10:00:00Z",
+    "lead": "L-4",
+    "stage": "new_lead"
+   }
+  ],
+  "performance": [
+   {
+    "agent": "ana",
+    "commission_earned_cents": 17500,
+    "leads": 1,
+    "stages": {
+     "won": 1
+    },
+    "won": 1
+   },
+   {
+    "agent": "ben",
+    "commission_earned_cents": 0,
+    "leads": 2,
+    "stages": {
+     "contacted": 1,
+     "lost": 1
+    },
+    "won": 0
+   },
+   {
+    "agent": "cid",
+    "commission_earned_cents": 0,
+    "leads": 1,
+    "stages": {
+     "new_lead": 1
+    },
+    "won": 0
+   },
+   {
+    "agent": "dee",
+    "commission_earned_cents": 0,
+    "leads": 1,
+    "stages": {
+     "qualified": 1
+    },
+    "won": 0
+   }
+  ],
+  "query_ts": "2026-12-05T13:00:00Z"
+ },
+ "events": {
+  "commission": {
+   "agent_bps": 7000,
+   "agent_payout_cents": 17500,
+   "amount_cents": 250000,
+   "house_bps": 3000,
+   "house_cents": 7500,
+   "rate_bps": 1000,
+   "total_cents": 25000,
+   "unit": "north"
+  },
+  "leads_created": 5,
+  "payout_destination": {
+   "amount_cents": 17500,
+   "to": "ana"
+  },
+  "refusal": {
+   "from": "contacted",
+   "lead": "L-2",
+   "predicate": "TRANSITION_NOT_ADMISSIBLE",
+   "to": "won"
+  },
+  "units": [
+   "north",
+   "south",
+   "online"
+  ]
+ },
+ "final_state": {
+  "entries": 22,
+  "head": "0faa5eef800042948a394a8dbd2de31807991f69fa9b9b135bd1485db35bbbd7",
+  "lead_stages": {
+   "L-1": "won",
+   "L-2": "contacted",
+   "L-3": "qualified",
+   "L-4": "new_lead",
+   "L-5": "lost"
+  }
+ },
+ "initial_state": {
+  "chain_head": "GENESIS",
+  "entries": 0
+ },
+ "intake_digest": "sha256:7b3e9b1636fbb360cd88ab2a5386237e53811757924a4a2fd0af99cc13a96c87",
+ "parent_item": "QUEUE__WORK__COMPANY__KV__CAPABILITY__PROOFS__01 (W-1; market evidence: DEMAND_SIGNAL__SPECIMEN__01)",
+ "segment": "CRM CAPABILITY PROOF GEN 01 \u2014 a CompanyKV CRM generated from the owner's intake, operated by the Assistant, answered by EOS",
+ "verdict": "CRM STAGE REPLAY: MATCH"
+}
