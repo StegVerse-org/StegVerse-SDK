@@ -1,0 +1,325 @@
+{
+ "spec": "StegDNS transition table GEN 01: the DNS stage of the generation discipline, born with the GEN 05 declaration layer in force. A DNS is generated from this table the way the levels below it are generated from theirs. A name is not an address owned and not a residence: it is a binding, born by a registration that names the record it resolves to. A resolution is a derivation at query time from the binding record - never a cached answer carried past the record's move. When the bound record moves, the move is detected by relative change against the bound head and the name reads STALE, its resolutions SHADOWED, until re-derivation. Between acts the name holds nothing; what stands is the binding record. Standing is by replay of the record the name names.",
+ "aspects": [
+  {
+   "aspect": "EXISTENCE",
+   "initial": "ABSENT",
+   "terminals": [
+    "ABSENT"
+   ],
+   "rows": [
+    {
+     "aspect": "EXISTENCE",
+     "block": "D1 REGISTER",
+     "element": "EXISTENCE",
+     "from": "ABSENT",
+     "to": "BOUND",
+     "guard": "an act registers a name",
+     "receipt": "PAIR(registration_receipt, record_binding) - the binding names the record the name resolves to and the head it was bound at",
+     "row_digest": "sha256:5f4c624ccdd28dbb8f8d8244386b62bb19a996af5cd9080979b42c90a8136da9"
+    },
+    {
+     "aspect": "EXISTENCE",
+     "block": "D6 RELEASE",
+     "element": "EXISTENCE",
+     "from": "BOUND",
+     "to": "ABSENT",
+     "guard": "the act completes",
+     "receipt": "the release record; the name holds nothing between acts - what stands is the binding record it can be re-registered from",
+     "row_digest": "sha256:9cb3b6a52c0d7c5433e5b379eb6d617f358ec72df854bd7e09ed5fdcf8fc783e"
+    }
+   ],
+   "exit_declarations": [
+    {
+     "aspect": "EXISTENCE",
+     "from": "ABSENT",
+     "required_to": [
+      "BOUND"
+     ]
+    },
+    {
+     "aspect": "EXISTENCE",
+     "from": "BOUND",
+     "required_to": [
+      "ABSENT"
+     ]
+    }
+   ],
+   "terminal_bindings": [
+    {
+     "aspect": "EXISTENCE",
+     "state": "ABSENT",
+     "kind": "resting",
+     "exits": "declared",
+     "note": "gone between acts; rebirth is by the declared registration exit"
+    }
+   ]
+  },
+  {
+   "aspect": "INPUT",
+   "initial": "UNRECORDED",
+   "terminals": [
+    "RECORDED"
+   ],
+   "rows": [
+    {
+     "aspect": "INPUT",
+     "block": "D2 SUBMISSION",
+     "element": "INPUT",
+     "from": "UNRECORDED",
+     "to": "RECORDED",
+     "guard": "none - submission of a name is unconditional at ingress; governance binds registration and resolution",
+     "receipt": "the submission record on the DNS chain",
+     "row_digest": "sha256:2a9644a349ca17d2b2cc9b12b301217feeb474457927b40f5d9be8d0bcd4774c"
+    }
+   ],
+   "exit_declarations": [
+    {
+     "aspect": "INPUT",
+     "from": "UNRECORDED",
+     "required_to": [
+      "RECORDED"
+     ]
+    }
+   ],
+   "terminal_bindings": [
+    {
+     "aspect": "INPUT",
+     "state": "RECORDED",
+     "kind": "sink",
+     "exits": "none",
+     "note": "a submission, once recorded, does not un-record"
+    }
+   ]
+  },
+  {
+   "aspect": "READABILITY",
+   "initial": "UNREAD",
+   "terminals": [
+    "CURRENT"
+   ],
+   "rows": [
+    {
+     "aspect": "READABILITY",
+     "block": "D3 RESOLUTION",
+     "element": "READABILITY",
+     "from": "UNREAD",
+     "to": "CURRENT",
+     "guard": "query",
+     "receipt": "the resolution record; a resolution is derived from the binding record at query time, never carried as a cached answer",
+     "row_digest": "sha256:dc1bb8873024d231bf4023c68de3e07abf2adfa82a61725845d6fb268bb1e47c"
+    },
+    {
+     "aspect": "READABILITY",
+     "block": "D3 RESOLUTION",
+     "element": "READABILITY",
+     "from": "CURRENT",
+     "to": "STALE",
+     "guard": "the bound record moves after the last resolution",
+     "receipt": "the staleness record; the move is detected by relative change against the bound head, and resolutions downstream read SHADOWED until re-derivation",
+     "row_digest": "sha256:4f7eb21b3ef78ee722614b67ecfedd5fd95da95612f184380b2cfe3a0fe7fbeb"
+    },
+    {
+     "aspect": "READABILITY",
+     "block": "D3 RESOLUTION",
+     "element": "READABILITY",
+     "from": "STALE",
+     "to": "CURRENT",
+     "guard": "re-query - re-derivation against the bound record",
+     "receipt": "the re-resolution record; the name is current again only as the bound record now stands",
+     "row_digest": "sha256:c944aaec5f7d16068257cf3a2960da753974de4c631aad7ac0c9536407810c34"
+    }
+   ],
+   "exit_declarations": [
+    {
+     "aspect": "READABILITY",
+     "from": "UNREAD",
+     "required_to": [
+      "CURRENT"
+     ]
+    },
+    {
+     "aspect": "READABILITY",
+     "from": "CURRENT",
+     "required_to": [
+      "STALE"
+     ]
+    },
+    {
+     "aspect": "READABILITY",
+     "from": "STALE",
+     "required_to": [
+      "CURRENT"
+     ]
+    }
+   ],
+   "terminal_bindings": [
+    {
+     "aspect": "READABILITY",
+     "state": "CURRENT",
+     "kind": "resting",
+     "exits": "declared",
+     "note": "current until the bound record moves"
+    }
+   ]
+  },
+  {
+   "aspect": "CROSSING",
+   "initial": "INSIDE",
+   "terminals": [
+    "OUTSIDE",
+    "HELD"
+   ],
+   "rows": [
+    {
+     "aspect": "CROSSING",
+     "block": "D4 SERVING",
+     "element": "CROSSING",
+     "from": "INSIDE",
+     "to": "OUTSIDE",
+     "guard": "governed door (InTr) admits the resolution; requires EXISTENCE=BOUND",
+     "receipt": "PAIR(receipt_out, receipt_in) at the serving boundary",
+     "row_digest": "sha256:a97e19bd31682de550c3d3cb6cfc563220036f79700a8e4ba74f496055cb781d"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "D4 SERVING",
+     "element": "CROSSING",
+     "from": "INSIDE",
+     "to": "HELD",
+     "guard": "governed door denies the resolution; requires EXISTENCE=BOUND",
+     "receipt": "the hold record; a denied resolution is HELD, not lost",
+     "row_digest": "sha256:596295d4f62df55ed7d031552754d5489605da93e8efdda9a596879e6e757e52"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "D4 SERVING",
+     "element": "CROSSING",
+     "from": "HELD",
+     "to": "OUTSIDE",
+     "guard": "governed door (InTr) admits on re-presentation; requires EXISTENCE=BOUND",
+     "receipt": "PAIR(receipt_out, receipt_in) at the serving boundary",
+     "row_digest": "sha256:7b63d9096040cac1b3ba11a80e7788725b8fcd8a88b762303fd3f754ce0a0eb1"
+    },
+    {
+     "aspect": "CROSSING",
+     "block": "D4 SERVING",
+     "element": "CROSSING",
+     "from": "HELD",
+     "to": "INSIDE",
+     "guard": "the binding is withdrawn by its assertor",
+     "receipt": "the withdrawal record; withdrawal is the assertor act, not a door refusal",
+     "row_digest": "sha256:bf102c861478b2166ad070bf5d10013c7466a8ec38c62944b95ca6244b74e06b"
+    }
+   ],
+   "exit_declarations": [
+    {
+     "aspect": "CROSSING",
+     "from": "INSIDE",
+     "required_to": [
+      "HELD",
+      "OUTSIDE"
+     ]
+    },
+    {
+     "aspect": "CROSSING",
+     "from": "HELD",
+     "required_to": [
+      "INSIDE",
+      "OUTSIDE"
+     ]
+    }
+   ],
+   "terminal_bindings": [
+    {
+     "aspect": "CROSSING",
+     "state": "OUTSIDE",
+     "kind": "sink",
+     "exits": "none",
+     "note": "the resolution was served; nothing leaves OUTSIDE"
+    },
+    {
+     "aspect": "CROSSING",
+     "state": "HELD",
+     "kind": "held",
+     "exits": "declared",
+     "note": "a trajectory may end held; the held state is bound to its declared exits - re-presentation (HELD->OUTSIDE) and withdrawal by the assertor (HELD->INSIDE)"
+    }
+   ]
+  },
+  {
+   "aspect": "STANDING",
+   "initial": "UNCLAIMED",
+   "terminals": [
+    "STANDING",
+    "NOT_STANDING"
+   ],
+   "rows": [
+    {
+     "aspect": "STANDING",
+     "block": "D5 STANDING",
+     "element": "STANDING",
+     "from": "UNCLAIMED",
+     "to": "CLAIMED",
+     "guard": "a claim is asserted against the record",
+     "receipt": "the claim record",
+     "row_digest": "sha256:13cbc6d0a0d23be5cfe45931c0b14805449aa234c4eb2ccbf838e5689b5d1515"
+    },
+    {
+     "aspect": "STANDING",
+     "block": "D5 STANDING",
+     "element": "STANDING",
+     "from": "CLAIMED",
+     "to": "STANDING",
+     "guard": "replay(binding_record) = MATCH",
+     "receipt": "the standing derivation; a name stands only as the record it names stands",
+     "row_digest": "sha256:4f1a44920604f25213d8f44b1ed9424f93acd6d76cf273049418cd962f1fad75"
+    },
+    {
+     "aspect": "STANDING",
+     "block": "D5 STANDING",
+     "element": "STANDING",
+     "from": "CLAIMED",
+     "to": "NOT_STANDING",
+     "guard": "replay(binding_record) != MATCH",
+     "receipt": "the not-standing derivation; a name bound to a record that does not replay does not stand",
+     "row_digest": "sha256:a9cb63680d8d0f464ad3684849bf1f41b694a51354c51a1a04776aacfefb7445"
+    }
+   ],
+   "exit_declarations": [
+    {
+     "aspect": "STANDING",
+     "from": "UNCLAIMED",
+     "required_to": [
+      "CLAIMED"
+     ]
+    },
+    {
+     "aspect": "STANDING",
+     "from": "CLAIMED",
+     "required_to": [
+      "NOT_STANDING",
+      "STANDING"
+     ]
+    }
+   ],
+   "terminal_bindings": [
+    {
+     "aspect": "STANDING",
+     "state": "STANDING",
+     "kind": "sink",
+     "exits": "none",
+     "note": "standing, once derived by replay, is the terminal of the claim"
+    },
+    {
+     "aspect": "STANDING",
+     "state": "NOT_STANDING",
+     "kind": "sink",
+     "exits": "none",
+     "note": "a claim whose replay fails terminates not standing"
+    }
+   ]
+  }
+ ],
+ "table_digest": "sha256:155023ee17f4f3953dbb711368ef043cd48ec2eee0b5bf9fc4f7fbcbe9e1c1d6"
+}
