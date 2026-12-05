@@ -1,0 +1,113 @@
+{
+ "agents": [
+  {
+   "id": "ana",
+   "name": "Ana Ruiz",
+   "units": [
+    "north"
+   ]
+  },
+  {
+   "id": "ben",
+   "name": "Ben Osei",
+   "units": [
+    "north",
+    "south"
+   ]
+  },
+  {
+   "id": "cid",
+   "name": "Cid Park",
+   "units": [
+    "online"
+   ]
+  },
+  {
+   "id": "dee",
+   "name": "Dee Novak",
+   "units": [
+    "south"
+   ]
+  }
+ ],
+ "automation_rules": [
+  {
+   "action": "enqueue_follow_up",
+   "detail": "send the qualification pack and book the follow-up call",
+   "on_stage": "qualified"
+  },
+  {
+   "action": "enqueue_onboarding",
+   "detail": "open customer onboarding for the won lead",
+   "on_stage": "won"
+  }
+ ],
+ "business_units": [
+  {
+   "commission": {
+    "agent_bps": 7000,
+    "rate_bps": 1000
+   },
+   "id": "north",
+   "name": "North Retail"
+  },
+  {
+   "commission": {
+    "agent_bps": 6000,
+    "rate_bps": 1200
+   },
+   "id": "south",
+   "name": "South Retail"
+  },
+  {
+   "commission": {
+    "agent_bps": 8000,
+    "rate_bps": 800
+   },
+   "id": "online",
+   "name": "Online Direct"
+  }
+ ],
+ "commission_derivation": "house_bps = 10000 - agent_bps; total = floor(amount_cents * rate_bps / 10000); agent_payout = floor(total * agent_bps / 10000); house = total - agent_payout. All money integer cents; all rates basis points, as data.",
+ "company": {
+  "name": "Harbor & Vale Group",
+  "owner": "fixture owner (the answering principal of this CompanyKV)"
+ },
+ "follow_up_cadence_days": {
+  "contacted": 3,
+  "negotiation": 2,
+  "new_lead": 2,
+  "proposal": 4,
+  "qualified": 5
+ },
+ "generation": "GEN 01",
+ "intake_digest": "sha256:7b3e9b1636fbb360cd88ab2a5386237e53811757924a4a2fd0af99cc13a96c87",
+ "kv_id": "fixture-companykv",
+ "payout_terms": {
+  "destination": "the sale's agent",
+  "standing": "the commission crossing receipts the payout as its destination action; the crossing stands only while the chain replays",
+  "trigger": "on_won"
+ },
+ "pipeline": {
+  "exit_stages": [
+   "lost"
+  ],
+  "stages": [
+   "new_lead",
+   "contacted",
+   "qualified",
+   "proposal",
+   "negotiation",
+   "won"
+  ],
+  "terminal": [
+   "won",
+   "lost"
+  ],
+  "transition_policy": {
+   "advance": "next_only",
+   "exit_from": "any_open_stage"
+  }
+ },
+ "spec": "CompanyKV CRM intake GEN 01 \u2014 the KV owner's answers to the initial questions, as data. This record is the CRM's governing table: the CRM is generated from it, never hand-configured, and a change in the business is a new intake generation, not an edit. Modeled on the demand specimen (DEMAND_SIGNAL__SPECIMEN__01): leads/customers/follow-ups, sales pipeline and marketing automation, agent management and performance tracking, commission tracking and payouts, across multiple business units."
+}

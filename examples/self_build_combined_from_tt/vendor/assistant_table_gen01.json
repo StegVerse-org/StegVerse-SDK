@@ -1,0 +1,88 @@
+{
+ "spec": "Assistant governing table GEN 01 (W-3, QUEUE__WORK__COMPANY__KV__CAPABILITY__PROOFS__01): the governing elements of the KV Assistant's rundown. The rundown is a DERIVATION, not a stored state: every line of it is a fold over the Assistant's receipt chain, computed at query time. This table states the act classes and the derivation rules as data. It formalizes the production derivation of record (kv-workspace-app run.py _rundown, Build 34: 'The rundown is the record, read; nothing is stored'). A rundown line that is not a fold of chain entries under these rules does not exist.",
+ "stage": "ASSISTANT",
+ "generation": "GEN 01",
+ "kv_id": "fixture-kv",
+ "chain_grammar": "entry = {seq, prev, hash, payload}; hash = sha256 over canonical JSON of {seq, prev, payload} (sorted keys, separators (',',':'), ensure_ascii=False); first prev = GENESIS; payload carries the receipt fields {kind, side, act_id, act_kind, ts, summary, refs}",
+ "act_classes": [
+  {
+   "class": "assistant_receipt",
+   "selects": true,
+   "definition": "chain entries with kind = receipt and side = assistant: the Assistant's own side of receipted acts. Only these fold into the rundown."
+  },
+  {
+   "class": "member_receipt",
+   "selects": false,
+   "definition": "receipts with side = member: the member's side of the pair. Present in the chain, never in the rundown."
+  },
+  {
+   "class": "non_receipt_entry",
+   "selects": false,
+   "definition": "chain entries whose kind is not receipt (ingress notes, system entries). Present in the chain, never in the rundown."
+  }
+ ],
+ "derivation_rules": {
+  "entry_select": {
+   "kind": "receipt",
+   "side": "assistant"
+  },
+  "category_rules": [
+   {
+    "rule": 1,
+    "when": {
+     "act_kind_endswith": "_refused"
+    },
+    "category": "blocked"
+   },
+   {
+    "rule": 2,
+    "when": {
+     "refs.result": "refused"
+    },
+    "category": "blocked"
+   },
+   {
+    "rule": 3,
+    "when": {
+     "act_kind": "eos_query"
+    },
+    "category": "report"
+   },
+   {
+    "rule": 4,
+    "when": {},
+    "category": "work"
+   }
+  ],
+  "item_fields": [
+   "act_id",
+   "seq",
+   "ts",
+   "act_kind",
+   "category",
+   "headline"
+  ],
+  "headline_rule": {
+   "first_present": [
+    "summary",
+    "act_kind"
+   ]
+  },
+  "order": {
+   "field": "seq",
+   "direction": "descending"
+  },
+  "standing": {
+   "head_seq": "the greatest seq among selected entries, else 0",
+   "new_count": "the count of selected entries with seq greater than the caller's since_seq"
+  },
+  "output_fields": [
+   "kv_id",
+   "items",
+   "head_seq",
+   "new_count"
+  ],
+  "fold_only": "every output field is a fold of the selected entries under the rules above; the derivation reads the chain and this table and nothing else"
+ },
+ "table_digest": "sha256:29470dc9dd5a328f889d76a926e1403370cbfd7e452e237e1b8743c23fab08bd"
+}

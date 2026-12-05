@@ -1,0 +1,107 @@
+{
+ "claim": "a composition of proven capabilities is not thereby proven: this segment proves the composition itself \u2014 the Assistant born bound to the CompanyKV by seed, operating a CRM generated from the W-1 intake, with EOS answering over the joined record of both chains, every cross-record fragment recomputing against the record it names",
+ "composition_table_digest": "sha256:fca7113f8fc858bf23add3ab4c09bd95a5f017db53588b870f55764cddf01daf",
+ "crm_digest": "sha256:da8e0c3b5f734af16945be2ca54813e910de80716901ac92bb985c7f4101e245",
+ "crossings": {
+  "answers_chain": {
+   "entries": 3,
+   "file": "segment/answers.jsonl",
+   "file_sha256": "d524dcf3fe08e2ed62fb7b2e3b37158ef7ee42dc23d6c5ed1da90ee0c708e8fa",
+   "head": "6721e7aa6fecb0f1a4029281163e39866e313bf7addbf873a082034d2e79b265"
+  },
+  "assistant_branch": {
+   "entries": 22,
+   "file": "crossings/assistant_chain.jsonl",
+   "file_sha256": "0b1e6c3d8fae44465b536e6aed89f7234fedbc5d7292529ee211006ddb967a41",
+   "first_prev": "0e2de1a440a0d989befc2ca3c3aac6feb2b6b0322db2868ccdf9e4032b2175d2",
+   "head": "7c56f044be8fe30ff2de1a6b37be3655c743daf9f41ea10c555769ecb3959cbf",
+   "identity": "9af26a3d3b9c7a53288af61d3df2c7b96960a048de299c7f3e253737113e5df6",
+   "root": "3aeafe9eae048132d217896c6abf86b7de12cbe190a8f71ab47d7cc7a37c1896"
+  },
+  "docket": {
+   "determined": 0,
+   "file": "segment/docket.json",
+   "open": 1
+  },
+  "genesis_digest": "0e2de1a440a0d989befc2ca3c3aac6feb2b6b0322db2868ccdf9e4032b2175d2",
+  "kv_chain": {
+   "entries": 22,
+   "file": "crossings/kv_chain.jsonl",
+   "file_sha256": "dbdee8a37448d2556a07b14fab95a57b680e72a1425c3f29640deeb9916e80ef",
+   "head": "b27f6de2c4e2b972c7eb2cfab67c98acb4996c76cfc7784fe1b6296c2c49783f"
+  }
+ },
+ "derivations_at_query": {
+  "answers": {
+   "Q-A": "ANSWER",
+   "Q-B": "ANSWER",
+   "Q-C": "OPEN_MATTER"
+  },
+  "follow_ups_due": [
+   {
+    "due_at": "2026-12-05T12:00:00Z",
+    "lead": "L-2",
+    "stage": "contacted"
+   },
+   {
+    "due_at": "2026-12-04T10:00:00Z",
+    "lead": "L-4",
+    "stage": "new_lead"
+   }
+  ],
+  "query_ts": "2026-12-05T14:00:00Z",
+  "rundown": {
+   "categories": {
+    "blocked": 1,
+    "work": 21
+   },
+   "head_seq": 22,
+   "items": 22,
+   "rundown_sha256": "65bf28a876201dee2362b43d0b1f019fde193a5487f60f535f56b401e966c214"
+  }
+ },
+ "events": {
+  "commission": {
+   "agent": "ana",
+   "agent_bps": 7000,
+   "agent_payout_cents": 17500,
+   "amount_cents": 250000,
+   "house_bps": 3000,
+   "house_cents": 7500,
+   "rate_bps": 1000,
+   "total_cents": 25000,
+   "unit": "north"
+  },
+  "payout_destination": {
+   "amount_cents": 17500,
+   "to": "ana"
+  },
+  "refusal": {
+   "from": "contacted",
+   "lead": "L-2",
+   "predicate": "TRANSITION_NOT_ADMISSIBLE",
+   "to": "won"
+  }
+ },
+ "final_state": {
+  "assistant_entries": 22,
+  "assistant_head": "7c56f044be8fe30ff2de1a6b37be3655c743daf9f41ea10c555769ecb3959cbf",
+  "kv_entries": 22,
+  "kv_head": "b27f6de2c4e2b972c7eb2cfab67c98acb4996c76cfc7784fe1b6296c2c49783f",
+  "lead_stages": {
+   "L-1": "won",
+   "L-2": "contacted",
+   "L-3": "qualified",
+   "L-4": "new_lead",
+   "L-5": "lost"
+  }
+ },
+ "initial_state": {
+  "chain_head": "GENESIS",
+  "entries": 0
+ },
+ "intake_digest": "sha256:7b3e9b1636fbb360cd88ab2a5386237e53811757924a4a2fd0af99cc13a96c87",
+ "parent_item": "QUEUE__WORK__COMPANY__KV__CAPABILITY__PROOFS__01 (W-4; stands on W-1 the CRM proof, W-2 the EOS proof, W-3 the Assistant proof, and the genesis binding segment)",
+ "segment": "COMBINED PROOF GEN 01 \u2014 CRM + Assistant + EOS in one CompanyKV (the first combined proof)",
+ "verdict": "COMBINED STAGE REPLAY: MATCH"
+}
