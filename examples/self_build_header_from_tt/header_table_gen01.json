@@ -1,0 +1,91 @@
+{
+ "spec": "HEADER governing elements GEN 01: the table from which a header instance is generated. The header is a derivation surface over the KVs a holder is affiliated with: its dropdown rows and its role in force are derived at render time from each faced KV's own membership record - class from the genesis, role from the governing grant or ownership by nature - and the header holds no state of its own. This table is data; the instance is generated from it alone and pins its digest.",
+ "stage": "HEADER",
+ "generation": "GEN 01",
+ "aspects": [
+  {
+   "aspect": "ROW_DERIVATION",
+   "rows": [
+    {
+     "aspect": "ROW_DERIVATION",
+     "block": "E1 ROW DERIVATION",
+     "element": "AFFILIATED_ROWS",
+     "rule": "the header dropdown offers exactly the KVs the holder is affiliated with: a row exists where the membership derivation over that KV's own record returns a standing in force for the holder - a grant in force, or ownership by nature of the holder's own KV",
+     "binding": "no row is minted by the header; a KV whose record gives the holder no standing in force does not appear, whatever any cache or surface remembers",
+     "receipt": "each row cites the chain head it was derived from",
+     "row_digest": "sha256:17d4a1c30391e5e28025884b4631d72680dc4be39151cbd090d72b899f1a2843"
+    },
+    {
+     "aspect": "ROW_DERIVATION",
+     "block": "E1 ROW DERIVATION",
+     "element": "NO_ROW_WITHOUT_STANDING",
+     "rule": "a refused, revoked, or merely knocked standing produces no row: the dropdown is the set of affiliations in force, not the set of approaches",
+     "binding": "a surface that shows a row for a standing not in force displays an affiliation that does not exist",
+     "receipt": "the absence of a row is itself derived: the faced record is named in the derivation, with the standing that failed to reach a row",
+     "row_digest": "sha256:0c57fa2fff7aec49a576284710605e1b3ae425f7bbd028ccfeb87038e5bae5aa"
+    }
+   ]
+  },
+  {
+   "aspect": "ROW_CONTENT",
+   "rows": [
+    {
+     "aspect": "ROW_CONTENT",
+     "block": "E2 ROW CONTENT",
+     "element": "CLASS_AND_ROLE",
+     "rule": "each row carries the KV's class and the holder's role in that KV, both read from that KV's own record at render time: the class from its genesis, the role from the governing grant (or ownership by nature)",
+     "binding": "class and role are never carried by the header between renders; a changed record changes the next row",
+     "receipt": "the row names kv, class, and role together, as one derivation",
+     "row_digest": "sha256:21cfbe6e10a0a11ac5785b31a23ec919a946741754ad7356dc9a7b4c481b3b0f"
+    },
+    {
+     "aspect": "ROW_CONTENT",
+     "block": "E2 ROW CONTENT",
+     "element": "ROLE_BY_RELATIONSHIP",
+     "rule": "the role on a row is the role in that relationship: the same holder's rows may carry different roles in different KVs, each read from its own record",
+     "binding": "no role is global to the holder; a role read from one KV's record binds nothing on another row",
+     "receipt": "the derivation is performed per KV, per render",
+     "row_digest": "sha256:148fcb8eee8b29d5404be06d2a524d1b083c1a0cd7662cb3d8e6c6dec4ccdf6e"
+    }
+   ]
+  },
+  {
+   "aspect": "ROLE_IN_FORCE",
+   "rows": [
+    {
+     "aspect": "ROLE_IN_FORCE",
+     "block": "E3 ROLE IN FORCE",
+     "element": "IN_FORCE_DERIVATION",
+     "rule": "the header's role in force is the role in the currently selected KV, derived at render time from that KV's record and shown right-aligned in the header",
+     "binding": "the role in force is never stored; it is the selected row's role, re-derived at every render",
+     "receipt": "the header render names the selected KV, the role in force, and the chain head both derive from",
+     "row_digest": "sha256:7dd5050f70e083e424a1595794fa2c6a7b0b21cebee7404f3ac7e7fe29898eb6"
+    },
+    {
+     "aspect": "ROLE_IN_FORCE",
+     "block": "E3 ROLE IN FORCE",
+     "element": "SELECTION_IS_VIEW",
+     "rule": "selecting a KV is a view act, not a chain act: it appends nothing to any chain, and the role in force changes only because the derivation's target changed",
+     "binding": "a selection that wrote to a record would make the header a participant; the header is a derivation surface and participates in nothing",
+     "receipt": "renders leave every faced chain byte-identical",
+     "row_digest": "sha256:f2faee018e952c9e1e515d662325920a307dd7f24baaa2be7040792f87f7b2ad"
+    }
+   ]
+  },
+  {
+   "aspect": "NO_STATE",
+   "rows": [
+    {
+     "aspect": "NO_STATE",
+     "block": "E4 NO STATE",
+     "element": "HEADER_HOLDS_NOTHING",
+     "rule": "the header holds no state of its own: every render re-derives rows and role in force from the faced records",
+     "binding": "any standing the header appears to remember is a defect; freshness is the derivation's, not a sync's",
+     "receipt": "two renders of the same records are byte-identical; a changed record changes the next render with no header-side update",
+     "row_digest": "sha256:a62e5fba0d5689981234df939da17f978df9c7d452e66f8da1a6b5019c41ef8d"
+    }
+   ]
+  }
+ ],
+ "table_digest": "sha256:5199df1fa545456e109901e154ecbdbc2a42328b53b365bfd36c97fecbfbb9d0"
+}

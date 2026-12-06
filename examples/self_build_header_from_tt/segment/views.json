@@ -1,0 +1,155 @@
+{
+ "renders": [
+  {
+   "holder": "Bob",
+   "rows": [
+    {
+     "kv": "BobKV",
+     "class": "personal",
+     "role": "owner",
+     "derived_from_head": "b837de5da93ab97160c3b6c13cd8c5d142312558390e0d3d6ad781f58332eb7b"
+    },
+    {
+     "kv": "FamilyKV",
+     "class": "family",
+     "role": "co_owner",
+     "derived_from_head": "f7d181f637e08a41e4a162a64e295db2702e8f80b65694bd388c379e699f8e6a"
+    },
+    {
+     "kv": "CompanyKV",
+     "class": "company",
+     "role": "employee",
+     "derived_from_head": "61c1d3933887a68dbf07cbb2305018c22bfdd74fbca82a3217e8a82e1903e6e5"
+    }
+   ],
+   "excluded": [
+    {
+     "kv": "StrangerKV",
+     "standing": "KNOCKED"
+    },
+    {
+     "kv": "RevokedKV",
+     "standing": "REVOKED"
+    }
+   ],
+   "selected": "FamilyKV",
+   "role_in_force": "co_owner"
+  },
+  {
+   "holder": "Bob",
+   "rows": [
+    {
+     "kv": "BobKV",
+     "class": "personal",
+     "role": "owner",
+     "derived_from_head": "b837de5da93ab97160c3b6c13cd8c5d142312558390e0d3d6ad781f58332eb7b"
+    },
+    {
+     "kv": "FamilyKV",
+     "class": "family",
+     "role": "co_owner",
+     "derived_from_head": "f7d181f637e08a41e4a162a64e295db2702e8f80b65694bd388c379e699f8e6a"
+    },
+    {
+     "kv": "CompanyKV",
+     "class": "company",
+     "role": "employee",
+     "derived_from_head": "61c1d3933887a68dbf07cbb2305018c22bfdd74fbca82a3217e8a82e1903e6e5"
+    }
+   ],
+   "excluded": [
+    {
+     "kv": "StrangerKV",
+     "standing": "KNOCKED"
+    },
+    {
+     "kv": "RevokedKV",
+     "standing": "REVOKED"
+    }
+   ],
+   "selected": "CompanyKV",
+   "role_in_force": "employee"
+  },
+  {
+   "holder": "Bob",
+   "rows": [
+    {
+     "kv": "BobKV",
+     "class": "personal",
+     "role": "owner",
+     "derived_from_head": "b837de5da93ab97160c3b6c13cd8c5d142312558390e0d3d6ad781f58332eb7b"
+    },
+    {
+     "kv": "FamilyKV",
+     "class": "family",
+     "role": "co_owner",
+     "derived_from_head": "f7d181f637e08a41e4a162a64e295db2702e8f80b65694bd388c379e699f8e6a"
+    },
+    {
+     "kv": "CompanyKV",
+     "class": "company",
+     "role": "employee",
+     "derived_from_head": "61c1d3933887a68dbf07cbb2305018c22bfdd74fbca82a3217e8a82e1903e6e5"
+    }
+   ],
+   "excluded": [
+    {
+     "kv": "StrangerKV",
+     "standing": "KNOCKED"
+    },
+    {
+     "kv": "RevokedKV",
+     "standing": "REVOKED"
+    }
+   ],
+   "selected": "BobKV",
+   "role_in_force": "owner"
+  },
+  {
+   "holder": "Eve",
+   "rows": [
+    {
+     "kv": "StrangerKV",
+     "class": "company",
+     "role": "member",
+     "derived_from_head": "385e20aaa80b24416b01e72a65558584e4a8a2c3cf8a9ad2e2bd1ab008c0b5bb"
+    }
+   ],
+   "excluded": [
+    {
+     "kv": "BobKV",
+     "standing": "UNKNOWN"
+    },
+    {
+     "kv": "FamilyKV",
+     "standing": "UNKNOWN"
+    },
+    {
+     "kv": "CompanyKV",
+     "standing": "UNKNOWN"
+    },
+    {
+     "kv": "RevokedKV",
+     "standing": "UNKNOWN"
+    }
+   ],
+   "selected": "StrangerKV",
+   "role_in_force": "member"
+  }
+ ],
+ "faced_digests_before": {
+  "bob_kv.jsonl": "62f162165f0094bf757fa909f5946fddb1ff9a3a52e60ff6ec5fc67fcac5d11e",
+  "family_kv.jsonl": "e5638633dfc08c93d2cf570fd9382dcefe6fe5e60155c4ce28935b2b582608ce",
+  "company_kv.jsonl": "d5ca37a62ea572b2be82ae67bbf6536cbd848b69d2a1a83f6682b64cf6ba9163",
+  "stranger_kv.jsonl": "43e9aa93af6c1b3fa989f2aae62cfe867dc3ffede56b39dd1aebcd65580bc432",
+  "revoked_kv.jsonl": "7028b53158610c18d621a02bbeed01958aec4de2ae67cc4406cc93dcfbfa40f3"
+ },
+ "faced_digests_after": {
+  "bob_kv.jsonl": "62f162165f0094bf757fa909f5946fddb1ff9a3a52e60ff6ec5fc67fcac5d11e",
+  "family_kv.jsonl": "e5638633dfc08c93d2cf570fd9382dcefe6fe5e60155c4ce28935b2b582608ce",
+  "company_kv.jsonl": "d5ca37a62ea572b2be82ae67bbf6536cbd848b69d2a1a83f6682b64cf6ba9163",
+  "stranger_kv.jsonl": "43e9aa93af6c1b3fa989f2aae62cfe867dc3ffede56b39dd1aebcd65580bc432",
+  "revoked_kv.jsonl": "7028b53158610c18d621a02bbeed01958aec4de2ae67cc4406cc93dcfbfa40f3"
+ },
+ "faced_unchanged": true
+}

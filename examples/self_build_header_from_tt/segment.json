@@ -1,0 +1,33 @@
+{
+ "demo": "HEADER_AFFILIATION_PROOF_GEN01",
+ "generation": "GEN 01",
+ "library_form": "a claim in segment form: an initial state, a final state, and the receipted crossings between them; the replay is the verification",
+ "claim": "The header, generated from the governing-elements table alone, is a derivation surface holding no state of its own: faced with the records of five KVs, its dropdown offers exactly the KVs where the holder's standing is in force - class from each KV's genesis, role from its governing grant or ownership by nature - its exclusions are derived and named (a knocked-only KV, a revoked KV), and its role in force is the selected KV's role, re-derived at every render. Selecting is a view act that writes to nothing; a superseding grant on a faced record changes the next render with no header-side update; a second holder over the same records derives a different header.",
+ "bounds": "Fixture grade. The five faced records are small standing records built for this proof; the renders are derivations over fixture chains, not the live StegWS header over running KVs (the native build, Build 32 in the app sources, is built but was not proven - this segment is the proof form, not a migration of the app). The claim reaches exactly the derivation: rows, exclusions, role in force, freshness, and the no-state property. Pixel placement (the role right-aligned) is presentation and is asserted by the design of record, not exercised here.",
+ "work_line": "capability census (GEN 08): header-affiliation-display - Header affiliation dropdown & role-in-force display",
+ "initial_state": {
+  "header_table": "header_table_gen01.json",
+  "header_table_digest": "sha256:5199df1fa545456e109901e154ecbdbc2a42328b53b365bfd36c97fecbfbb9d0",
+  "faced_records": "fixture/: five KV chains - BobKV (personal, Bob's own), FamilyKV (family; Bob granted co_owner), CompanyKV (company; Bob granted employee), StrangerKV (company; Bob knocked only, Eve granted member), RevokedKV (org; Bob granted, then revoked)"
+ },
+ "crossings": [
+  {
+   "run": "HEADER BATTERY - four renders from one generated instance: Bob selecting FamilyKV, CompanyKV, BobKV in turn; Eve selecting StrangerKV over the same records",
+   "views": {
+    "file": "segment/views.json",
+    "file_sha256": "50e01d3a9b1e41614a706e74877b1d4ae98fdb9953c950a52e013a3fee2be61b",
+    "contents": "Bob's rows identical across his three renders (BobKV/personal/owner, FamilyKV/family/co_owner, CompanyKV/company/employee); role in force co_owner, employee, owner following the selection; exclusions StrangerKV KNOCKED and RevokedKV REVOKED; Eve's render: one row, StrangerKV/member; faced file digests before and after the battery, equal"
+   },
+   "generated_instance": {
+    "file": "segment/header_instance.py",
+    "file_sha256": "0f727b32e1171143ed54d73d393cd0f519daf5bf8d86a3069db27372f325b9ef",
+    "generated_from": "header_table_gen01.json alone, table digest pinned in the instance"
+   }
+  }
+ ],
+ "final_state": {
+  "between_crossings": "nothing resident and nothing written: the header instance derived four renders and released; the table and the faced records stand exactly as they stood before",
+  "header_state": "none - the header holds no state; that is the claim"
+ },
+ "verify": "python3 check_table.py proves the table (TABLE CONFORMANT); python3 run_battery.py regenerates the segment; python3 replay_segment.py verifies the packaged segment AND re-runs the battery from the packaged generator and fixture, requiring the regenerated outputs byte-identical to the packaged ones (prints HEADER REPLAY: MATCH). Standard library only, no network."
+}
