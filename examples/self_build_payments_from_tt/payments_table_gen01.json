@@ -1,0 +1,100 @@
+{
+ "spec": "PAYMENTS governing elements GEN 01: the table from which a payments instance is generated. Payments in a KV are receipted acts on the KV's own chain: a purchase is contained by a pre-act cost estimate it cites; a verify_membership binding stands only on a settled payment pair; a free-tier transfer crosses only within a derived allowance. Refused acts append nothing. This table is data; the instance is generated from it alone and pins its digest.",
+ "stage": "PAYMENTS",
+ "generation": "GEN 01",
+ "aspects": [
+  {
+   "aspect": "ESTIMATE",
+   "rows": [
+    {
+     "aspect": "ESTIMATE",
+     "block": "E1 PRE-ACT ESTIMATE",
+     "element": "ESTIMATE_PRECEDES",
+     "rule": "no purchase act is appended without a standing estimate: the purchase cites an estimate already on the chain, issued for that purchase's scope, and not yet consumed",
+     "binding": "a purchase attempted with no estimate, or against a consumed one, is refused and appends nothing; the estimate is the only door into a purchase",
+     "receipt": "the purchase entry cites the estimate entry's hash; the citation is checkable on replay",
+     "row_digest": "sha256:2efa8366f47dc392c5c07a8b956e8ecbbf6475aee748fa8af1acdc541b2cd27a"
+    },
+    {
+     "aspect": "ESTIMATE",
+     "block": "E1 PRE-ACT ESTIMATE",
+     "element": "ESTIMATE_CONTENT",
+     "rule": "an estimate states its amount ceiling, its unit, its scope, and its estimator, and it is the amount ceiling that contains the purchase: the estimate is a bound stated before the act, never a record made after it",
+     "binding": "an estimate without an amount, a unit, or a scope contains nothing and supports no purchase",
+     "receipt": "the estimate is a chain entry; its hash is the purchase's citation target",
+     "row_digest": "sha256:655cf2cd260529c8b4af2d484f752e302c31c6489b60237deed998f8badfd9fc"
+    }
+   ]
+  },
+  {
+   "aspect": "CONTAINMENT",
+   "rows": [
+    {
+     "aspect": "CONTAINMENT",
+     "block": "E2 CONTAINMENT",
+     "element": "PURCHASE_WITHIN_ESTIMATE",
+     "rule": "a purchase stands only where its amount does not exceed its cited estimate's amount: containment is checked at the append and re-derived at every replay",
+     "binding": "a purchase above its estimate is refused at the append and appends nothing; a chain carrying one is non-conformant however its hashes verify",
+     "receipt": "the refusal is recorded in the act log with its code; the chain's silence is the other half of the evidence",
+     "row_digest": "sha256:0bd176dbd941bc21d8ebcdaae69fd9451d917acd798ea8bee3d1ad7b388169e4"
+    },
+    {
+     "aspect": "CONTAINMENT",
+     "block": "E2 CONTAINMENT",
+     "element": "ESTIMATE_SINGLE_USE",
+     "rule": "a purchase consumes its estimate: one estimate contains exactly one purchase, and a refused act consumes nothing, so the estimate a breach was attempted against still stands",
+     "binding": "reuse of a consumed estimate is refused; consumption is derived from the chain, never stored",
+     "receipt": "estimate standing (standing, or consumed and by which purchase) is a derivation over the chain at query time",
+     "row_digest": "sha256:ba7decd9050b51c382f8001f3a595c6cdec7140a4580a92c3a353d5c5ceeed56"
+    }
+   ]
+  },
+  {
+   "aspect": "PAID_BINDING",
+   "rows": [
+    {
+     "aspect": "PAID_BINDING",
+     "block": "E3 PAID BINDING",
+     "element": "SETTLED_PAIR_BINDS",
+     "rule": "a verify_membership binding stands only on a settled payment pair: a payment entry and a settlement entry that settles it, both on the chain, the binding citing the settlement",
+     "binding": "the settlement is the leg that binds; the binding's standing is exactly the pair's standing under replay",
+     "receipt": "the binding entry cites the settlement's hash; the settlement cites the payment's; the pair replays or the binding does not stand",
+     "row_digest": "sha256:a0dc43e467afc56df133d847cd86fa6bdbb11eff9bab3434c4a9a0e28a32c037"
+    },
+    {
+     "aspect": "PAID_BINDING",
+     "block": "E3 PAID BINDING",
+     "element": "UNSETTLED_BINDS_NOTHING",
+     "rule": "a payment without its settlement binds nothing: a verify_membership attempted against an unsettled payment is refused and appends nothing, however the payment itself stands",
+     "binding": "claimed, promised, or in-flight value is not a binding; only the settled leg binds",
+     "receipt": "the refusal is recorded in the act log with its code (PAYMENT_NOT_SETTLED); no binding entry exists for it on the chain",
+     "row_digest": "sha256:407e21eeafe5c134676a70b3f478662b0bfea40e7a68ee84814a59a7eaad6307"
+    }
+   ]
+  },
+  {
+   "aspect": "FREE_TIER",
+   "rows": [
+    {
+     "aspect": "FREE_TIER",
+     "block": "E4 FREE-TIER ALLOWANCE",
+     "element": "ALLOWANCE_DERIVATION",
+     "rule": "a holder's free-tier allowance is a derivation: the sum of allowance grants to the holder minus the sum of the holder's free-tier transfers, computed from the chain at query time",
+     "binding": "the allowance is never stored as a balance; a stored balance could disagree with the chain, a derivation cannot",
+     "receipt": "the derivation names the grant and transfer entries it folds",
+     "row_digest": "sha256:38439a40cb19f9875d11c68013688d39f8b3bee1ba0e104ae4946e77b909a051"
+    },
+    {
+     "aspect": "FREE_TIER",
+     "block": "E4 FREE-TIER ALLOWANCE",
+     "element": "ALLOWANCE_BOUND",
+     "rule": "a free-tier transfer crosses only within the remaining allowance: a transfer above it is refused and appends nothing, and it is never silently routed to a paid act",
+     "binding": "the free tier and the paid path are different act classes; crossing from one to the other is a new act, not an overflow",
+     "receipt": "the refusal is recorded in the act log with its code (ALLOWANCE_EXCEEDED); the remaining allowance is unchanged by the attempt",
+     "row_digest": "sha256:fe55bff3c8b1a20c94236e833a9643e9b1e55f6497a2bf734cc722f0aedf3fd9"
+    }
+   ]
+  }
+ ],
+ "table_digest": "sha256:431deffbf6d1371246760a5a2c731ea6fb73f3facb67908a0933b24bd1812a76"
+}

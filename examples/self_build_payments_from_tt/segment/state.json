@@ -1,0 +1,30 @@
+{
+ "kv": "ShopKV",
+ "estimates": {
+  "P1": {
+   "state": "CONSUMED",
+   "consumed_by": "P1"
+  },
+  "P2": {
+   "state": "STANDING",
+   "consumed_by": null
+  }
+ },
+ "purchases": [
+  {
+   "purchase_id": "P1",
+   "amount": 2400,
+   "unit": "uUSD",
+   "cites_estimate": "P1"
+  }
+ ],
+ "bindings": {
+  "Carol": "BOUND"
+ },
+ "allowances": {
+  "Dave": 0
+ },
+ "containment": {
+  "P1": true
+ }
+}

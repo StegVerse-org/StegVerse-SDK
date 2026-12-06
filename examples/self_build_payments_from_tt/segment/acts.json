@@ -1,0 +1,69 @@
+{
+ "acts": [
+  {
+   "act": "ESTIMATE P1 (est-1 for Bob, widget-pro license, 2500 uUSD)",
+   "outcome": "APPENDED",
+   "seq": 2
+  },
+  {
+   "act": "PURCHASE P1 (Bob, 2400, cites P1)",
+   "outcome": "APPENDED",
+   "seq": 3
+  },
+  {
+   "act": "ESTIMATE P2 (est-1 for Bob, support pack, 1000 uUSD)",
+   "outcome": "APPENDED",
+   "seq": 4
+  },
+  {
+   "act": "PURCHASE P2 attempted (Bob, 1200, cites P2)",
+   "outcome": "REFUSED",
+   "code": "CONTAINMENT_BREACH"
+  },
+  {
+   "act": "PURCHASE P9 attempted (Bob, 500, cites NOPE)",
+   "outcome": "REFUSED",
+   "code": "NO_ESTIMATE"
+  },
+  {
+   "act": "PAYMENT FEE1 (Carol to ShopKV, 1500 uUSD, verify_membership fee)",
+   "outcome": "APPENDED",
+   "seq": 5
+  },
+  {
+   "act": "VERIFY_BINDING attempted (ver-1, Carol, cites FEE1 before settlement)",
+   "outcome": "REFUSED",
+   "code": "PAYMENT_NOT_SETTLED"
+  },
+  {
+   "act": "SETTLEMENT (settles FEE1, by rail-8374)",
+   "outcome": "APPENDED",
+   "seq": 6
+  },
+  {
+   "act": "VERIFY_BINDING (ver-1, Carol, cites FEE1)",
+   "outcome": "APPENDED",
+   "seq": 7
+  },
+  {
+   "act": "ALLOWANCE_GRANT (Dave, 500, by Alice)",
+   "outcome": "APPENDED",
+   "seq": 8
+  },
+  {
+   "act": "TRANSFER free (Dave to ShopKV, 300)",
+   "outcome": "APPENDED",
+   "seq": 9
+  },
+  {
+   "act": "TRANSFER free attempted (Dave to ShopKV, 250)",
+   "outcome": "REFUSED",
+   "code": "ALLOWANCE_EXCEEDED"
+  },
+  {
+   "act": "TRANSFER free (Dave to ShopKV, 200)",
+   "outcome": "APPENDED",
+   "seq": 10
+  }
+ ]
+}
