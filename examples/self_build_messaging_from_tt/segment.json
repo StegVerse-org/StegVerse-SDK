@@ -1,0 +1,57 @@
+{
+ "demo": "MESSAGING_ACTS_PROOF_GEN01",
+ "generation": "GEN 01",
+ "library_form": "a claim in segment form: an initial state, a final state, and the receipted crossings between them; the replay is the verification",
+ "claim": "Direct messages, generated from the governing-elements table alone, are receipted acts on the KV's own chain: a SEND entry carrying the body digest, paired immediately with its DELIVERY entry citing the SEND hash; reading is a derivation at query time that appends nothing; only members send or receive, membership itself derived from the chain's MEMBER_GRANT entries, and a non-member's send or address is refused under NOT_A_MEMBER leaving no entry; bodies are KV content held off the chain, addressed by digest, and a tampered body is caught at derivation.",
+ "bounds": "Fixture grade. The fixture KV is a small standing record built for this proof (genesis plus two member grants); the battery's five send attempts are scripted fixture acts, not live traffic between running KVs. The claim is exactly as large as this segment reaches: one KV chain, two members, three delivered messages, two refusals. Cross-KV delivery (a send whose recipient stands on another KV's chain, reached by an InTr hop) is a composition above this segment and is not claimed here.",
+ "work_line": "capability census (GEN 08): messaging-dms - Messaging / DMs as receipted acts",
+ "initial_state": {
+  "messaging_table": "messaging_table_gen01.json",
+  "messaging_table_digest": "sha256:d3e14a9a2001e02c65fe4cf7760b7efb97ae02dd02a5dfffb557cc5a04fe5787",
+  "fixture_kv_chain": {
+   "file": "fixture/kv_chain.jsonl",
+   "entries": 3,
+   "head": "ba2ebc788ec110d7171d5ef993e665ec95303366e2c00af4d276a05dc3e5e34b",
+   "standing": "KV genesis plus two MEMBER_GRANT entries (Alice, co-owner; Bob, member)"
+  }
+ },
+ "crossings": [
+  {
+   "run": "MESSAGING BATTERY - five send attempts against the fixture, one generated instance",
+   "kv_chain": {
+    "file": "segment/kv_chain.jsonl",
+    "entries": 9,
+    "head": "f01fad42208f4d42dc94332f57578aeb2dc00d1a99375060fc6b4c5cb391d00e",
+    "file_sha256": "f02845cc4a8ce359694617e063f10b73634902516c3040008b18f9d2cdd7153d",
+    "contents": "3 SEND + DELIVERY pairs appended after the fixture's 3 entries; the fixture prefix is byte-untouched"
+   },
+   "generated_instance": {
+    "file": "segment/messaging_instance.py",
+    "file_sha256": "384b2c132757d738f7d759ef66b66f77407dd59dc8adf386b047545e7652f881",
+    "generated_from": "messaging_table_gen01.json alone, table digest pinned in the instance"
+   },
+   "refusals": {
+    "file": "segment/refusals.json",
+    "file_sha256": "ae5f6133fff7e21d4954644fece4d3229872f82c036f1bfee2836697d0196fd4",
+    "contents": "2 refusals, both NOT_A_MEMBER (Mallory as sender, Mallory as recipient); neither appended any entry"
+   },
+   "content_store": {
+    "files": [
+     "segment/content/2a449a05ad277309bc8aa5bcaa2e37e5d44574f4e067cadeaeeb868b745bdf7d.txt",
+     "segment/content/b490ce9aea6858cf8ef6262c9a7aa040a8a9e665e0955f9d156be00027e0673a.txt",
+     "segment/content/e04443ad4732a221db1463e05bd99515b43eef07eb3313e95469738fdd8c4444.txt"
+    ],
+    "contents": "3 message bodies, each addressed by the digest its SEND entry carries"
+   }
+  }
+ ],
+ "final_state": {
+  "views": {
+   "file": "segment/views.json",
+   "file_sha256": "0d946b38553bd006ff8c643279e446a4462a0bd388d193e5d3e83211f40405da",
+   "contents": "Bob's derived inbox: 2 messages in chain order; Alice's derived inbox: 1 message; each view cites the chain head it was derived from"
+  },
+  "between_crossings": "nothing resident; the instance was generated for the battery and released at its close - the table, the fixture, the chain, and the content store stand"
+ },
+ "verify": "python3 check_table.py proves the table (TABLE CONFORMANT); python3 run_battery.py regenerates the segment; python3 replay_segment.py verifies the packaged segment AND re-runs the battery from the packaged generator and fixture, requiring the regenerated outputs byte-identical to the packaged ones (prints MESSAGING ACTS REPLAY: MATCH). Standard library only, no network."
+}

@@ -1,0 +1,16 @@
+[
+ {
+  "from": "Mallory",
+  "to": "Bob",
+  "failed_predicate": "NOT_A_MEMBER",
+  "party": "Mallory",
+  "party_role": "sender"
+ },
+ {
+  "from": "Bob",
+  "to": "Mallory",
+  "failed_predicate": "NOT_A_MEMBER",
+  "party": "Mallory",
+  "party_role": "recipient"
+ }
+]

@@ -1,0 +1,38 @@
+{
+ "Alice": {
+  "member": "Alice",
+  "derived_from_head": "f01fad42208f4d42dc94332f57578aeb2dc00d1a99375060fc6b4c5cb391d00e",
+  "messages": [
+   {
+    "seq": 6,
+    "from": "Bob",
+    "body": "Copy. I will bring the channel up on Saturday.",
+    "body_digest": "sha256:b490ce9aea6858cf8ef6262c9a7aa040a8a9e665e0955f9d156be00027e0673a",
+    "send": "3df729730d0b4df6a64a0373629855f7a9bcd642f2c4f1060278bc726d6f4132",
+    "delivery": "f501c6f0946df518100c120c58a2e517d8b3ac9aa10f8f6c7ba2dfc83ef51a5c"
+   }
+  ]
+ },
+ "Bob": {
+  "member": "Bob",
+  "derived_from_head": "f01fad42208f4d42dc94332f57578aeb2dc00d1a99375060fc6b4c5cb391d00e",
+  "messages": [
+   {
+    "seq": 4,
+    "from": "Alice",
+    "body": "The porch light is on the west eave outlet.",
+    "body_digest": "sha256:2a449a05ad277309bc8aa5bcaa2e37e5d44574f4e067cadeaeeb868b745bdf7d",
+    "send": "275e13e91b3dffa794b42584f1f0a5fe2e1ac6b670351d102feb1db84f342f7d",
+    "delivery": "2cd4c954e1e9aebc4d8051abc7ca6f225bbc8964f5d0637f2085edcac48cb520"
+   },
+   {
+    "seq": 8,
+    "from": "Alice",
+    "body": "The 12V reels are by the patio door.",
+    "body_digest": "sha256:e04443ad4732a221db1463e05bd99515b43eef07eb3313e95469738fdd8c4444",
+    "send": "d51fc7ced50c9d7e28d6a785d7a812e45444573cddc660f8ef93a73988f17bc2",
+    "delivery": "f01fad42208f4d42dc94332f57578aeb2dc00d1a99375060fc6b4c5cb391d00e"
+   }
+  ]
+ }
+}
