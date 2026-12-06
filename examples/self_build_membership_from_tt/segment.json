@@ -1,0 +1,49 @@
+{
+ "demo": "MEMBERSHIP_PROOF_GEN01",
+ "generation": "GEN 01",
+ "library_form": "a claim in segment form: an initial state, a final state, and the receipted crossings between them; the replay is the verification",
+ "claim": "Affiliation, generated from the governing-elements table alone, begins with a knock - an input act any party may make, received unconditionally and changing no standing. Admission is the org owner's governed determination after input, answering the knock by hash: it issues as a MEMBER_GRANT on the org's own chain, the only form membership takes, or stands as an ADMISSION_REFUSAL of record. The role belongs to the relationship and is named in the grant; a later grant supersedes the role, a revoke ends the membership, and standing - member or not, in what role - is derived at query time from the org's own record, never stored.",
+ "bounds": "Fixture grade. The fixture org is a small standing record built for this proof (a genesis naming the org and its owner); the battery's acts are scripted fixture acts, not live admissions on a running org KV. The claim is exactly as large as this segment reaches: one org chain, one owner, five parties knocked, four standing classes derived (MEMBER, REFUSED, KNOCKED, REVOKED). The header affiliation display and the family co-owner application are separate census lines above this one and are not claimed here.",
+ "work_line": "capability census (GEN 08): membership-affiliation - Membership & affiliation (knock, admission, role-in-relationship derivation)",
+ "initial_state": {
+  "membership_table": "membership_table_gen01.json",
+  "membership_table_digest": "sha256:90ca759dccbf3de934ddf387ee01625caf2cd2b4fc6da74d0346d1a3e8b797fc",
+  "fixture_org_chain": {
+   "file": "fixture/org_chain.jsonl",
+   "entries": 1,
+   "head": "4a9235407d189b9ce204a7d221cb7b1e0b05a7fbf482880b9f4c615b0d25a39e",
+   "standing": "ORG_GENESIS naming FixtureOrgKV and its owner, Alice"
+  }
+ },
+ "crossings": [
+  {
+   "run": "MEMBERSHIP BATTERY - eleven acts from one generated instance: five knocks, three grants (one a role supersession), one refusal of record, one revoke, and two gated attempts refused without appending",
+   "org_chain": {
+    "file": "segment/org_chain.jsonl",
+    "entries": 10,
+    "head": "f02ecf7c9931b7d0f8acf7afb36cae01d9aac9b4a99a045e13eb38212318877b",
+    "file_sha256": "8680e94338f7c304ddce15b638d2ebea088ec987863ae3c9873c3c1daeb21f21",
+    "contents": "KNOCK Bob; GRANT Bob member; GRANT Bob co_owner (supersession); KNOCK Carol; REFUSAL Carol; KNOCK Dave (never determined); KNOCK Eve; GRANT Eve member; REVOKE Eve - appended after the fixture genesis, which stands byte-untouched as the prefix"
+   },
+   "generated_instance": {
+    "file": "segment/membership_instance.py",
+    "file_sha256": "28ff6e3eb4e31d30dcab692b684642962b04f4406e05a498966962e6e3c2e35d",
+    "generated_from": "membership_table_gen01.json alone, table digest pinned in the instance"
+   },
+   "refusals": {
+    "file": "segment/refusals.json",
+    "file_sha256": "c88775905f209cb2d5b219f76695508cc9f49a29c66c0eb12799c5bf2be39749",
+    "contents": "2 gated refusals: admit with no standing knock (NO_KNOCK), admit by a non-owner (NOT_OWNER); neither appended any entry"
+   }
+  }
+ ],
+ "final_state": {
+  "views": {
+   "file": "segment/views.json",
+   "file_sha256": "253c36fb56af2174f6eba713bccda56c18bce1bedb483d5ce03b3ca3d1d61728",
+   "contents": "the derived roster at close: Bob MEMBER with role co_owner; Carol REFUSED; Dave KNOCKED; Eve REVOKED - each standing citing the chain head it was derived from"
+  },
+  "between_crossings": "nothing resident; the instance was generated for the battery and released at its close - the table, the fixture, and the chain stand"
+ },
+ "verify": "python3 check_table.py proves the table (TABLE CONFORMANT); python3 run_battery.py regenerates the segment; python3 replay_segment.py verifies the packaged segment AND re-runs the battery from the packaged generator and fixture, requiring the regenerated outputs byte-identical to the packaged ones (prints MEMBERSHIP REPLAY: MATCH). Standard library only, no network."
+}

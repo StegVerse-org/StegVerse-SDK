@@ -1,0 +1,100 @@
+{
+ "spec": "MEMBERSHIP governing elements GEN 01: the table from which a membership instance is generated. Affiliation with an org begins with a knock, an input act any party may make; admission is the owner's governed determination after input, issuing as a receipted grant on the org's own chain or standing as a refusal of record; the role belongs to the relationship; standing - member or not, and in what role - is derived at query time from the org's own record, never stored. This table is data; the instance is generated from it alone and pins its digest.",
+ "stage": "MEMBERSHIP",
+ "generation": "GEN 01",
+ "aspects": [
+  {
+   "aspect": "KNOCK",
+   "rows": [
+    {
+     "aspect": "KNOCK",
+     "block": "E1 KNOCK",
+     "element": "KNOCK_ACT",
+     "rule": "a knock is an input act recorded on the org's own chain; ingress is unconditional - anyone may knock, and the knock is received before any governance touches it",
+     "binding": "no knock may be refused at input; governance binds admission, never the knock",
+     "receipt": "the KNOCK entry's hash is the identity the admission determination answers",
+     "row_digest": "sha256:ba038c766e541167ce2f3a4c7de07cc1ea0c383460aa9d4da634ef0f5b2aeb2d"
+    },
+    {
+     "aspect": "KNOCK",
+     "block": "E1 KNOCK",
+     "element": "KNOCK_EFFECT",
+     "rule": "a knock changes no standing: it records the approach, and membership derives only from grants",
+     "binding": "a party with a knock and no grant is not a member, however the knock is presented",
+     "receipt": "the derived standing of a knocked-only party reads KNOCKED, naming the knock hash",
+     "row_digest": "sha256:ee2d2f155e2ea454d52a7cd1bed29bc6f59db6fead13c986b6871cea8b9a4453"
+    }
+   ]
+  },
+  {
+   "aspect": "ADMISSION",
+   "rows": [
+    {
+     "aspect": "ADMISSION",
+     "block": "E2 ADMISSION",
+     "element": "ADMISSION_DETERMINATION",
+     "rule": "admission is a governed determination by the org's owner, made after input, answering a standing knock by its hash",
+     "binding": "an admission with no standing knock to answer is refused (NO_KNOCK); an admission by anyone but the owner is refused (NOT_OWNER); either refusal appends nothing",
+     "receipt": "the determination issues as a MEMBER_GRANT entry citing the knock hash it answers",
+     "row_digest": "sha256:88e76e71550927159a79336844ab1862bc4a56aea39cf4ad853057ba15a03116"
+    },
+    {
+     "aspect": "ADMISSION",
+     "block": "E2 ADMISSION",
+     "element": "REFUSAL_RECORD",
+     "rule": "a declined admission is a determination of record on the same chain: it grants nothing, and it stands as the answer to that knock",
+     "binding": "the refusal is not an absence; a later reader derives REFUSED from the record, not from silence",
+     "receipt": "the ADMISSION_REFUSAL entry cites the knock hash and the determining owner",
+     "row_digest": "sha256:059fa8a917e255b7bcdbeaaa50684fdbe4f483728afc4f31debb050e35aca195"
+    }
+   ]
+  },
+  {
+   "aspect": "GRANT",
+   "rows": [
+    {
+     "aspect": "GRANT",
+     "block": "E3 GRANT",
+     "element": "GRANT_ACT",
+     "rule": "membership exists only as a MEMBER_GRANT entry on the org's own chain, citing the knock it answers",
+     "binding": "there is no membership off the record: no grant on the chain, no membership, whatever any surface displays",
+     "receipt": "the grant names member, org, and role in one entry",
+     "row_digest": "sha256:48d0ccab14a2070e36343c667013b4f1bd28f966e29604994090bc3189c09615"
+    },
+    {
+     "aspect": "GRANT",
+     "block": "E3 GRANT",
+     "element": "ROLE_IN_RELATIONSHIP",
+     "rule": "the role belongs to the relationship, not the person: a grant names the member, the org, and the role together",
+     "binding": "the same person holds different roles in different relationships, and a role read from one relationship binds nothing in another",
+     "receipt": "the derived role is always read as role-in-this-org, never as a property of the person",
+     "row_digest": "sha256:5b9498f46fb90d4b8151f02e1060e69c7b97e89913654ef703920c53e65e4526"
+    }
+   ]
+  },
+  {
+   "aspect": "STANDING_DERIVATION",
+   "rows": [
+    {
+     "aspect": "STANDING_DERIVATION",
+     "block": "E4 STANDING DERIVATION",
+     "element": "STANDING_DERIVED",
+     "rule": "standing is derived at query time from the org's own record: the latest grant governs the role, a revoke ends the membership, and no grant means no membership",
+     "binding": "a stored roster is a cache and carries no standing; the derivation from the chain is the roster",
+     "receipt": "each derived standing cites the chain head it was derived from",
+     "row_digest": "sha256:85839b9388a0248a9bb7650a61ad5d7c4209ba087fb0f7e530e8192f85444b68"
+    },
+    {
+     "aspect": "STANDING_DERIVATION",
+     "block": "E4 STANDING DERIVATION",
+     "element": "ROLE_SUPERSESSION",
+     "rule": "a later grant supersedes an earlier grant's role; both remain on the chain",
+     "binding": "derivation takes the latest grant; the record keeps the whole history, and no grant is ever edited or removed",
+     "receipt": "the derived role cites the governing (latest) grant's hash",
+     "row_digest": "sha256:ab632e066af44d14944c47483c520111d6078cd72a0fa8f3ac2e63299efe29fd"
+    }
+   ]
+  }
+ ],
+ "table_digest": "sha256:90ca759dccbf3de934ddf387ee01625caf2cd2b4fc6da74d0346d1a3e8b797fc"
+}
