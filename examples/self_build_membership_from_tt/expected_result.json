@@ -1,0 +1,16 @@
+{
+ "checks": [
+  "table conformant, digest recomputes",
+  "fixture chain replays; segment chain replays and extends it untouched",
+  "every grant and refusal cites the knock it answers, knock preceding",
+  "role supersession: Bob's two grants stand; derived role is co_owner (the latest)",
+  "refusal of record: Carol derives REFUSED, not member, role None",
+  "knock alone: Dave derives KNOCKED, not member",
+  "revoke: Eve derives REVOKED, not member, though a grant stands in her history",
+  "roster re-derived from the segment chain equals the filed views",
+  "gates: NO_KNOCK, NOT_OWNER and UNKNOWN_ROLE attempts refused, chain unchanged",
+  "the battery's two gated refusals are the ones on record",
+  "battery regenerates byte-identical segment outputs"
+ ],
+ "expected": "MEMBERSHIP REPLAY: MATCH"
+}

@@ -1,0 +1,34 @@
+{
+ "Bob": {
+  "member_name": "Bob",
+  "standing": "MEMBER",
+  "member": true,
+  "role": "co_owner",
+  "governing_entry": "74caa985c70ca726658349ec0b00bee57eca5f54e469081d9bc0e46f389deb95",
+  "derived_from_head": "f02ecf7c9931b7d0f8acf7afb36cae01d9aac9b4a99a045e13eb38212318877b"
+ },
+ "Carol": {
+  "member_name": "Carol",
+  "standing": "REFUSED",
+  "member": false,
+  "role": null,
+  "governing_entry": "8803c80a1878d1c33b995907859b576276a20ffbb49558505e818d9380215540",
+  "derived_from_head": "f02ecf7c9931b7d0f8acf7afb36cae01d9aac9b4a99a045e13eb38212318877b"
+ },
+ "Dave": {
+  "member_name": "Dave",
+  "standing": "KNOCKED",
+  "member": false,
+  "role": null,
+  "governing_entry": null,
+  "derived_from_head": "f02ecf7c9931b7d0f8acf7afb36cae01d9aac9b4a99a045e13eb38212318877b"
+ },
+ "Eve": {
+  "member_name": "Eve",
+  "standing": "REVOKED",
+  "member": false,
+  "role": null,
+  "governing_entry": "f02ecf7c9931b7d0f8acf7afb36cae01d9aac9b4a99a045e13eb38212318877b",
+  "derived_from_head": "f02ecf7c9931b7d0f8acf7afb36cae01d9aac9b4a99a045e13eb38212318877b"
+ }
+}

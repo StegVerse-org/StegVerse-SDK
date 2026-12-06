@@ -1,0 +1,22 @@
+[
+ {
+  "act": "admit",
+  "args": [
+   "Alice",
+   "Zed",
+   "member"
+  ],
+  "failed_predicate": "NO_KNOCK",
+  "party": "Zed"
+ },
+ {
+  "act": "admit",
+  "args": [
+   "Mallory",
+   "Dave",
+   "member"
+  ],
+  "failed_predicate": "NOT_OWNER",
+  "party": "Mallory"
+ }
+]
