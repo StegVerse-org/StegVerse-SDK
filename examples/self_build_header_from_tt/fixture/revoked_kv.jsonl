@@ -1,0 +1,4 @@
+{"hash":"377eda7db11107af12d6e6ac1dcd886c06f59a230b94011b9d96ded9b70e8f33","payload":{"kind":"KV_GENESIS","kv":"RevokedKV","kv_class":"org","owner":"Alice"},"prev":"GENESIS","seq":1}
+{"hash":"9a1301417a19bf02ff2264f7afe0e1bd8c75e2690d20ed2eef93484cb075378f","payload":{"kind":"KNOCK","member":"Bob"},"prev":"377eda7db11107af12d6e6ac1dcd886c06f59a230b94011b9d96ded9b70e8f33","seq":2}
+{"hash":"609fd031be096e61b193d78722c79743a58cd34a5553afe3f3a3c16f93cf5f48","payload":{"answers":"9a1301417a19bf02ff2264f7afe0e1bd8c75e2690d20ed2eef93484cb075378f","by":"Alice","kind":"MEMBER_GRANT","member":"Bob","org":"RevokedKV","role":"member"},"prev":"9a1301417a19bf02ff2264f7afe0e1bd8c75e2690d20ed2eef93484cb075378f","seq":3}
+{"hash":"cd5610d1abcaadc316ff913a499a2a25ae7e33bc489e45749431ac69a7c14d0e","payload":{"by":"Alice","kind":"MEMBER_REVOKE","member":"Bob"},"prev":"609fd031be096e61b193d78722c79743a58cd34a5553afe3f3a3c16f93cf5f48","seq":4}

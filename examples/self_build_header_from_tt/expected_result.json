@@ -1,0 +1,15 @@
+{
+ "checks": [
+  "table conformant, digest recomputes",
+  "all five faced chains replay",
+  "Bob's rows are exactly the affiliations in force, class and role per row",
+  "exclusions are derived and named: StrangerKV KNOCKED, RevokedKV REVOKED, no rows for either",
+  "role in force follows the selection; rows identical across Bob's three renders",
+  "holder-relativity: Eve's header over the same records shows StrangerKV/member and none of Bob's granted rows",
+  "the filed views equal the re-derived renders, faced files unchanged across the battery",
+  "renders are view acts: faced chain files byte-identical before and after",
+  "freshness: after a superseding grant, the next render shows administrator with no header-side update",
+  "battery regenerates byte-identical segment outputs"
+ ],
+ "expected": "HEADER REPLAY: MATCH"
+}

@@ -1,0 +1,4 @@
+{"hash":"9d70d876d0499a45a8b018e34208434b59f0b167a04e7b7403058734f9c381db","payload":{"kind":"KV_GENESIS","kv":"StrangerKV","kv_class":"company","owner":"Dave"},"prev":"GENESIS","seq":1}
+{"hash":"ec8f3ac7cde13691f65ab1903684e8785152bc5032bf06b52467f8e6134783ed","payload":{"kind":"KNOCK","member":"Bob"},"prev":"9d70d876d0499a45a8b018e34208434b59f0b167a04e7b7403058734f9c381db","seq":2}
+{"hash":"8874bbdc05f9687ea50fa7f4a73af6576250ce52795168c092f12a13dd68a751","payload":{"kind":"KNOCK","member":"Eve"},"prev":"ec8f3ac7cde13691f65ab1903684e8785152bc5032bf06b52467f8e6134783ed","seq":3}
+{"hash":"385e20aaa80b24416b01e72a65558584e4a8a2c3cf8a9ad2e2bd1ab008c0b5bb","payload":{"answers":"8874bbdc05f9687ea50fa7f4a73af6576250ce52795168c092f12a13dd68a751","by":"Dave","kind":"MEMBER_GRANT","member":"Eve","org":"StrangerKV","role":"member"},"prev":"8874bbdc05f9687ea50fa7f4a73af6576250ce52795168c092f12a13dd68a751","seq":4}

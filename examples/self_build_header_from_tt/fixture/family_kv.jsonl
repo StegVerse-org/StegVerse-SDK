@@ -1,0 +1,3 @@
+{"hash":"07e6e8adf496fe2bd3e07a498c2f2a432326972d47db7c0581ef167f2eac1ad6","payload":{"kind":"KV_GENESIS","kv":"FamilyKV","kv_class":"family","owner":"Alice"},"prev":"GENESIS","seq":1}
+{"hash":"7822a9b1861e0a523e08e6385a39b097e08d7fba23b7de37756f52de92afcd30","payload":{"kind":"KNOCK","member":"Bob"},"prev":"07e6e8adf496fe2bd3e07a498c2f2a432326972d47db7c0581ef167f2eac1ad6","seq":2}
+{"hash":"f7d181f637e08a41e4a162a64e295db2702e8f80b65694bd388c379e699f8e6a","payload":{"answers":"7822a9b1861e0a523e08e6385a39b097e08d7fba23b7de37756f52de92afcd30","by":"Alice","kind":"MEMBER_GRANT","member":"Bob","org":"FamilyKV","role":"co_owner"},"prev":"7822a9b1861e0a523e08e6385a39b097e08d7fba23b7de37756f52de92afcd30","seq":3}

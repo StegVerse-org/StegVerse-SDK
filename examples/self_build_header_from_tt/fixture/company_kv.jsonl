@@ -1,0 +1,3 @@
+{"hash":"a4c99a139b02704eca8acfca0fccec82444ae9280cdae36b48a87b3534e70671","payload":{"kind":"KV_GENESIS","kv":"CompanyKV","kv_class":"company","owner":"Carol"},"prev":"GENESIS","seq":1}
+{"hash":"ee800835757b905b9b1753c82bbf07e9fee1b47b5de01cd8a5916f48dcaefdbd","payload":{"kind":"KNOCK","member":"Bob"},"prev":"a4c99a139b02704eca8acfca0fccec82444ae9280cdae36b48a87b3534e70671","seq":2}
+{"hash":"61c1d3933887a68dbf07cbb2305018c22bfdd74fbca82a3217e8a82e1903e6e5","payload":{"answers":"ee800835757b905b9b1753c82bbf07e9fee1b47b5de01cd8a5916f48dcaefdbd","by":"Carol","kind":"MEMBER_GRANT","member":"Bob","org":"CompanyKV","role":"employee"},"prev":"ee800835757b905b9b1753c82bbf07e9fee1b47b5de01cd8a5916f48dcaefdbd","seq":3}
