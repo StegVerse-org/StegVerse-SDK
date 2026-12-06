@@ -1,0 +1,91 @@
+{
+ "spec": "MESSAGING governing elements GEN 01: the table from which a messaging instance is generated. Direct messages are receipted acts on the KV's own chain: a SEND entry carrying the body digest, paired at once with its DELIVERY entry; reading is a derivation at query time, never an act; only members send or receive, membership itself derived from the chain's grants; bodies are KV content held off the chain, addressed by digest. This table is data; the instance is generated from it alone and pins its digest.",
+ "stage": "MESSAGING",
+ "generation": "GEN 01",
+ "aspects": [
+  {
+   "aspect": "ACT_FORM",
+   "rows": [
+    {
+     "aspect": "ACT_FORM",
+     "block": "E1 ACT FORM",
+     "element": "SEND_ACT",
+     "rule": "a direct message is an act on the KV's own chain: a SEND entry carrying sender, recipient, and the message body digest",
+     "binding": "a SEND with no chain entry is not a sent message; the chain entry is the send, and the entry's hash is the message's identity",
+     "receipt": "the SEND entry's hash names the message everywhere it is cited",
+     "row_digest": "sha256:41ce84e1f3e93a7e7a8338cea39ed381d38eb5c8e760b49a275e5bccd1190239"
+    },
+    {
+     "aspect": "ACT_FORM",
+     "block": "E1 ACT FORM",
+     "element": "DELIVERY_PAIR",
+     "rule": "every SEND is paired with a DELIVERY entry that immediately follows it on the chain and names the SEND entry's hash",
+     "binding": "a SEND without its pair is an incomplete crossing: the message stands asserted, not delivered, and replay grades the segment NON_MATCH",
+     "receipt": "the DELIVERY entry cites the SEND hash and the recipient",
+     "row_digest": "sha256:45325c5edde2951b4c695ccd3a2c28b03e88360e2ea2ef732178eaa045c2668f"
+    }
+   ]
+  },
+  {
+   "aspect": "READ_DERIVATION",
+   "rows": [
+    {
+     "aspect": "READ_DERIVATION",
+     "block": "E2 READ DERIVATION",
+     "element": "READ_VIEW",
+     "rule": "reading is a derivation, not an act: a member's inbox is derived at query time by replaying the chain and collecting the SEND entries addressed to that member, each with its DELIVERY pair",
+     "binding": "no READ entry is ever appended; a stored inbox is a cache and carries no standing",
+     "receipt": "the derived view cites the chain head it was derived from",
+     "row_digest": "sha256:bbf2580c5d7baebf2874bf82c6e82b46d9cd0713b471490f83456d4a6abc30f5"
+    },
+    {
+     "aspect": "READ_DERIVATION",
+     "block": "E2 READ DERIVATION",
+     "element": "ORDER",
+     "rule": "the inbox preserves chain order: messages derive in the sequence their SEND entries stand on the chain",
+     "binding": "no surface may reorder the derived view; the sequence is the record's",
+     "receipt": "each derived message carries its SEND entry's seq",
+     "row_digest": "sha256:a1b526e0eef891a24b9d2459c2105d2cdc08777a2bd4efc7490eb4727c81ef8d"
+    }
+   ]
+  },
+  {
+   "aspect": "MEMBERSHIP_GATE",
+   "rows": [
+    {
+     "aspect": "MEMBERSHIP_GATE",
+     "block": "E3 MEMBERSHIP GATE",
+     "element": "MEMBER_SEND",
+     "rule": "only a member of the KV may send on its chain: the sender's membership is derived from the chain's MEMBER_GRANT entries at the moment of the act",
+     "binding": "a send from a non-member is refused and appends nothing to the chain",
+     "receipt": "the refusal is returned as evidence naming failed_predicate NOT_A_MEMBER; it is not an act and leaves no entry",
+     "row_digest": "sha256:bd5b261eef3d852cfdf93de36167d87c0d300cca7d035639ec8c15d722ac4e57"
+    },
+    {
+     "aspect": "MEMBERSHIP_GATE",
+     "block": "E3 MEMBERSHIP GATE",
+     "element": "MEMBER_RECEIVE",
+     "rule": "a message may be addressed only to a member of the KV; delivery to a non-member does not exist as a state",
+     "binding": "a send addressed to a non-member is refused under the same predicate, with no partial append: neither SEND nor DELIVERY occurs",
+     "receipt": "the refusal names the addressed non-member and the predicate",
+     "row_digest": "sha256:db452cb8baa15e4526ccc719717cfecb2d1f9f3020b2af26778c5c5c9db02de3"
+    }
+   ]
+  },
+  {
+   "aspect": "CONTENT_BINDING",
+   "rows": [
+    {
+     "aspect": "CONTENT_BINDING",
+     "block": "E4 CONTENT BINDING",
+     "element": "BODY_DIGEST",
+     "rule": "the SEND entry carries the body's digest, not the body; the body is KV content addressed by that digest, held off the chain",
+     "binding": "a body whose digest does not recompute voids the message's standing; the derived view shows only digest-verified bodies",
+     "receipt": "each derived inbox entry cites the body digest and the SEND hash together",
+     "row_digest": "sha256:3a1897f6a84808c86bfeda64ac3a059d42da8cac0368697e9c89a931a93fa2f1"
+    }
+   ]
+  }
+ ],
+ "table_digest": "sha256:d3e14a9a2001e02c65fe4cf7760b7efb97ae02dd02a5dfffb557cc5a04fe5787"
+}

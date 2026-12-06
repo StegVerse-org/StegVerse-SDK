@@ -1,0 +1,15 @@
+{
+ "checks": [
+  "table conformant, digest recomputes",
+  "fixture chain replays; segment chain replays",
+  "every SEND is immediately followed by its DELIVERY pair citing its hash",
+  "membership derives from chain grants: Alice and Bob, no one else",
+  "both inboxes re-derive from the segment chain and equal the filed views",
+  "two refusals recorded, both NOT_A_MEMBER; no chain entry involves Mallory",
+  "no READ entry exists on the chain; the read view left no act",
+  "every SEND body digest recomputes from the content store",
+  "a tampered body is caught at derivation (digest mismatch)",
+  "battery regenerates byte-identical segment outputs"
+ ],
+ "expected": "MESSAGING ACTS REPLAY: MATCH"
+}

@@ -1,0 +1,3 @@
+{"hash":"94fab17d5ae5b4ba343e231d9a09aa2dea4913640146a875545b15fb8ef3777a","payload":{"kind":"KV_GENESIS","kv":"FixtureHouseholdKV"},"prev":"GENESIS","seq":1}
+{"hash":"8fe7f42057b2249825e0616cb213bbe42ff62fe6ea672768a15b335ffa57dc21","payload":{"kind":"MEMBER_GRANT","member":"Alice","role":"co-owner"},"prev":"94fab17d5ae5b4ba343e231d9a09aa2dea4913640146a875545b15fb8ef3777a","seq":2}
+{"hash":"ba2ebc788ec110d7171d5ef993e665ec95303366e2c00af4d276a05dc3e5e34b","payload":{"kind":"MEMBER_GRANT","member":"Bob","role":"member"},"prev":"8fe7f42057b2249825e0616cb213bbe42ff62fe6ea672768a15b335ffa57dc21","seq":3}
