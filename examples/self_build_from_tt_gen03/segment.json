@@ -1,0 +1,48 @@
+{
+ "demo": "SELF_BUILD_FROM_TT_GEN02",
+ "generation": "GEN 02 - the cured generation. GEN 01 (examples/self_build_from_tt) stands as filed; nothing in it was edited.",
+ "generation_note": "The 2026-12-05 byte-regeneration test across the eight stage packages found 15 of 16 chains byte-identical on regeneration; the one difference, in every package that carried it, was the node genesis: the GEN 01-lineage generator minted the genesis identity_binding from os.urandom, so no regenerated node chain could ever be byte-identical to a filed one, and the GEN 01 replay could not see it (it verified replay agreement and row conformance, which a random identity passes). GEN 02 cures the generator: the identity is DERIVED - sha256(table digest + '|' + birth act), the production StegNode derivation - and extends the replay with byte-identity gates. The tables, the trajectories, and the claim are GEN 01's, unchanged.",
+ "library_form": "a claim in segment form: an initial state, a final state, and the receipted crossings between them; the replay is the verification",
+ "claim": "A StegNode can be generated from the transition table alone - the table carried as data, every act a row lookup - and where the table cannot carry the trajectory, the failure names a gap in the language, which extends the table by a new generation. GEN 02 adds: the generated node's identity is a derivation from the table and its birth act, so the generation is reproducible byte for byte on any surface.",
+ "initial_state": {
+  "node": "ABSENT - no node exists",
+  "governing_record": "TRANSITION__TABLE__GEN03",
+  "table_digest": "sha256:653cf0ee4345711bcef2d1a50a69cd866be1918b06b29efd1c8c901ecef51974"
+ },
+ "crossings": [
+  {
+   "run": "SELF-BUILD RUN 02 trajectory, regenerated under the GEN 02 cured generator (2026-12-05), same drive as the filed GEN 01 run",
+   "chain_file": "crossings/run02_gen03_chain.jsonl",
+   "entries": 9,
+   "chain_head": "39f7d4f0848abbd94d0bfb3c56962b197fdf5fbf161c0ada6edb32028ed0bba7",
+   "file_sha256": "4aabd7145f285fd062a2b818feb48833dfe75d957b575740b6b2c7917d1152ab",
+   "outcome": "node generated from GEN 03 and cycled; trajectory ended CROSSING=HELD - re-presentation refused, no row out of HELD; gap named G-3 (GEN03_CROSSING_HELD_HAS_NO_EXIT)"
+  },
+  {
+   "run": "SELF-BUILD RUN 03 trajectory, regenerated under the GEN 02 cured generator (2026-12-05), same drive as the filed GEN 01 run",
+   "chain_file": "crossings/run03_gen04_chain.jsonl",
+   "entries": 11,
+   "chain_head": "cda4b740bd0fa7b6f0432284f3770a985ab98be9be56ce6d3aba26885807da21",
+   "file_sha256": "9fc4006482c81805695c3878f02fde89307e0f8d342a77531da3a7e8febe8cc8",
+   "outcome": "node regenerated from GEN 04; the held crossing completed (HELD->OUTSIDE); node reached STANDING by replay MATCH"
+  }
+ ],
+ "final_state": {
+  "governing_record": "TRANSITION__TABLE__GEN04",
+  "table_digest": "sha256:fcd31cd3ceab9c7dcbba1128297605927c86fe766525db3feca0d69fc2363042",
+  "node_final_aspects": {
+   "EXISTENCE": "ABSENT",
+   "INPUT": "RECORDED",
+   "READABILITY": "STALE",
+   "CROSSING": "OUTSIDE",
+   "STANDING": "STANDING"
+  }
+ },
+ "verify": "python3 replay_segment.py (standard library only, no network) - rebuilds both nodes from the packaged tables, re-runs both cycles, replays the filed crossings, and checks the regenerated chains are BYTE-IDENTICAL to the filed crossings chains; prints SEGMENT REPLAY: MATCH",
+ "bounds": "First-blocks scope (StegNode). The generator was authored by a seat that has read the reference implementation; it operates only on the table, and a blind-generator re-run remains the stronger test and stays open - GEN 02 does not discharge it. Each level of capability above the node is generated from its governing elements as its own experiment; no level inherits this segment's standing.",
+ "record_refs": {
+  "sandbox_matter": "SELF-BUILD-FROM-RENDERING-001 (SV-LLM Sandbox chamber; runs filed as positions)",
+  "gen01": "examples/self_build_from_tt (preserved as filed)",
+  "production_form": "StegVerse-Labs/StegNode (identity as derivation, landed 2026-12-05)"
+ }
+}
