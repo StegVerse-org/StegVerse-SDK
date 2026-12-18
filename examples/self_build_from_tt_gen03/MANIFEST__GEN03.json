@@ -1,0 +1,62 @@
+{
+ "generation": "GEN 03",
+ "generation_note": "Preserves the filed GEN 02 segment and trajectories; checks the canonical GEN 04 table digest and identity. The checked-in GEN 02 already records the correct digest.",
+ "members": [
+  {
+   "path": "build_manifest.py",
+   "sha256": "55dba385f5dc4ad019274526b99fb9c10a553f27ccfa49a19f7d20fa72316ce7",
+   "size": 1356
+  },
+  {
+   "path": "crossings/run02_gen03_chain.jsonl",
+   "sha256": "4aabd7145f285fd062a2b818feb48833dfe75d957b575740b6b2c7917d1152ab",
+   "size": 3197
+  },
+  {
+   "path": "crossings/run03_gen04_chain.jsonl",
+   "sha256": "9fc4006482c81805695c3878f02fde89307e0f8d342a77531da3a7e8febe8cc8",
+   "size": 4241
+  },
+  {
+   "path": "expected_result.json",
+   "sha256": "89007a65c5636e46b356c3d64a955e9d2f4a2dd8b8d9a8886f65200a3c5010c8",
+   "size": 368
+  },
+  {
+   "path": "generate_from_tt.py",
+   "sha256": "6f39c52a81ab58f81bc344f732bab554022231ca5b5b5f83a1ee682091eddef1",
+   "size": 5652
+  },
+  {
+   "path": "replay_segment.py",
+   "sha256": "9239f3b3c4b25e85e0fb671b7c5afe9b6b47f22c6af4988abc47d4973bdf8168",
+   "size": 5357
+  },
+  {
+   "path": "segment.json",
+   "sha256": "4b199f7ca174c6e83e16d41d2f1a6b0f3d8f5fc0e2bf1522adf3f5a8750349b3",
+   "size": 4094
+  },
+  {
+   "path": "self_check.py",
+   "sha256": "fbdd90753ada4027d8fcfe550bdbb744df9c30e8977361a2f615322c4329f105",
+   "size": 2141
+  },
+  {
+   "path": "transition_table_gen03.json",
+   "sha256": "f4f3362987cad22d3635d73d7bb1e11a28a4a8304bf61ae0c92fedb702143336",
+   "size": 4918
+  },
+  {
+   "path": "transition_table_gen04.json",
+   "sha256": "d51c135d7b47d517cae716372b625cc37a496d2223750d359049a6ca3597bf0c",
+   "size": 5599
+  }
+ ],
+ "package": "SELF_BUILD_FROM_TT",
+ "previous_generation": "examples/self_build_from_tt_gen02",
+ "verify": [
+  "python3 self_check.py",
+  "python3 replay_segment.py"
+ ]
+}

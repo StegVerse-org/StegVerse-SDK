@@ -1,0 +1,12 @@
+{
+ "expected": "SEGMENT REPLAY: MATCH",
+ "checks": [
+  "gen03 pre-birth refusal",
+  "gen03 HELD trap (gap G-3)",
+  "gen04 HELD->OUTSIDE completion",
+  "both standings by replay",
+  "filed crossings replay and row conformance",
+  "gen03 regenerated chain byte-identical to filed crossings chain",
+  "gen04 regenerated chain byte-identical to filed crossings chain"
+ ]
+}
