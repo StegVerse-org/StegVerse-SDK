@@ -4556,6 +4556,48 @@
     "timeout_minutes": 10,
     "python_version": "3.11"
    }
+  },
+  {
+   "id": "skap-vault-demo.validate",
+   "catalog_addition": "StegVerse-org/StegVerse-SDK#617 SKAP Vault Demo Library production run (no folded source workflow; G17: a new check is a new group, never a new workflow file)",
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Run the SKAP Vault Demo Library exercise",
+     "run_file": "tools/tasks/steps/skap-vault-demo.validate/01-run-skap-vault-demo-exercise.sh",
+     "run_sha256": "0c049cdedf97880ee37ab7072c0d36234ed8f77786cde0d93899cfd4b71231b0"
+    },
+    {
+     "name": "Verify the demo replay verdict is on the run record",
+     "run_file": "tools/tasks/steps/skap-vault-demo.validate/02-verify-replay-verdict.sh",
+     "run_sha256": "5e2a937a1fdd54eb5fcc549d3e9813fa1725c0297bd7a88845faa805488cf2b6"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 10,
+    "python_version": "3.12"
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/skap-vault/**",
+      "tools/tasks/steps/skap-vault-demo.validate/**"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/skap-vault/**",
+      "tools/tasks/steps/skap-vault-demo.validate/**"
+     ]
+    }
+   }
   }
  ],
  "carried_job_selection": {
