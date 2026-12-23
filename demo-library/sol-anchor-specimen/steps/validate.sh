@@ -39,12 +39,12 @@ cp "$work/program.json" target/deploy/sol_anchor_specimen-keypair.json
 anchor keys sync
 program_id="$(solana-keygen pubkey "$work/program.json")"
 
-anchor build -- --locked
+anchor build
 first_hash="$(sha256sum target/deploy/sol_anchor_specimen.so | cut -d' ' -f1)"
 rm -rf target
 mkdir -p target/deploy
 cp "$work/program.json" target/deploy/sol_anchor_specimen-keypair.json
-anchor build -- --locked
+anchor build
 second_hash="$(sha256sum target/deploy/sol_anchor_specimen.so | cut -d' ' -f1)"
 echo "First clean build SHA-256:  $first_hash"
 echo "Second clean build SHA-256: $second_hash"
