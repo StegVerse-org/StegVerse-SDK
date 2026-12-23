@@ -5,6 +5,7 @@ import {EvmHeadSpecimen} from "../src/EvmHeadSpecimen.sol";
 
 interface Vm {
     function envUint(string calldata name) external returns (uint256);
+    function prank(address sender) external;
 }
 
 contract EvmHeadSpecimenTest {
@@ -45,6 +46,15 @@ contract EvmHeadSpecimenTest {
             abi.encodeCall(specimen.advance, (8, NEXT, NEXT))
         );
         require(!success, "wrong previous head accepted");
+        require(specimen.seq() == 7 && specimen.head() == GENESIS, "state changed");
+    }
+
+    function testNonAuthorityRevertsWithoutChange() public {
+        vm.prank(address(0xBEEF));
+        (bool success,) = address(specimen).call(
+            abi.encodeCall(specimen.advance, (8, GENESIS, NEXT))
+        );
+        require(!success, "non-authority accepted");
         require(specimen.seq() == 7 && specimen.head() == GENESIS, "state changed");
     }
 }

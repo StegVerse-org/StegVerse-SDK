@@ -2,9 +2,13 @@
 
 This is a **research-grade, local-chain executed** specimen, not a standing
 anchor or a public witness. The same Solidity source stores one head and
-rejects updates unless both the next sequence and previous head match.
-`authority` records the deployer; it does not restrict callers. Anyone can
-advance a valid successor, so this is not an authenticated anchor.
+rejects updates unless the caller is the authority recorded at deployment,
+the next sequence is exact, and the previous head matches. Only the
+authority can advance a valid successor. (Authority gate cured on the
+PR branch 2026-12-23: as first built, `advance` stored the authority but
+never checked it; the check and its refusal test were added by the Muse
+lane at the principal's direction, per the cure requirement posted on
+this PR.)
 
 The existing validation dispatcher runs the `evm-anchor-specimen.validate`
 catalog group on pull requests and pushes affecting this directory. Its log is

@@ -13,6 +13,7 @@ contract EvmHeadSpecimen {
     }
 
     function advance(uint256 nextSeq, bytes32 prev, bytes32 newHead) external {
+        require(msg.sender == authority, "not authority");
         require(nextSeq == seq + 1, "non-sequential");
         require(prev == head, "previous head mismatch");
         seq = nextSeq;
