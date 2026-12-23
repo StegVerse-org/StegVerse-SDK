@@ -17,6 +17,45 @@
  "folded_from_commit": "daca828a51d954f2817df4ca9f4fa25807248aa0",
  "groups": [
   {
+   "id": "evm-anchor-specimen.validate",
+   "source": {
+    "workflow_name": "EVM anchor specimen",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Build, deploy and test the five local EVM configurations",
+     "run_file": "demo-library/evm-anchor-specimen/validate.sh",
+     "run_sha256": "02160a4fd9ac5cb288a34422fd55ab0c821dce167d1523328bb3290098e1c02e"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/evm-anchor-specimen/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/evm-anchor-specimen/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
    "id": "admissibility-composition-validation.composition",
    "source": {
     "workflow": ".github/workflows/admissibility-composition-validation.yml",
