@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "tools/tasks/task_catalog.json"
 EXPR = re.compile(r"\$\{\{\s*(.*?)\s*\}\}")
 OWNING_GOAL = "G17-WORKFLOW-SURFACE-MINIMIZATION (StegVerse-Labs/.github#167/#168)"
+RUNNER_OSES = ("ubuntu-latest", "ubuntu-24.04", "ubuntu-22.04")
 
 # Expression -> environment variable the dispatcher job sets. Anything else is
 # refused by `verify`, so a folded check can never silently lose its input.
@@ -123,6 +124,9 @@ def verify(catalog=None):
         if gid in seen:
             refusals.append(six("CATALOG_GROUP_DUPLICATE", f"group id {gid} is unique", "rename one group"))
         seen.add(gid)
+        runner_os = (group.get("runner") or {}).get("runner_os", "ubuntu-latest")
+        if runner_os not in RUNNER_OSES:
+            refusals.append(six("CATALOG_RUNNER_OS_UNSUPPORTED", f"group {gid} runner OS {runner_os!r} is allowed", f"choose one of {', '.join(RUNNER_OSES)}"))
         writer = group.get("writer_surface")
         if not group.get("events") and not writer:
             refusals.append(six("CATALOG_GROUP_NO_EVENT", f"group {gid} declares at least one event", "declare pull_request and/or push"))
@@ -558,6 +562,7 @@ def matrix(event, files=None):
             continue
         row = {"group": group["id"]}
         row.update(group.get("runner") or {})
+        row.setdefault("runner_os", "ubuntu-latest")
         # The folded workflow's own push/pull_request path filter decides whether this cell
         # runs its steps or records NOT_SELECTED (a run, never a skipped job).
         row["selected"] = "true" if filter_selects((group.get("path_filters") or {}).get(event), files) else "false"
