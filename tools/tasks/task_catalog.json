@@ -17,6 +17,41 @@
  "folded_from_commit": "daca828a51d954f2817df4ca9f4fa25807248aa0",
  "groups": [
   {
+   "id": "sol-anchor-specimen.validate",
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Build twice, deploy locally, and test the Solana head",
+     "run_file": "demo-library/sol-anchor-specimen/steps/validate.sh",
+     "run_sha256": "1976cc2e700dccbb68003ade6a3b4d88d892d474199ba18ec7e9f9d9cf7eafc1"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 90
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/sol-anchor-specimen/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/sol-anchor-specimen/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
    "id": "admissibility-composition-validation.composition",
    "source": {
     "workflow": ".github/workflows/admissibility-composition-validation.yml",
