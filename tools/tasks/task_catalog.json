@@ -17,6 +17,45 @@
  "folded_from_commit": "daca828a51d954f2817df4ca9f4fa25807248aa0",
  "groups": [
   {
+   "id": "tron-anchor-specimen.validate",
+   "source": {
+    "workflow_name": "Tron anchor specimen",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Compile under TronBox and run the specimen tests",
+     "run_file": "demo-library/tron-anchor-specimen/validate.sh",
+     "run_sha256": "bffc4fc0c6fc84acae12aa141fec629346201d69e5e5c5abfdf4eb8f83bb69f2"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/tron-anchor-specimen/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/tron-anchor-specimen/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
    "id": "sol-anchor-specimen.validate",
    "events": [
     "pull_request",
