@@ -27,7 +27,7 @@
     {
      "name": "Build twice, deploy locally, and test the Solana head",
      "run_file": "demo-library/sol-anchor-specimen/steps/validate.sh",
-     "run_sha256": "1976cc2e700dccbb68003ade6a3b4d88d892d474199ba18ec7e9f9d9cf7eafc1"
+     "run_sha256": "8f4ecb0bfa04c679f2481e1531631f8ae7856789ec4852c94c101fa69a0523b1"
     }
    ],
    "artifacts": [],
