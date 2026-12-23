@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+rust_version=1.94.0
+anchor_version=1.1.2
+solana_version=3.1.10
+rustup toolchain install "$rust_version" --profile minimal
+export RUSTUP_TOOLCHAIN="$rust_version"
+export PATH="$HOME/.cargo/bin:$HOME/.avm/bin:$HOME/.local/share/solana/install/active_release/bin:$PATH"
+cargo install --git https://github.com/solana-foundation/anchor --tag "v$anchor_version" avm --locked
+avm install "$anchor_version"
+avm use "$anchor_version"
+avm solana install "$solana_version"
+rustc --version
+anchor --version
+solana --version
+
+work="$(mktemp -d "${RUNNER_TEMP:-/tmp}/sol-anchor-specimen.XXXXXXXX")"
+validator_pid=""
+cleanup() {
+  if [[ -n "$validator_pid" ]]; then
+    kill "$validator_pid" 2>/dev/null || true
+    wait "$validator_pid" 2>/dev/null || true
+  fi
+  rm -rf "$work"
+}
+trap cleanup EXIT
+
+mkdir "$work/specimen"
+tar -C demo-library/sol-anchor-specimen --exclude=target --exclude=node_modules --exclude=.anchor \
+  --exclude=test-ledger -cf - . | tar -C "$work/specimen" -xf -
+cd "$work/specimen"
+npm ci --ignore-scripts
+
+solana-keygen new --no-bip39-passphrase --silent --outfile "$work/wallet.json"
+solana-keygen new --no-bip39-passphrase --silent --outfile "$work/program.json"
+mkdir -p target/deploy
+cp "$work/program.json" target/deploy/sol_anchor_specimen-keypair.json
+anchor keys sync
+program_id="$(solana-keygen pubkey "$work/program.json")"
+
+anchor build -- --locked
+first_hash="$(sha256sum target/deploy/sol_anchor_specimen.so | cut -d' ' -f1)"
+rm -rf target
+mkdir -p target/deploy
+cp "$work/program.json" target/deploy/sol_anchor_specimen-keypair.json
+anchor build -- --locked
+second_hash="$(sha256sum target/deploy/sol_anchor_specimen.so | cut -d' ' -f1)"
+echo "First clean build SHA-256:  $first_hash"
+echo "Second clean build SHA-256: $second_hash"
+test "$first_hash" = "$second_hash"
+echo "Reproducible build hashes match"
+
+url="http://127.0.0.1:8899"
+if solana cluster-version --url "$url" >/dev/null 2>&1; then
+  echo "Refusing to use an existing local validator at $url" >&2
+  exit 1
+fi
+solana-test-validator --reset --bind-address 127.0.0.1 --ledger "$work/ledger" >"$work/validator.log" 2>&1 &
+validator_pid=$!
+ready=false
+for _ in $(seq 1 60); do
+  if kill -0 "$validator_pid" 2>/dev/null && solana cluster-version --url "$url" >/dev/null 2>&1; then
+    ready=true
+    break
+  fi
+  if ! kill -0 "$validator_pid" 2>/dev/null; then break; fi
+  sleep 1
+done
+if [[ "$ready" != true ]]; then
+  cat "$work/validator.log"
+  exit 1
+fi
+solana airdrop 100 --url "$url" --keypair "$work/wallet.json"
+solana program deploy --url "$url" --keypair "$work/wallet.json" \
+  --program-id "$work/program.json" target/deploy/sol_anchor_specimen.so
+echo "Local validator deployed program ID: $program_id"
+solana program show --url "$url" "$program_id"
+export ANCHOR_PROVIDER_URL="$url" ANCHOR_WALLET="$work/wallet.json"
+npm test
