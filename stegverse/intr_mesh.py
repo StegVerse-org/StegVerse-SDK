@@ -59,7 +59,13 @@ class ManifestDefect(Exception):
 
 
 class HopFailure(Exception):
-    """The manifested transfer does not pass: the hop itself failed."""
+    """The manifested transfer does not pass: the hop itself failed.
+
+    ``.disposition`` is the six-field record when the destination gave no usable answer."""
+
+    def __init__(self, message, disposition=None):
+        super().__init__(message)
+        self.disposition = disposition
 
 
 # ------------------------------------------------------------- registry --
@@ -106,6 +112,11 @@ def _load_chain_class():
     return mod.Chain
 
 
+def _unanswered(destination, error, retry_entrypoint, failure_code="DESTINATION_DID_NOT_ANSWER"):
+    from stegverse.destination_refusal import destination_unavailable
+    return destination_unavailable(destination, error, retry_entrypoint, failure_code)
+
+
 def execute_hop(registry_path, origin_id, origin_chain_path, dest_id, act,
                 hop_id=None, timeout=15):
     """Execute one manifested hop from the origin to a declared
@@ -129,14 +140,19 @@ def execute_hop(registry_path, origin_id, origin_chain_path, dest_id, act,
             raise ManifestDefect(detail)
         raise HopFailure(f"destination surface answered HTTP {e.code}: {detail}")
     except Exception as e:
-        raise HopFailure(f"transfer to {dest['endpoint']} failed: {e}")
+        raise HopFailure(f"transfer to {dest['endpoint']} failed: {e}",
+                         _unanswered(dest["endpoint"] + "/hop", e, f"execute_hop to {dest_id}: read the "
+                                     f"destination's /replay for {hop_id} first; the act may have landed"))
     # verify the destination anchor against the destination's own replay
     try:
         with urllib.request.urlopen(dest["endpoint"] + "/replay",
                                     timeout=timeout) as r:
             replay = json.loads(r.read())
     except Exception as e:
-        raise HopFailure(f"destination replay unreadable after hop: {e}")
+        raise HopFailure(f"destination replay unreadable after hop: {e}",
+                         _unanswered(dest["endpoint"] + "/replay", e, f"GET {dest['endpoint']}/replay for "
+                                     f"{hop_id}; the hop was accepted, so do not send the act again",
+                                     "DESTINATION_REPLAY_UNREADABLE_AFTER_HOP"))
     if replay.get("verdict") != "MATCH" or \
             replay.get("terminal_anchor") != result.get("destination_anchor"):
         raise HopFailure("destination anchor does not verify against its replay")
