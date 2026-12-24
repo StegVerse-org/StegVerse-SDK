@@ -96,3 +96,21 @@ migration, the replay refusal, and the off-terms refusal, in
 EVM mode; the executed grade is unchanged — compile-verified
 under TronBox, not executed on TVM, not deployed to any Tron
 network.
+
+## v4 (cure round 3, 2026-12-24): the moment-of-use cure
+
+Assessment round 3 showed v3's commit-reveal was
+front-runnable (the commit overwritable, ageless, the reveal
+raceable). The vendored contract is now v4, byte-identical to
+the EVM specimen's v4 under the sameness rule, and that
+specimen's README carries the full design: a locking,
+age-gated commit that also binds the hash of the successor's
+SLH-DSA signature over the designation statement (PQ
+MIGRATION RULE 03), a reveal that checks all three hash
+bindings, and an `advance` that derives the head from the
+record bytes on-chain. The TronBox suite (9 tests) covers
+the overwrite refusal, the too-young refusal, the front-run
+race (refused) and the verbatim copy (lands on the staged
+authority), in EVM mode; the executed grade is unchanged —
+compile-verified under TronBox, not executed on TVM, not
+deployed to any Tron network.
