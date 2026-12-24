@@ -59,8 +59,8 @@ contract EvmHeadSpecimen {
     bytes32 public pendingCommit;
     bytes32 public pendingSigHash;
     uint256 public pendingCommitBlock;
-    uint256 public immutable minCommitAge;
-    uint256 public immutable commitExpiry;
+    uint256 public minCommitAge;
+    uint256 public commitExpiry;
     uint256 public rotations;
     bool public migratedBySuccessor;
 
