@@ -1,14 +1,35 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
+const crypto = require("node:crypto");
 const anchor = require("@anchor-lang/core");
 const { Keypair, PublicKey, SystemProgram } = require("@solana/web3.js");
 const idl = require("../target/idl/sol_anchor_specimen.json");
 
-// The specimens' shared post-quantum successor (SLH-DSA-SHA2-128s,
-// SKAP specimen PQ-SUCCESSOR-SPECIMENS-AUTHORITY-01): the public key
-// bytes and the SHA-256 commitment the initialize call binds.
-const SUCCESSOR_PUBKEY = [136, 140, 44, 43, 157, 193, 133, 114, 153, 164, 149, 129, 131, 56, 88, 7, 144, 31, 27, 166, 196, 136, 44, 211, 48, 104, 164, 197, 133, 181, 151, 122];
-const SUCCESSOR_COMMITMENT = [136, 182, 30, 69, 237, 157, 43, 233, 138, 46, 68, 166, 208, 159, 100, 178, 221, 208, 56, 153, 246, 121, 131, 53, 166, 63, 54, 65, 30, 67, 46, 97];
+// The specimens' v3 post-quantum successor (SLH-DSA-SHA2-128s,
+// SKAP specimen PQ-SUCCESSOR-SPECIMENS-AUTHORITY-02): only the
+// SHA-256 commitment is bound here. The v2 successor's public
+// key is published; under rule 02 it proves nothing.
+const SUCCESSOR_COMMITMENT = [49, 174, 252, 211, 62, 11, 135, 74, 51, 78, 38, 46, 149, 234, 20, 194, 191, 44, 52, 99, 90, 237, 195, 165, 245, 181, 233, 180, 180, 115, 169, 171];
+const MIGRATION_KEY_HASH = [22, 27, 9, 66, 233, 245, 215, 73, 224, 121, 164, 172, 235, 112, 105, 10, 152, 216, 220, 204, 131, 209, 149, 241, 66, 188, 171, 10, 124, 130, 252, 204];
+// The v2 successor's published public key — the round-2 attack
+// presents exactly this value.
+const PUBLISHED_PUBKEY = [136, 140, 44, 43, 157, 193, 133, 114, 153, 164, 149, 129, 131, 56, 88, 7, 144, 31, 27, 166, 196, 136, 44, 211, 48, 104, 164, 197, 133, 181, 151, 122];
+// Test-local migration secrets for the flow tests.
+const TEST_SECRET = Array.from(Buffer.from("stegverse v3 test migration key".padEnd(32, "\0")));
+const TEST_NEXT_SECRET = Array.from(Buffer.from("stegverse v3 test next key v2".padEnd(32, "\0")));
+const sha256 = (buf) => Array.from(crypto.createHash("sha256").update(buf).digest());
+const TEST_KEY_HASH = sha256(Buffer.from(TEST_SECRET));
+const NEXT_KEY_HASH = sha256(Buffer.from(TEST_NEXT_SECRET));
+const NEXT_SUCCESSOR = Array(32).fill(7);
+
+function migrationCommit(secret, newAuthority, nextSucc, nextKeyHash, headAccount, rotations) {
+  const rot = Buffer.alloc(8);
+  rot.writeBigUInt64LE(BigInt(rotations));
+  return sha256(Buffer.concat([
+    Buffer.from(secret), newAuthority.toBuffer(), Buffer.from(nextSucc),
+    Buffer.from(nextKeyHash), headAccount.toBuffer(), rot,
+  ]));
+}
 
 test("local validator enforces the head discipline", async (t) => {
   const provider = anchor.AnchorProvider.env();
@@ -27,6 +48,7 @@ test("local validator enforces the head discipline", async (t) => {
       head: Array.from(value.head),
       authority: value.authority.toBase58(),
       successorCommitment: Array.from(value.successorCommitment),
+      migrationKeyHash: Array.from(value.migrationKeyHash),
       rotations: value.rotations.toString(),
       migratedBySuccessor: value.migratedBySuccessor,
     };
@@ -46,10 +68,10 @@ test("local validator enforces the head discipline", async (t) => {
     assert.deepEqual(result.value.err, { InstructionError: [0, { Custom: code }] });
   }
 
-  const base = { successorCommitment: SUCCESSOR_COMMITMENT, rotations: "0", migratedBySuccessor: false };
+  const base = { successorCommitment: SUCCESSOR_COMMITMENT, migrationKeyHash: TEST_KEY_HASH, rotations: "0", migratedBySuccessor: false };
 
-  await t.test("initialize stores the genesis and the commitment", async () => {
-    await program.methods.initialize(new anchor.BN(42), genesis, SUCCESSOR_COMMITMENT).accountsStrict({
+  await t.test("initialize stores the genesis and the v3 commitments", async () => {
+    await program.methods.initialize(new anchor.BN(42), genesis, SUCCESSOR_COMMITMENT, TEST_KEY_HASH).accountsStrict({
       headAccount, authority, systemProgram: SystemProgram.programId,
     }).rpc();
     assert.deepEqual(await state(), { seq: "42", head: genesis, authority: authority.toBase58(), ...base });
@@ -106,28 +128,64 @@ test("local validator enforces the head discipline", async (t) => {
     assert.deepEqual(await state(), before);
   });
 
-  await t.test("a wrong successor preimage is refused without changing state", async () => {
+  const migrated = Keypair.generate();
+  await t.test("an unstaged migration is refused", async () => {
     const before = await state();
     const stranger = Keypair.generate();
-    await refused(program.methods.migrateBySuccessor(Buffer.from(Array(32).fill(9)), authority).accountsStrict({
+    await refused(program.methods.migrateBySuccessor(TEST_SECRET, NEXT_SUCCESSOR, NEXT_KEY_HASH).accountsStrict({
       headAccount, caller: stranger.publicKey,
-    }), 6002, [stranger]);
+    }), 6003, [stranger]);
     assert.deepEqual(await state(), before);
   });
 
-  await t.test("successor migration hands authority over and stands marked", async () => {
+  await t.test("the round-2 attack is refused: the published key opens nothing", async () => {
+    const before = await state();
     const stranger = Keypair.generate();
-    const migrated = Keypair.generate();
-    await program.methods.migrateBySuccessor(Buffer.from(SUCCESSOR_PUBKEY), migrated.publicKey).accountsStrict({
+    const asSecret = PUBLISHED_PUBKEY;
+    const commit = migrationCommit(asSecret, migrated.publicKey, NEXT_SUCCESSOR, NEXT_KEY_HASH, headAccount, before.rotations);
+    await program.methods.commitMigration(commit, migrated.publicKey).accountsStrict({
+      headAccount, caller: stranger.publicKey,
+    }).signers([stranger]).rpc();
+    await refused(program.methods.migrateBySuccessor(asSecret, NEXT_SUCCESSOR, NEXT_KEY_HASH).accountsStrict({
+      headAccount, caller: stranger.publicKey,
+    }), 6002, [stranger]);
+    const after = await state();
+    assert.equal(after.authority, before.authority);
+    assert.equal(after.migratedBySuccessor, false);
+  });
+
+  await t.test("successor migration: commit, reveal, authority moves, commitments rotate", async () => {
+    const stranger = Keypair.generate();
+    const before = await state();
+    const commit = migrationCommit(TEST_SECRET, migrated.publicKey, NEXT_SUCCESSOR, NEXT_KEY_HASH, headAccount, before.rotations);
+    await program.methods.commitMigration(commit, migrated.publicKey).accountsStrict({
+      headAccount, caller: stranger.publicKey,
+    }).signers([stranger]).rpc();
+    await program.methods.migrateBySuccessor(TEST_SECRET, NEXT_SUCCESSOR, NEXT_KEY_HASH).accountsStrict({
       headAccount, caller: stranger.publicKey,
     }).signers([stranger]).rpc();
     const after = await state();
     assert.equal(after.authority, migrated.publicKey.toBase58());
     assert.equal(after.rotations, "2");
     assert.equal(after.migratedBySuccessor, true);
+    assert.deepEqual(after.successorCommitment, NEXT_SUCCESSOR);
+    assert.deepEqual(after.migrationKeyHash, NEXT_KEY_HASH);
     await program.methods.advance(new anchor.BN(45), other, genesis).accountsStrict({
       headAccount, authority: migrated.publicKey,
     }).signers([migrated]).rpc();
     assert.equal((await state()).seq, "45");
+  });
+
+  await t.test("a replayed migration secret is refused", async () => {
+    const before = await state();
+    const stranger = Keypair.generate();
+    const commit = migrationCommit(TEST_SECRET, rotated.publicKey, NEXT_SUCCESSOR, NEXT_KEY_HASH, headAccount, before.rotations);
+    await program.methods.commitMigration(commit, rotated.publicKey).accountsStrict({
+      headAccount, caller: stranger.publicKey,
+    }).signers([stranger]).rpc();
+    await refused(program.methods.migrateBySuccessor(TEST_SECRET, NEXT_SUCCESSOR, NEXT_KEY_HASH).accountsStrict({
+      headAccount, caller: stranger.publicKey,
+    }), 6002, [stranger]);
+    assert.equal((await state()).authority, before.authority);
   });
 });

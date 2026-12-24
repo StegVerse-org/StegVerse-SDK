@@ -3,7 +3,7 @@ anchor_version = "1.1.2"
 solana_version = "3.1.10"
 
 [programs.localnet]
-sol_anchor_specimen = "11111111111111111111111111111111"
+sol_anchor_specimen = "AFWXNyDxUVeNjBeCg4JvtoyketFR5Z4wAEWFeFstHDuN"
 
 [provider]
 cluster = "Localnet"
