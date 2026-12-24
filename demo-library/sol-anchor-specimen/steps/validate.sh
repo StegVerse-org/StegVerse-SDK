@@ -97,6 +97,7 @@ echo "Program binary size: $(stat -c%s target/deploy/sol_anchor_specimen.so) byt
 STAGE="local program deploy"
 deploy_ok=false
 for attempt in 1 2; do
+  STAGE="local program deploy attempt $attempt"
   if solana program deploy --url "$url" --keypair "$work/wallet.json" \
       --program-id "$work/program.json" target/deploy/sol_anchor_specimen.so \
       >"$work/deploy.$attempt.log" 2>&1; then
@@ -108,16 +109,25 @@ for attempt in 1 2; do
   tail -20 "$work/deploy.$attempt.log" || true
 done
 if [[ "$deploy_ok" != true ]]; then
+  echo "::error::sol deploy failed after 2 attempts (static marker)"
   echo "Validator log tail:"
   tail -30 "$work/validator.log" || true
-  msg="$(tail -6 "$work/deploy.2.log" | tr '\n' ' ' | sed 's/%/%25/g' | cut -c1-800)"
-  echo "::error::sol deploy failed after 2 attempts; deploy output tail: $msg"
-  vmsg="$(tail -4 "$work/validator.log" | tr '\n' ' ' | sed 's/%/%25/g' | cut -c1-500)"
+  msg="$(tail -6 "$work/deploy.2.log" 2>/dev/null | tr '\n' ' ' | sed 's/%/%25/g' | cut -c1-800 || true)"
+  echo "::error::deploy output tail: $msg"
+  vmsg="$(tail -4 "$work/validator.log" 2>/dev/null | tr '\n' ' ' | sed 's/%/%25/g' | cut -c1-500 || true)"
   echo "::error::validator log tail at deploy failure: $vmsg"
   exit 1
 fi
 echo "Local validator deployed program ID: $program_id"
-solana program show --url "$url" "$program_id"
+STAGE="program show"
+if ! solana program show --url "$url" "$program_id" >"$work/program-show.log" 2>&1; then
+  echo "::error::program show failed after a successful deploy (static marker)"
+  tail -20 "$work/program-show.log" || true
+  smsg="$(tail -6 "$work/program-show.log" 2>/dev/null | tr '\n' ' ' | sed 's/%/%25/g' | cut -c1-800 || true)"
+  echo "::error::program show output tail: $smsg"
+  exit 1
+fi
+cat "$work/program-show.log"
 export ANCHOR_PROVIDER_URL="$url" ANCHOR_WALLET="$work/wallet.json"
 STAGE="specimen tests"
 if ! npm test >"$work/npm-test.log" 2>&1; then
