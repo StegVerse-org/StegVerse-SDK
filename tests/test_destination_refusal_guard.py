@@ -23,6 +23,9 @@ from stegverse.destination_refusal import SIX_FIELDS, disposition_of
 ROOT = Path(__file__).resolve().parents[1]
 SITES = {
     "stegverse/_stdlib_http.py": 1,
+    "stegverse/api_key_bridge.py": 1,
+    "stegverse/intr_mesh.py": 2,
+    "stegverse/kv_assistant/resident.py": 1,
     "stegverse/release_index.py": 1,
     "stegverse/production_release_set.py": 1,
     "stegverse/portable_packages.py": 1,

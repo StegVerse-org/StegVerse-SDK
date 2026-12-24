@@ -14,7 +14,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCAL = {"stegverse", "stegverse_sdk", "scripts", "tests", "tools", "examples", "experiments", "pytest"}
+LOCAL = {"stegverse", "stegverse_sdk", "scripts", "tests", "tools", "examples", "experiments", "pytest",
+         "chain", "vault"}
 
 
 def _third_party_imports(path: Path):
