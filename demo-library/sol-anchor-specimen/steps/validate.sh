@@ -92,11 +92,38 @@ if [[ "$ready" != true ]]; then
 fi
 STAGE="local airdrop"
 solana airdrop 100 --url "$url" --keypair "$work/wallet.json"
+echo "Payer balance after airdrop: $(solana balance --url "$url" --keypair "$work/wallet.json" || echo unknown)"
+echo "Program binary size: $(stat -c%s target/deploy/sol_anchor_specimen.so) bytes"
 STAGE="local program deploy"
-solana program deploy --url "$url" --keypair "$work/wallet.json" \
-  --program-id "$work/program.json" target/deploy/sol_anchor_specimen.so
+deploy_ok=false
+for attempt in 1 2; do
+  if solana program deploy --url "$url" --keypair "$work/wallet.json" \
+      --program-id "$work/program.json" target/deploy/sol_anchor_specimen.so \
+      >"$work/deploy.$attempt.log" 2>&1; then
+    deploy_ok=true
+    cat "$work/deploy.$attempt.log"
+    break
+  fi
+  echo "Deploy attempt $attempt failed; output:"
+  tail -20 "$work/deploy.$attempt.log" || true
+done
+if [[ "$deploy_ok" != true ]]; then
+  echo "Validator log tail:"
+  tail -30 "$work/validator.log" || true
+  msg="$(tail -6 "$work/deploy.2.log" | tr '\n' ' ' | sed 's/%/%25/g' | cut -c1-800)"
+  echo "::error::sol deploy failed after 2 attempts; deploy output tail: $msg"
+  vmsg="$(tail -4 "$work/validator.log" | tr '\n' ' ' | sed 's/%/%25/g' | cut -c1-500)"
+  echo "::error::validator log tail at deploy failure: $vmsg"
+  exit 1
+fi
 echo "Local validator deployed program ID: $program_id"
 solana program show --url "$url" "$program_id"
 export ANCHOR_PROVIDER_URL="$url" ANCHOR_WALLET="$work/wallet.json"
 STAGE="specimen tests"
-npm test
+if ! npm test >"$work/npm-test.log" 2>&1; then
+  tail -40 "$work/npm-test.log" || true
+  msg="$(tail -8 "$work/npm-test.log" | tr '\n' ' ' | sed 's/%/%25/g' | cut -c1-800)"
+  echo "::error::specimen tests failed; test output tail: $msg"
+  exit 1
+fi
+cat "$work/npm-test.log"
