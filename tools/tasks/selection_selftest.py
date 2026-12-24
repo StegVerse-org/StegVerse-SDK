@@ -9,6 +9,7 @@ import json
 import re
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("run_catalog", ROOT / "tools/tasks/run_catalog.py")
@@ -92,6 +93,38 @@ CARRIED = CATALOG.get("carried_job_selection") or {}
 def job_block(job):
     m = re.search(r"^  %s:\n((?:(?:    |\s*\n).*\n?)*)" % re.escape(job), DISPATCHER, re.M)
     return m.group(1) if m else ""
+
+
+class RunnerOSTests(unittest.TestCase):
+    def test_matrix_uses_per_group_os_and_defaults_for_others(self):
+        pinned = {
+            "communication-edge-demo-validation.validate-python3.9",
+            "iw-matrix-falsifier-validation.validate-python3.9",
+        }
+        for event in ("pull_request", "push"):
+            rows = rc.matrix(event, None)["include"]
+            self.assertTrue(pinned <= {row["group"] for row in rows})
+            for row in rows:
+                expected = (GROUPS[row["group"]].get("runner") or {}).get("runner_os", "ubuntu-latest")
+                self.assertEqual(row["runner_os"], expected, row["group"])
+                if row["group"] in pinned:
+                    self.assertEqual(row["runner_os"], "ubuntu-24.04", row["group"])
+        self.assertIn("    runs-on: ${{ matrix.runner_os }}\n", job_block("check"))
+
+    def test_declared_os_is_validated_and_propagated(self):
+        group = {"id": "test", "events": ["push"], "steps": [], "runner": {}}
+        for value in ("ubuntu-latest", "ubuntu-24.04", "ubuntu-22.04"):
+            with self.subTest(value=value):
+                group["runner"]["runner_os"] = value
+                self.assertEqual(rc.verify({"groups": [group]}), [])
+                with patch.object(rc, "load", return_value={"groups": [group]}):
+                    self.assertEqual(rc.matrix("push")["include"][0]["runner_os"], value)
+        for value in ("windows-latest", "", None, [], {}):
+            with self.subTest(value=value):
+                group["runner"]["runner_os"] = value
+                refusals = rc.verify({"groups": [group]})
+                self.assertEqual([r["failure_code"] for r in refusals], ["CATALOG_RUNNER_OS_UNSUPPORTED"])
+                self.assertIn("group test", refusals[0]["failed_predicate"])
 
 
 class CarriedJobTests(unittest.TestCase):

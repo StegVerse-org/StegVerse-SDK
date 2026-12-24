@@ -61,7 +61,7 @@ jobs:
   check:
     needs: plan
     name: ${{ matrix.group }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner_os }}
     timeout-minutes: ${{ matrix.timeout_minutes }}
     permissions:
       contents: read
