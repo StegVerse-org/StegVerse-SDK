@@ -58,16 +58,13 @@ test("local validator enforces the v4 head discipline", async (t) => {
     };
   }
 
-  async function refused(method, code, signers = [], feePayer = payer) {
+  async function refused(method, code, signers = []) {
     const transaction = await method.transaction();
     const blockhash = await provider.connection.getLatestBlockhash("confirmed");
     transaction.recentBlockhash = blockhash.blockhash;
-    transaction.feePayer = feePayer;
+    transaction.feePayer = payer;
     if (signers.length) transaction.partialSign(...signers);
-    let signed = transaction;
-    if (feePayer.equals(payer)) {
-      signed = await provider.wallet.signTransaction(transaction);
-    }
+    const signed = await provider.wallet.signTransaction(transaction);
     const signature = await provider.connection.sendRawTransaction(signed.serialize(), {
       skipPreflight: true,
     });
@@ -99,7 +96,7 @@ test("local validator enforces the v4 head discipline", async (t) => {
       program.methods.initialize(new anchor.BN(0), genesis, SUCC_COMMIT, TEST_KEY_HASH, new anchor.BN(10), new anchor.BN(80)).accountsStrict({
         headAccount, authority: stranger.publicKey, systemProgram: SystemProgram.programId,
       }),
-      6011, [stranger], stranger.publicKey
+      6011, [stranger]
     );
   });
 
@@ -128,7 +125,7 @@ test("local validator enforces the v4 head discipline", async (t) => {
     const stranger = Keypair.generate();
     await refused(program.methods.advance(Buffer.from("x")).accountsStrict({
       headAccount, authority: stranger.publicKey,
-    }), 2001, [stranger], stranger.publicKey);
+    }), 2001, [stranger]);
     assert.deepEqual(await state(), before);
   });
 
@@ -149,7 +146,7 @@ test("local validator enforces the v4 head discipline", async (t) => {
     const stranger = Keypair.generate();
     await refused(program.methods.commitMigration(Array(32).fill(9), SIG_HASH, migrated.publicKey).accountsStrict({
       headAccount, caller: stranger.publicKey,
-    }), 6006, [stranger], stranger.publicKey);
+    }), 6006, [stranger]);
     assert.deepEqual((await state()).pendingCommit, before.pendingCommit);
   });
 
@@ -157,7 +154,7 @@ test("local validator enforces the v4 head discipline", async (t) => {
     const stranger = Keypair.generate();
     await refused(program.methods.migrateBySuccessor(TEST_SECRET, NEXT_SUCCESSOR, NEXT_KEY_HASH, PUB32, Buffer.from(SIG_BYTES)).accountsStrict({
       headAccount, caller: stranger.publicKey,
-    }), 6005, [stranger], stranger.publicKey);
+    }), 6005, [stranger]);
   });
 
   await t.test("front-run: an observer's reveal can only complete the staged migration, to the staged authority", async () => {
@@ -183,7 +180,7 @@ test("local validator enforces the v4 head discipline", async (t) => {
     const stranger = Keypair.generate();
     await refused(program.methods.clearExpiredCommit().accountsStrict({
       headAccount, caller: stranger.publicKey,
-    }), 6007, [stranger], stranger.publicKey);
+    }), 6007, [stranger]);
     await waitSlots(85);
     await program.methods.clearExpiredCommit().accountsStrict({
       headAccount, caller: stranger.publicKey,
