@@ -33,7 +33,7 @@ second_hash="$(cast keccak "$(forge inspect EvmHeadSpecimen deployedBytecode)")"
 echo "Reproducible deployed bytecode hash: $first_hash (both clean builds)"
 
 creation="$(forge inspect EvmHeadSpecimen bytecode)"
-genesis="$(cast abi-encode 'constructor(uint256,bytes32)' 7 0x000000000000000000000000000000000000000000000000000000000000002a)"
+genesis="$(cast abi-encode 'constructor(uint256,bytes32,bytes32)' 7 0x000000000000000000000000000000000000000000000000000000000000002a 0x88b61e45ed9d2be98a2e44a6d09f64b2ddd03899f6798335a63f36411e432e61)"
 expected_hash=""
 rpc="http://127.0.0.1:18545"
 for chain_id in 1 8453 137 42161 56; do

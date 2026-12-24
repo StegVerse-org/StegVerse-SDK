@@ -69,3 +69,14 @@ hash and the sameness line, the TronBox version banner, the five
 test results, the Tron compile, and the artifact hash, closing
 with the executed-grade line, which repeats the grade stated
 above.
+
+## Wave 3: authority rotation and the post-quantum successor
+
+Added 2026-12-23 (assessment round 1 cure wave 3), carried through
+the sameness rule: the vendored contract remains byte-identical to
+the EVM specimen's, so the rotation and successor-migration surface
+described in that specimen's README applies here unchanged, and the
+TronBox suite covers both paths and their refusals in EVM mode. The
+constructor now binds the specimens' shared successor commitment,
+the SHA-256 of an SLH-DSA-SHA2-128s public key
+(88b61e45ed9d2be98a2e44a6d09f64b2ddd03899f6798335a63f36411e432e61).

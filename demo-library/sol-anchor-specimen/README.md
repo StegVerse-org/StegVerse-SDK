@@ -32,3 +32,25 @@ To run the same route locally from the repository root, use
 `python3 tools/tasks/run_catalog.py run --group sol-anchor-specimen.validate`.
 It installs the pinned tools and requires network access to their releases and
 package registries. It binds the test validator to localhost on port 8899.
+
+## Wave 3: authority rotation and the post-quantum successor
+
+Added 2026-12-23 (assessment round 1 cure wave 3). `initialize` now
+also binds a successor commitment: the SHA-256 of the specimens'
+shared SLH-DSA-SHA2-128s successor public key
+(88b61e45ed9d2be98a2e44a6d09f64b2ddd03899f6798335a63f36411e432e61;
+the key itself is sealed in the SKAP Vault as
+PQ-SUCCESSOR-SPECIMENS-AUTHORITY-01). Two instructions move the
+authority, both recorded in the account itself (rotations counted):
+
+- `rotate_authority` - the standing authority hands the role to a
+  new key.
+- `migrate_by_successor` - the break-glass path. Anyone may present
+  the successor public key; if its SHA-256 matches the commitment,
+  the named new authority takes over and the account stands marked
+  `migrated_by_successor`. The full SLH-DSA signature over a
+  migration statement is verified by the verifying party off-chain,
+  the same split the anchor chains themselves use.
+
+The test suite covers both paths and their refusals (wrong preimage
+refused at error 6002, old authority refused after handover).
