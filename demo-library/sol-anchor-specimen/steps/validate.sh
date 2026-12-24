@@ -90,6 +90,13 @@ if [[ "$ready" != true ]]; then
   cat "$work/validator.log"
   exit 1
 fi
+# Signer-resolving reads (solana program show) look for a default
+# signer in the CLI config; the per-run wallet lives under $work and
+# is passed by --keypair to airdrop/deploy, but show was called
+# without one and died with "No default signer found" on the CI
+# runner, where no default keypair exists. Register the per-run
+# wallet as the config default for this run.
+solana config set --keypair "$work/wallet.json" --url "$url" >/dev/null
 STAGE="local airdrop"
 solana airdrop 100 --url "$url" --keypair "$work/wallet.json"
 echo "Payer balance after airdrop: $(solana balance --url "$url" --keypair "$work/wallet.json" || echo unknown)"
