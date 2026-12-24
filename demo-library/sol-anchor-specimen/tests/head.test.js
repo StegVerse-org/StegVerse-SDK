@@ -92,6 +92,18 @@ test("local validator enforces the v4 head discipline", async (t) => {
 
   await t.test("a non-designated initializer is refused (R3-14)", async () => {
     const stranger = Keypair.generate();
+    // Fund the stranger: Anchor's init creates the account with the
+    // caller as payer BEFORE the handler's designated check runs, so
+    // an unfunded caller fails in the system program (Custom 1) and
+    // the program's own refusal (6011) is never reached.
+    const fund = new anchor.web3.Transaction().add(
+      SystemProgram.transfer({
+        fromPubkey: payer,
+        toPubkey: stranger.publicKey,
+        lamports: LAMPORTS_PER_SOL / 10,
+      })
+    );
+    await provider.sendAndConfirm(fund);
     await refused(
       program.methods.initialize(new anchor.BN(0), genesis, SUCC_COMMIT, TEST_KEY_HASH, new anchor.BN(10), new anchor.BN(80)).accountsStrict({
         headAccount, authority: stranger.publicKey, systemProgram: SystemProgram.programId,
