@@ -31,7 +31,7 @@
     {
      "name": "Build, deploy and test the five local EVM configurations",
      "run_file": "demo-library/evm-anchor-specimen/validate.sh",
-     "run_sha256": "8e9a55b2b099545c0999e6a96ae108506f4f414e196e794084f1c20871ae8a72"
+     "run_sha256": "c5f7d45414233249f5c7da31a404a71fcfbbc9e8441708d75dd4d794d2f05836"
     }
    ],
    "artifacts": [],

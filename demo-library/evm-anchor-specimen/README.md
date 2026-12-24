@@ -85,3 +85,39 @@ The Foundry suite includes the round-2 attack as a test —
 presenting the published key as the secret, with a correctly
 formed commit staged by the attacker — and it fails, along with
 the unstaged, wrong-secret, off-terms, and replay cases.
+
+## v4 (cure round 3, 2026-12-24): the moment-of-use cure
+
+Assessment round 3 (findings R3-01 / NEW-GAP-R3-1, converged)
+showed v3's commit-reveal was front-runnable: the commit could
+be overwritten by anyone, carried no age, and the reveal put
+the one-time secret in public data where an observer could
+race it. v4 rebuilds the path under PQ MIGRATION RULE 03:
+
+- `commitMigration` now also binds the SHA-256 of the
+  successor's SLH-DSA signature over the designation
+  statement, records its block, and locks: while a commit is
+  staged, no second commit can be staged. An expired commit
+  may be cleared by anyone; clearing exposes nothing.
+- `migrateBySuccessor` counts only after a minimum commit
+  age. It reveals the secret, the successor public key, and
+  the successor signature together, and checks all three
+  hash bindings (the secret; the pubkey against the
+  successor commitment; the signature against the staged
+  hash) plus the recomputed commitment. The signature and
+  pubkey are emitted in an event so any reader can verify
+  the SLH-DSA signature over the designation statement. An
+  observer of the reveal gains nothing: the signature names
+  the staged authority, the commit cannot be replaced, and a
+  verbatim copy of the reveal migrates to the staged
+  authority, not the copier's.
+- `advance` no longer accepts a caller-supplied head: it
+  takes the record bytes and derives the head on-chain
+  (round 3, sdk_provenance).
+- Zero commitments and a zero authority are refused, in the
+  constructor and at migration.
+
+The Foundry suite (12 tests) carries the round-3 attack as
+tests: overwrite refused, too-young reveal refused,
+race-reveal to the attacker's own authority refused, and the
+verbatim copy landing on the staged authority.

@@ -85,3 +85,27 @@ deploys under a run-local generated id — the sealed keypair is
 not a CI secret — so run artifacts remain per-run, and the
 run's printed program id is the local one, not the bound one.
 That bound is stated here rather than hidden.
+
+## v4 (cure round 3, 2026-12-24): the moment-of-use cure
+
+Assessment round 3 showed v3's commit-reveal was
+front-runnable. v4 rebuilds the path under PQ MIGRATION RULE
+03, with slots in place of blocks: `commit_migration` also
+binds the SHA-256 of the successor's SLH-DSA signature over
+the designation statement, records its slot, and locks while
+staged; `migrate_by_successor` counts only after a minimum
+commit age and checks the secret, the successor public key
+(against the successor commitment), and the signature
+(against the staged hash) plus the recomputed commitment.
+An observer of the reveal gains nothing: the staged new
+authority is held in the account's state, so a copied reveal
+executes the staged migration to the staged authority.
+`advance` derives the head from the record bytes on-chain
+(round 3, sdk_provenance), `initialize` may be called only
+by the program's designated initializer (round 3, R3-14;
+a specimen key derived from a fixed published test seed),
+and zero values are refused in the migration and rotation
+paths. The test suite carries the non-designated initializer
+refusal (6011), the overwrite refusal (6006), the too-young
+refusal (6005), the observer-reveal case, and the expired
+commit clearing (6007 while live).
