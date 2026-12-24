@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Name the failing stage in the run annotations: the folded
+# dispatcher reports only the exit code, so the script itself
+# surfaces where it died.
+STAGE="toolchain setup"
+trap 'echo "::error::sol-anchor-specimen validate failed at stage: $STAGE"' ERR
+
 rust_version=1.94.0
 anchor_version=1.1.2
 solana_version=3.1.10
@@ -49,11 +55,13 @@ program_id="$(solana-keygen pubkey "$work/program.json")"
 rustup default "$rust_version" >/dev/null
 unset RUSTUP_TOOLCHAIN
 
+STAGE="first anchor build"
 anchor build
 first_hash="$(sha256sum target/deploy/sol_anchor_specimen.so | cut -d' ' -f1)"
 rm -rf target
 mkdir -p target/deploy
 cp "$work/program.json" target/deploy/sol_anchor_specimen-keypair.json
+STAGE="second anchor build"
 anchor build
 second_hash="$(sha256sum target/deploy/sol_anchor_specimen.so | cut -d' ' -f1)"
 echo "First clean build SHA-256:  $first_hash"
@@ -66,6 +74,7 @@ if solana cluster-version --url "$url" >/dev/null 2>&1; then
   echo "Refusing to use an existing local validator at $url" >&2
   exit 1
 fi
+STAGE="local validator startup"
 solana-test-validator --reset --bind-address 127.0.0.1 --ledger "$work/ledger" >"$work/validator.log" 2>&1 &
 validator_pid=$!
 ready=false
@@ -81,10 +90,13 @@ if [[ "$ready" != true ]]; then
   cat "$work/validator.log"
   exit 1
 fi
+STAGE="local airdrop"
 solana airdrop 100 --url "$url" --keypair "$work/wallet.json"
+STAGE="local program deploy"
 solana program deploy --url "$url" --keypair "$work/wallet.json" \
   --program-id "$work/program.json" target/deploy/sol_anchor_specimen.so
 echo "Local validator deployed program ID: $program_id"
 solana program show --url "$url" "$program_id"
 export ANCHOR_PROVIDER_URL="$url" ANCHOR_WALLET="$work/wallet.json"
+STAGE="specimen tests"
 npm test
