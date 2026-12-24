@@ -80,3 +80,19 @@ TronBox suite covers both paths and their refusals in EVM mode. The
 constructor now binds the specimens' shared successor commitment,
 the SHA-256 of an SLH-DSA-SHA2-128s public key
 (88b61e45ed9d2be98a2e44a6d09f64b2ddd03899f6798335a63f36411e432e61).
+
+## v3 (cure round 2, 2026-12-24): the migration gate rebuilt
+
+Assessment round 2 (finding R2-01) showed the wave-3 gate was
+void: it accepted presentation of the successor PUBLIC key, a
+published value, as proof. The vendored contract is now v3,
+byte-identical to the EVM specimen's v3 under the sameness
+rule, and its README carries the full design: a commit-reveal
+gate over a sealed one-time migration secret (only its SHA-256
+is bound, as `migrationKeyHash`), both commitments rotating on
+use, and no function that accepts the public key. The TronBox
+suite covers the round-2 attack (refused), the commit-reveal
+migration, the replay refusal, and the off-terms refusal, in
+EVM mode; the executed grade is unchanged — compile-verified
+under TronBox, not executed on TVM, not deployed to any Tron
+network.

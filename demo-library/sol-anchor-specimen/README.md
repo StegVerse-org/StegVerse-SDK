@@ -54,3 +54,34 @@ authority, both recorded in the account itself (rotations counted):
 
 The test suite covers both paths and their refusals (wrong preimage
 refused at error 6002, old authority refused after handover).
+
+## v3 (cure round 2, 2026-12-24): the migration gate rebuilt
+
+Assessment round 2 (finding R2-01) showed the wave-3 gate was
+void: `migrate_by_successor` accepted presentation of the
+successor PUBLIC key, a published value, as proof. v3 replaces
+it, under PQ MIGRATION RULE 02: `initialize` additionally binds
+`migration_key_hash`, the SHA-256 of a one-time migration
+secret sealed in the SKAP Vault (SPECIMENS-MIGRATION-SECRET-
+V3-01; hash 161b0942e9f5d749e079a4aceb70690a98d8dccc83d195f142bcab0a7c82fccc);
+`commit_migration` stages one specific migration (SHA-256 over
+the secret, the new authority, the next successor commitment,
+the next migration key hash, the head account, and the
+rotation count); `migrate_by_successor` reveals the secret,
+checks it against both the key hash and the staged commitment,
+and rotates both commitments on use. The successor commitment
+now binds the v3 successor (PQ-SUCCESSOR-SPECIMENS-AUTHORITY-02;
+31aefcd33e0b874a334e262e95ea14c2bf2c34635aedc3a5f5b5e9b4b473a9ab);
+the v2 successor is burned for preimage gating. No instruction
+accepts the public key. The test suite includes the round-2
+attack (refused at error 6002), the unstaged refusal (6003),
+the happy path, and the replay refusal.
+
+Program id (R2-20): the source now binds a fixed program id,
+AFWXNyDxUVeNjBeCg4JvtoyketFR5Z4wAEWFeFstHDuN, whose keypair is
+sealed in the SKAP Vault as SPECIMENS-SOL-PROGRAM-V3, so the
+published design has a stable identity. The validate run still
+deploys under a run-local generated id — the sealed keypair is
+not a CI secret — so run artifacts remain per-run, and the
+run's printed program id is the local one, not the bound one.
+That bound is stated here rather than hidden.

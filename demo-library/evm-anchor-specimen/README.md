@@ -49,3 +49,39 @@ both on the record:
 
 The Foundry suite covers both paths and their refusals (wrong
 preimage, non-authority rotation, old authority after handover).
+
+## v3 (cure round 2, 2026-12-24): the migration gate rebuilt
+
+Assessment round 2 (finding R2-01, converged on by four of five
+assessors) showed the wave-3 gate was void: the successor public
+key it accepted is a published value — it sits in the wave-3
+manifest and in these test files — so anyone could present it
+and name their own authority. The v2 contract above stands in
+git history; the gate it describes must not be relied on.
+
+v3 replaces it, under PQ MIGRATION RULE 02 (a migration is true
+only when it proves possession of a secret):
+
+- The constructor additionally binds `migrationKeyHash`: the
+  SHA-256 of a one-time migration secret, sealed in the SKAP
+  Vault as SPECIMENS-MIGRATION-SECRET-V3-01
+  (161b0942e9f5d749e079a4aceb70690a98d8dccc83d195f142bcab0a7c82fccc).
+  The successor commitment now binds the v3 successor
+  (PQ-SUCCESSOR-SPECIMENS-AUTHORITY-02;
+  31aefcd33e0b874a334e262e95ea14c2bf2c34635aedc3a5f5b5e9b4b473a9ab).
+  The v2 successor is burned for preimage gating.
+- `commitMigration` stages one specific migration: a keccak256
+  commitment over the secret, the new authority, the next
+  successor commitment, the next migration key hash, the chain
+  id, the contract, and the rotation count.
+- `migrateBySuccessor` reveals the secret and checks BOTH
+  sha256(secret) against `migrationKeyHash` AND the reveal
+  against the staged commitment; on success it moves the
+  authority and rotates both commitments, so the same secret
+  can never migrate twice.
+
+There is no function that accepts the successor public key.
+The Foundry suite includes the round-2 attack as a test —
+presenting the published key as the secret, with a correctly
+formed commit staged by the attacker — and it fails, along with
+the unstaged, wrong-secret, off-terms, and replay cases.
