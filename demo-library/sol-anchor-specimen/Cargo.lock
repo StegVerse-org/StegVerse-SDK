@@ -878,6 +878,7 @@ name = "sol_anchor_specimen"
 version = "0.1.0"
 dependencies = [
  "anchor-lang",
+ "solana-sha256-hasher",
 ]
 
 [[package]]

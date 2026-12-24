@@ -1,5 +1,4 @@
 use anchor_lang::prelude::*;
-use anchor_lang::solana_program::hash::hash;
 
 declare_id!("11111111111111111111111111111111");
 
@@ -62,7 +61,7 @@ pub mod sol_anchor_specimen {
     ) -> Result<()> {
         let state = &mut ctx.accounts.head_account;
         require!(
-            hash(&successor_pubkey).to_bytes() == state.successor_commitment,
+            solana_sha256_hasher::hash(&successor_pubkey).to_bytes() == state.successor_commitment,
             HeadError::SuccessorPreimageMismatch
         );
         state.authority = new_authority;
