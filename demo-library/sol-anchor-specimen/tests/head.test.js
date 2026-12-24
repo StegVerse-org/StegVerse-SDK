@@ -96,7 +96,7 @@ test("local validator enforces the v4 head discipline", async (t) => {
   await t.test("a non-designated initializer is refused (R3-14)", async () => {
     const stranger = Keypair.generate();
     await refused(
-      program.methods.initialize(new anchor.BN(0), genesis, SUCC_COMMIT, TEST_KEY_HASH, new anchor.BN(2), new anchor.BN(8)).accountsStrict({
+      program.methods.initialize(new anchor.BN(0), genesis, SUCC_COMMIT, TEST_KEY_HASH, new anchor.BN(10), new anchor.BN(80)).accountsStrict({
         headAccount, authority: stranger.publicKey, systemProgram: SystemProgram.programId,
       }),
       6011, [stranger], stranger.publicKey
@@ -104,7 +104,7 @@ test("local validator enforces the v4 head discipline", async (t) => {
   });
 
   await t.test("initialize by the designated key stores the flow state", async () => {
-    await program.methods.initialize(new anchor.BN(0), genesis, SUCC_COMMIT, TEST_KEY_HASH, new anchor.BN(2), new anchor.BN(8)).accountsStrict({
+    await program.methods.initialize(new anchor.BN(0), genesis, SUCC_COMMIT, TEST_KEY_HASH, new anchor.BN(10), new anchor.BN(80)).accountsStrict({
       headAccount, authority: DESIGNATED.publicKey, systemProgram: SystemProgram.programId,
     }).signers([DESIGNATED]).rpc();
     const s = await state();
@@ -161,7 +161,7 @@ test("local validator enforces the v4 head discipline", async (t) => {
   });
 
   await t.test("front-run: an observer's reveal can only complete the staged migration, to the staged authority", async () => {
-    await waitSlots(3);
+    await waitSlots(12);
     // The new authority is bound in the staged state, not
     // supplied by the caller, so there is nothing to redirect:
     // the attacker's own reveal executes the staged migration
@@ -184,7 +184,7 @@ test("local validator enforces the v4 head discipline", async (t) => {
     await refused(program.methods.clearExpiredCommit().accountsStrict({
       headAccount, caller: stranger.publicKey,
     }), 6007, [stranger], stranger.publicKey);
-    await waitSlots(10);
+    await waitSlots(85);
     await program.methods.clearExpiredCommit().accountsStrict({
       headAccount, caller: stranger.publicKey,
     }).signers([stranger]).rpc();
