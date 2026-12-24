@@ -39,6 +39,16 @@ cp "$work/program.json" target/deploy/sol_anchor_specimen-keypair.json
 anchor keys sync
 program_id="$(solana-keygen pubkey "$work/program.json")"
 
+# anchor 1.1.2's IDL builder passes a literal "+{toolchain}"
+# argument to cargo whenever RUSTUP_TOOLCHAIN is set in its
+# environment (idl/src/build.rs in the anchor source), and rustup
+# rejects it, failing every IDL build. The pinned toolchain is
+# installed above; make it the rustup default and take the
+# variable out of the environment before the anchor builds so
+# the IDL step compiles under the same pinned toolchain.
+rustup default "$rust_version" >/dev/null
+unset RUSTUP_TOOLCHAIN
+
 anchor build
 first_hash="$(sha256sum target/deploy/sol_anchor_specimen.so | cut -d' ' -f1)"
 rm -rf target
