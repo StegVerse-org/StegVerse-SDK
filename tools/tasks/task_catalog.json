@@ -4708,6 +4708,435 @@
      ]
     }
    }
+  },
+  {
+   "id": "failure-probe-admitted.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-28 the probe admitted",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Reproduce the admitted probe and prove the fail-closed door",
+     "run_file": "demo-library/failure-probe-admitted/validate.sh",
+     "run_sha256": "ac9338f3d276f4a11e9551aa21c6b9b0f05b5daf41d6fd747702128bc3ee3e4f"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-probe-admitted/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-probe-admitted/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
+   "id": "failure-check-condemns-form.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-29 the check that condemns the valid form",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Prove the data intact and the amended check sound",
+     "run_file": "demo-library/failure-check-condemns-form/validate.sh",
+     "run_sha256": "15a501f010e6cdc9e8dbd9cf1b5b949174e809d24ea58bfd7496cee697de4f34"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-check-condemns-form/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-check-condemns-form/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
+   "id": "failure-unidentifiable-entry.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-30 the entry a stranger cannot identify",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Run the stranger test and prove the additive cure",
+     "run_file": "demo-library/failure-unidentifiable-entry/validate.sh",
+     "run_sha256": "a547277a67df285814700d4940721f5dc47f9a7f0eb1ae2c37d05a4fe498e6b0"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-unidentifiable-entry/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-unidentifiable-entry/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
+   "id": "failure-no-named-rule.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-31 the act under no named rule",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Prove the pin-verified ruled writer and the reader check",
+     "run_file": "demo-library/failure-no-named-rule/validate.sh",
+     "run_sha256": "7d24c44e228cdc6530e2b72785e52d0064e9b10a130eeda0efe74d0a9e1a8927"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-no-named-rule/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-no-named-rule/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
+   "id": "failure-wrong-referent-pin.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-32 the pin that binds the wrong object",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Recompute both chains and prove the weld check",
+     "run_file": "demo-library/failure-wrong-referent-pin/validate.sh",
+     "run_sha256": "3c6269550313b9f6feac7cd0ea1b736317054402a55583f6aca7480a3a015bc9"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-wrong-referent-pin/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-wrong-referent-pin/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
+   "id": "failure-dropped-field.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-33 the field the builder dropped",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Prove completeness runs before form and the guarded builder refuses",
+     "run_file": "demo-library/failure-dropped-field/validate.sh",
+     "run_sha256": "340db2fd6e11ddf5a6ad6f02cdc2ccdc63084fc71551cf1e733b881999cad832"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-dropped-field/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-dropped-field/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
+   "id": "failure-wrong-name.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-34 the well-formed wrong name",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Prove form passes and resolution condemns the wrong name",
+     "run_file": "demo-library/failure-wrong-name/validate.sh",
+     "run_sha256": "408e3adcb2f0a69d47452f575a665cf60bf93f3a6388d3bb224230d2ba8b6f70"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-wrong-name/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-wrong-name/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
+   "id": "failure-unexecuted-act.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-35 the act recorded but not executed",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Prove the divergence check and the confirmed head",
+     "run_file": "demo-library/failure-unexecuted-act/validate.sh",
+     "run_sha256": "b1e18dacab37f6fc9c7d13a83c44c2cc183ee1451c0c785ba20d8fe63393a5c5"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-unexecuted-act/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-unexecuted-act/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
+   "id": "failure-unverifiable-copy.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-36 the copy that cannot carry the check",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Prove the incomplete bundle refuses and the complete bundle verifies offline",
+     "run_file": "demo-library/failure-unverifiable-copy/validate.sh",
+     "run_sha256": "5e85547383441dbeeb0e93da1c99ab7255ffd65acb2363f2a03862045f82027f"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-unverifiable-copy/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-unverifiable-copy/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
+   "id": "failure-untested-check.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-37 the check that has never refused",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Run both verifiers over the intact chain and the doctored variants",
+     "run_file": "demo-library/failure-untested-check/validate.sh",
+     "run_sha256": "9fface7cbe205963ef5acee3783638539257b9a26d40427172efe3380dcf5902"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-untested-check/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-untested-check/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
+   "id": "failure-unrouted-page.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-38 the page that stands but does not route",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Walk the catalog and prove the unrouted-page detection",
+     "run_file": "demo-library/failure-unrouted-page/validate.sh",
+     "run_sha256": "2e017a2d3e5bc9b263d9105f71a11c4791e025f4f62dd01d63e408aaed4b28cd"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-unrouted-page/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-unrouted-page/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
   }
  ],
  "carried_job_selection": {
