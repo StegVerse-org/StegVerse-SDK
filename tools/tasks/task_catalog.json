@@ -4669,6 +4669,45 @@
     "timeout_minutes": 10,
     "python_version": "3.11"
    }
+  },
+  {
+   "id": "failure-placeholder-as-data.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-02 placeholder as data",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Reproduce the placeholder failure and prove the form guard",
+     "run_file": "demo-library/failure-placeholder-as-data/validate.sh",
+     "run_sha256": "87905c3229fae0e7f2c7c0f7ffcafca66ca922cd1dedc36fcbcee4c5a06d9484"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-placeholder-as-data/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-placeholder-as-data/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
   }
  ],
  "carried_job_selection": {
