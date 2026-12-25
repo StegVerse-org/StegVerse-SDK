@@ -8,5 +8,5 @@
 # the following binding entry supplies the missing binding
 # without editing the close.
 set -eu
-cd "$(dirname "$0")"
+cd "demo-library/failure-dropped-field" 2>/dev/null || cd "$(dirname "$0")"
 python3 -m unittest test_close_builder -v

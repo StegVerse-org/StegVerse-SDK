@@ -7,5 +7,5 @@
 # verdict from its own files alone, and that tampering with
 # one bundled export changes the verdict.
 set -eu
-cd "$(dirname "$0")"
+cd "demo-library/failure-unverifiable-copy" 2>/dev/null || cd "$(dirname "$0")"
 python3 -m unittest test_bundle -v

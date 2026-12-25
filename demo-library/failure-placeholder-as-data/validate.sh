@@ -6,5 +6,5 @@
 # writer refuses malformed manifest fields with the refusal
 # receipted.
 set -eu
-cd "$(dirname "$0")"
+cd "demo-library/failure-placeholder-as-data" 2>/dev/null || cd "$(dirname "$0")"
 python3 -m unittest test_segment_close -v

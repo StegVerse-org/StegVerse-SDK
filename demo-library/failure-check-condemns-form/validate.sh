@@ -6,5 +6,5 @@
 # genuinely malformed entries are still refused, and that the
 # data file's bytes are identical across the amendment.
 set -eu
-cd "$(dirname "$0")"
+cd "demo-library/failure-check-condemns-form" 2>/dev/null || cd "$(dirname "$0")"
 python3 -m unittest test_checker -v
