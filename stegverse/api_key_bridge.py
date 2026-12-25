@@ -48,7 +48,7 @@ component token, provider profiles + rates, window caps, resident
 roots), keys.json (bridge-key hashes only), and bridge_chain.jsonl.
 The provider keys themselves exist ONLY inside the SKAP Vault.
 """
-import hashlib, importlib.util, json, os, secrets, sys, urllib.request
+import hashlib, importlib.util, json, os, secrets, sys, urllib.error, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -76,8 +76,17 @@ def _http_json(url, obj=None, headers=None, timeout=120):
     req.add_header("Content-Type", "application/json")
     for k, v in (headers or {}).items():
         req.add_header(k, v)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.status, json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, json.loads(r.read().decode())
+    except urllib.error.HTTPError:
+        raise  # the destination answered; the caller maps its status
+    except OSError as e:  # URLError and timeouts: no usable answer to the one bounded request
+        from stegverse.destination_refusal import destination_unavailable
+        e.disposition = destination_unavailable(
+            url, e, "the caller's manifest-bound transition; a request that was sent may have been "
+                    "acted on, so check its effect at the destination before sending it again")
+        raise
 
 
 def compute_token_price(providers, weights=None):

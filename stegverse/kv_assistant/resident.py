@@ -66,7 +66,13 @@ class ManifestDefect(Exception):
 
 
 class HopFailure(Exception):
-    """The manifested transfer does not pass: the hop itself failed."""
+    """The manifested transfer does not pass: the hop itself failed.
+
+    ``.disposition`` is the six-field record when the destination gave no usable answer."""
+
+    def __init__(self, message, disposition=None):
+        super().__init__(message)
+        self.disposition = disposition
 
 
 class KVAssistantResident:
@@ -286,7 +292,10 @@ class KVAssistantResident:
                 raise ManifestDefect(detail)
             raise HopFailure(f"HTTP {e.code}: {detail}")
         except Exception as e:
-            raise HopFailure(str(e))
+            from stegverse.destination_refusal import destination_unavailable
+            raise HopFailure(str(e), destination_unavailable(
+                req.full_url, e, "the resident's manifested hop; read the peer's replay for this hop first, "
+                                 "because the act may have landed"))
 
     # ------------------------------------------------------------ views --
     def open_view(self):
