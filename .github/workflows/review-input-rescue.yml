@@ -5,6 +5,9 @@ name: Review input rescue (CC-CHAT-R109, temporary)
 # which hold the frozen 38-page snapshot, and uploads fresh copies so the
 # 90-day clock starts again. It changes no source file and loosens no check.
 # Not for merge: close the pull request once the copies are confirmed.
+# Second pass: the copies are stored (artifact 17834060391, run 51747460632).
+# This pass uploads nothing. It reports, for each file the frozen review steps
+# read, how many distinct versions the unexpired exports hold.
 
 on:
   pull_request:
@@ -33,51 +36,24 @@ jobs:
             | sort -t "$(printf '\t')" -k4,4 > all.tsv
           echo "unexpired review-only exports: $(wc -l < all.tsv)"
           cat all.tsv
-      - name: Download, hash, and select
+      - name: Compare the files the frozen steps read, across every export
         run: |
           set -euo pipefail
-          mkdir -p keep work
-          : > report.tsv
-          n=0
+          mkdir -p work
+          : > hashes.tsv
           while IFS="$(printf '\t')" read -r id name size exp run; do
-            n=$((n+1))
-            if [ "$n" -gt 80 ]; then echo "::warning title=RESCUE::stopped after 80 exports; more remain unread"; break; fi
             d="work/$id"; mkdir -p "$d"
             if ! gh api "repos/$REPO/actions/artifacts/$id/zip" > "$d.zip"; then
-              echo "::warning title=RESCUE::artifact $id could not be downloaded"; continue
+              echo "::warning title=COMPARE::artifact $id could not be downloaded"; continue
             fi
             unzip -q -o "$d.zip" -d "$d"
-            f="$(find "$d" -name read_wiki_contents.md | head -n 1)"
-            h="none"; if [ -n "$f" ]; then h="$(sha256sum "$f" | cut -d' ' -f1)"; fi
-            verdict="DIFFERENT"; if [ "$h" = "$FROZEN_SHA" ]; then verdict="MATCH"; fi
-            files="$(find "$d" -type f | wc -l)"
-            printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$name" "$exp" "$run" "$files" "$h" "$verdict" >> report.tsv
-            keep=no
-            case " $EXPIRING " in *" $id "*) keep=yes;; esac
-            if [ "$verdict" = "MATCH" ]; then keep=yes; fi
-            if [ "$keep" = "yes" ]; then
-              mkdir -p "keep/$id-$name"
-              cp -a "$d/." "keep/$id-$name/"
-              ( cd "$d" && find . -type f -print0 | sort -z | xargs -0 sha256sum ) > "keep/$id-$name.SHA256SUMS"
-              echo "::notice title=RESCUE $verdict::artifact $id ($name), expires $exp, run $run, $files files, read_wiki_contents.md sha256 $h"
-            fi
+            for f in read_wiki_contents.md source-claim-inspection-UNREVIEWED.json remaining-citation-proposals-UNREVIEWED.json citation-review-report.json priority-75-REVIEW-NOT-PUBLICATION.csv; do
+              p="$(find "$d" -name "$f" | head -n 1)"
+              h="absent"; if [ -n "$p" ]; then h="$(sha256sum "$p" | cut -d' ' -f1)"; fi
+              printf '%s\t%s\t%s\t%s\n' "$f" "$h" "$id" "$exp" >> hashes.tsv
+            done
           done < all.tsv
-          matches="$(awk -F '\t' '$7=="MATCH"' report.tsv | wc -l)"
-          echo "::notice title=RESCUE SUMMARY::read $(wc -l < report.tsv) exports; $matches hold the frozen snapshot $FROZEN_SHA"
-          cp report.tsv keep/REPORT.tsv
-          {
-            echo "### Review input rescue"
-            echo
-            echo "Frozen snapshot: \`$FROZEN_SHA\`. Exports read: $(wc -l < report.tsv). Matches: $matches."
-            echo
-            echo "| artifact | name | expires | run | files | read_wiki_contents.md sha256 | verdict |"
-            echo "|---|---|---|---|---|---|---|"
-            awk -F '\t' '{printf "| %s | %s | %s | %s | %s | %s | %s |\n",$1,$2,$3,$4,$5,$6,$7}' report.tsv
-          } >> "$GITHUB_STEP_SUMMARY"
-      - name: Upload fresh copies (90 days from today)
-        uses: actions/upload-artifact@v4
-        with:
-          name: rescued-review-inputs-${{ github.run_id }}
-          path: keep
-          retention-days: 90
-          if-no-files-found: error
+          for f in read_wiki_contents.md source-claim-inspection-UNREVIEWED.json remaining-citation-proposals-UNREVIEWED.json citation-review-report.json priority-75-REVIEW-NOT-PUBLICATION.csv; do
+            line="$(awk -F '\t' -v f="$f" '$1==f {c[$2]++; if(!($2 in first)) first[$2]=$3} END {for (h in c) printf "%s x%d (first artifact %s); ", h, c[h], first[h]}' hashes.tsv)"
+            echo "::notice title=COMPARE $f::$line"
+          done
