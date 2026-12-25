@@ -1,0 +1,1 @@
+{"amends":"1","carried_as":"RULE_CHANGE","field_order":["rule","date"],"note":"The amendment, carried on the record as a RULE_CHANGE: the two-field changelog form a governed act deliberately used is well-formed. The data it governs is byte-identical to the data v1 condemned; only the rule moved.","required_fields":["rule","date"],"rule_id":"CHANGELOG-FORM","version":"2"}

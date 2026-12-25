@@ -1,0 +1,1 @@
+{"field_order":["authority","rule","date"],"note":"The check as it stood: a changelog entry is well-formed only with three fields, in this order. It condemns the contributor's two-field form while the entry's hash recomputes.","required_fields":["authority","rule","date"],"rule_id":"CHANGELOG-FORM","version":"1"}
