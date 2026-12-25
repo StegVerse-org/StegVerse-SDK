@@ -6,5 +6,5 @@
 # the fail-closed door refuses the null digest and malformed
 # digests with the refusals receipted.
 set -eu
-cd "$(dirname "$0")"
+cd "demo-library/failure-probe-admitted" 2>/dev/null || cd "$(dirname "$0")"
 python3 -m unittest test_anchor_writer -v

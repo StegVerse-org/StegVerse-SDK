@@ -7,5 +7,5 @@
 # one, and proves recomputation of the named chain's own
 # genesis refuses the weld, naming both hashes.
 set -eu
-cd "$(dirname "$0")"
+cd "demo-library/failure-wrong-referent-pin" 2>/dev/null || cd "$(dirname "$0")"
 python3 -m unittest test_weld -v

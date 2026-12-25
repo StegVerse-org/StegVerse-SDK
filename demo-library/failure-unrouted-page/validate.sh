@@ -7,5 +7,5 @@
 # restores the routes without touching a page file, and proves
 # absence is reported differently from unroutedness.
 set -eu
-cd "$(dirname "$0")"
+cd "demo-library/failure-unrouted-page" 2>/dev/null || cd "$(dirname "$0")"
 python3 -m unittest test_face -v

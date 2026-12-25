@@ -7,5 +7,5 @@
 # the world - and only execution - clears the divergence and
 # lets the confirmed head agree with the record's head.
 set -eu
-cd "$(dirname "$0")"
+cd "demo-library/failure-unexecuted-act" 2>/dev/null || cd "$(dirname "$0")"
 python3 -m unittest test_refund -v

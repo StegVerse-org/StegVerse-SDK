@@ -4685,7 +4685,7 @@
     {
      "name": "Reproduce the placeholder failure and prove the form guard",
      "run_file": "demo-library/failure-placeholder-as-data/validate.sh",
-     "run_sha256": "87905c3229fae0e7f2c7c0f7ffcafca66ca922cd1dedc36fcbcee4c5a06d9484"
+     "run_sha256": "3e4d619a8b6b5783e6c8ad57ca5ed34a3b0aa864afa9b6476a9d294c93465517"
     }
    ],
    "artifacts": [],
@@ -4724,7 +4724,7 @@
     {
      "name": "Reproduce the admitted probe and prove the fail-closed door",
      "run_file": "demo-library/failure-probe-admitted/validate.sh",
-     "run_sha256": "ac9338f3d276f4a11e9551aa21c6b9b0f05b5daf41d6fd747702128bc3ee3e4f"
+     "run_sha256": "2a60c07471b41889c6b7fc1ae6475e7572c1c7e432a8e3069ec164f33bf0920b"
     }
    ],
    "artifacts": [],
@@ -4763,7 +4763,7 @@
     {
      "name": "Prove the data intact and the amended check sound",
      "run_file": "demo-library/failure-check-condemns-form/validate.sh",
-     "run_sha256": "15a501f010e6cdc9e8dbd9cf1b5b949174e809d24ea58bfd7496cee697de4f34"
+     "run_sha256": "1cb66c56bd68695ff83b3446796a07b044d2fa7f95e4de7d33753e8f6757acf8"
     }
    ],
    "artifacts": [],
@@ -4802,7 +4802,7 @@
     {
      "name": "Run the stranger test and prove the additive cure",
      "run_file": "demo-library/failure-unidentifiable-entry/validate.sh",
-     "run_sha256": "a547277a67df285814700d4940721f5dc47f9a7f0eb1ae2c37d05a4fe498e6b0"
+     "run_sha256": "8981138c788ae19b6302a7202d1e06fc9076b301de59e29b3fb79f0f13262a53"
     }
    ],
    "artifacts": [],
@@ -4841,7 +4841,7 @@
     {
      "name": "Prove the pin-verified ruled writer and the reader check",
      "run_file": "demo-library/failure-no-named-rule/validate.sh",
-     "run_sha256": "7d24c44e228cdc6530e2b72785e52d0064e9b10a130eeda0efe74d0a9e1a8927"
+     "run_sha256": "68d3643e5ae7c6d7fde603c38c264be340baeec0d84303f353941699bd0eee40"
     }
    ],
    "artifacts": [],
@@ -4880,7 +4880,7 @@
     {
      "name": "Recompute both chains and prove the weld check",
      "run_file": "demo-library/failure-wrong-referent-pin/validate.sh",
-     "run_sha256": "3c6269550313b9f6feac7cd0ea1b736317054402a55583f6aca7480a3a015bc9"
+     "run_sha256": "0d52c99f1e355dc30a5095ac66280be51135148fac31a44c78101731439b1104"
     }
    ],
    "artifacts": [],
@@ -4919,7 +4919,7 @@
     {
      "name": "Prove completeness runs before form and the guarded builder refuses",
      "run_file": "demo-library/failure-dropped-field/validate.sh",
-     "run_sha256": "340db2fd6e11ddf5a6ad6f02cdc2ccdc63084fc71551cf1e733b881999cad832"
+     "run_sha256": "d942b78b29f6a1a89e2c52f6589673c212665e5e223223913c053cf8b2848514"
     }
    ],
    "artifacts": [],
@@ -4958,7 +4958,7 @@
     {
      "name": "Prove form passes and resolution condemns the wrong name",
      "run_file": "demo-library/failure-wrong-name/validate.sh",
-     "run_sha256": "408e3adcb2f0a69d47452f575a665cf60bf93f3a6388d3bb224230d2ba8b6f70"
+     "run_sha256": "f0609f8d4e2a9515ab7a8a4c713e315bd2f98831a1f5d87ef743d6a33bc93f44"
     }
    ],
    "artifacts": [],
@@ -4997,7 +4997,7 @@
     {
      "name": "Prove the divergence check and the confirmed head",
      "run_file": "demo-library/failure-unexecuted-act/validate.sh",
-     "run_sha256": "b1e18dacab37f6fc9c7d13a83c44c2cc183ee1451c0c785ba20d8fe63393a5c5"
+     "run_sha256": "5b6514f33315e158458598d26b4516a3dcad52754820b4a7e180f2bac3ff190f"
     }
    ],
    "artifacts": [],
@@ -5036,7 +5036,7 @@
     {
      "name": "Prove the incomplete bundle refuses and the complete bundle verifies offline",
      "run_file": "demo-library/failure-unverifiable-copy/validate.sh",
-     "run_sha256": "5e85547383441dbeeb0e93da1c99ab7255ffd65acb2363f2a03862045f82027f"
+     "run_sha256": "2034061995870395ecdff8f1fdd0a0f5cd94db83c46e74e3bace55b153711711"
     }
    ],
    "artifacts": [],
@@ -5075,7 +5075,7 @@
     {
      "name": "Run both verifiers over the intact chain and the doctored variants",
      "run_file": "demo-library/failure-untested-check/validate.sh",
-     "run_sha256": "9fface7cbe205963ef5acee3783638539257b9a26d40427172efe3380dcf5902"
+     "run_sha256": "18bb8cffce4f07a70d0a52bd66901f8fdb1a6f5f73456f502b45d7fb832ef323"
     }
    ],
    "artifacts": [],
@@ -5114,7 +5114,7 @@
     {
      "name": "Walk the catalog and prove the unrouted-page detection",
      "run_file": "demo-library/failure-unrouted-page/validate.sh",
-     "run_sha256": "2e017a2d3e5bc9b263d9105f71a11c4791e025f4f62dd01d63e408aaed4b28cd"
+     "run_sha256": "844dc2ff5107a2eafd358970369ec521f1ecd024e98ec0dd9bf85e71f8686233"
     }
    ],
    "artifacts": [],

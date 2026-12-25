@@ -7,5 +7,5 @@
 # with the refusal receipted, and that the reader-side check
 # flags exactly the pre-rule-form entries.
 set -eu
-cd "$(dirname "$0")"
+cd "demo-library/failure-no-named-rule" 2>/dev/null || cd "$(dirname "$0")"
 python3 -m unittest test_ruled_writer -v

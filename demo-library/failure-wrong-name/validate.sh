@@ -6,5 +6,5 @@
 # correction binds the answering name without editing the
 # filed record.
 set -eu
-cd "$(dirname "$0")"
+cd "demo-library/failure-wrong-name" 2>/dev/null || cd "$(dirname "$0")"
 python3 -m unittest test_names -v

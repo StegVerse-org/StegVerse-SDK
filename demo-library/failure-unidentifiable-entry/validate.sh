@@ -6,5 +6,5 @@
 # cure entries bring the folded read to the standard, and
 # proves the originals' bytes are unchanged by the cure.
 set -eu
-cd "$(dirname "$0")"
+cd "demo-library/failure-unidentifiable-entry" 2>/dev/null || cd "$(dirname "$0")"
 python3 -m unittest test_entries -v
