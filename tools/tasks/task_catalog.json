@@ -520,7 +520,8 @@
     "fetch_depth": "1",
     "persist_credentials": "true",
     "timeout_minutes": 10,
-    "python_version": "3.9"
+    "python_version": "3.9",
+    "runner_os": "ubuntu-24.04"
    },
    "path_filters": {
     "pull_request": {
@@ -2197,7 +2198,8 @@
     "fetch_depth": "1",
     "persist_credentials": "true",
     "timeout_minutes": 30,
-    "python_version": "3.9"
+    "python_version": "3.9",
+    "runner_os": "ubuntu-24.04"
    },
    "path_filters": {
     "pull_request": {
