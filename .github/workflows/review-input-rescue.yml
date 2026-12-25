@@ -1,0 +1,83 @@
+name: Review input rescue (CC-CHAT-R109, temporary)
+
+# Temporary. Ticket FROZEN_REVIEW_INPUT_EXPIRED (PR #640, comment 8056992576).
+# Reads review-only exports before GitHub deletes them at 90 days, reports
+# which hold the frozen 38-page snapshot, and uploads fresh copies so the
+# 90-day clock starts again. It changes no source file and loosens no check.
+# Not for merge: close the pull request once the copies are confirmed.
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/review-input-rescue.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  rescue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      FROZEN_SHA: a729d9b0f487f785b0e8f92006f303e8520e3593b6eb6c4c5de43273daa72087
+      EXPIRING: "10902597330 10903491654 10908249584"
+    steps:
+      - name: List every unexpired review-only export
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$REPO/actions/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.expired == false) | select(.name | startswith("deepwiki-sdk-review-only-")) | [.id, .name, .size_in_bytes, .expires_at, .workflow_run.id] | @tsv' \
+            | sort -t "$(printf '\t')" -k4,4 > all.tsv
+          echo "unexpired review-only exports: $(wc -l < all.tsv)"
+          cat all.tsv
+      - name: Download, hash, and select
+        run: |
+          set -euo pipefail
+          mkdir -p keep work
+          : > report.tsv
+          n=0
+          while IFS="$(printf '\t')" read -r id name size exp run; do
+            n=$((n+1))
+            if [ "$n" -gt 80 ]; then echo "::warning title=RESCUE::stopped after 80 exports; more remain unread"; break; fi
+            d="work/$id"; mkdir -p "$d"
+            if ! gh api "repos/$REPO/actions/artifacts/$id/zip" > "$d.zip"; then
+              echo "::warning title=RESCUE::artifact $id could not be downloaded"; continue
+            fi
+            unzip -q -o "$d.zip" -d "$d"
+            f="$(find "$d" -name read_wiki_contents.md | head -n 1)"
+            h="none"; if [ -n "$f" ]; then h="$(sha256sum "$f" | cut -d' ' -f1)"; fi
+            verdict="DIFFERENT"; if [ "$h" = "$FROZEN_SHA" ]; then verdict="MATCH"; fi
+            files="$(find "$d" -type f | wc -l)"
+            printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$name" "$exp" "$run" "$files" "$h" "$verdict" >> report.tsv
+            keep=no
+            case " $EXPIRING " in *" $id "*) keep=yes;; esac
+            if [ "$verdict" = "MATCH" ]; then keep=yes; fi
+            if [ "$keep" = "yes" ]; then
+              mkdir -p "keep/$id-$name"
+              cp -a "$d/." "keep/$id-$name/"
+              ( cd "$d" && find . -type f -print0 | sort -z | xargs -0 sha256sum ) > "keep/$id-$name.SHA256SUMS"
+              echo "::notice title=RESCUE $verdict::artifact $id ($name), expires $exp, run $run, $files files, read_wiki_contents.md sha256 $h"
+            fi
+          done < all.tsv
+          matches="$(awk -F '\t' '$7=="MATCH"' report.tsv | wc -l)"
+          echo "::notice title=RESCUE SUMMARY::read $(wc -l < report.tsv) exports; $matches hold the frozen snapshot $FROZEN_SHA"
+          cp report.tsv keep/REPORT.tsv
+          {
+            echo "### Review input rescue"
+            echo
+            echo "Frozen snapshot: \`$FROZEN_SHA\`. Exports read: $(wc -l < report.tsv). Matches: $matches."
+            echo
+            echo "| artifact | name | expires | run | files | read_wiki_contents.md sha256 | verdict |"
+            echo "|---|---|---|---|---|---|---|"
+            awk -F '\t' '{printf "| %s | %s | %s | %s | %s | %s | %s |\n",$1,$2,$3,$4,$5,$6,$7}' report.tsv
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload fresh copies (90 days from today)
+        uses: actions/upload-artifact@v4
+        with:
+          name: rescued-review-inputs-${{ github.run_id }}
+          path: keep
+          retention-days: 90
+          if-no-files-found: error
