@@ -4671,6 +4671,45 @@
    }
   },
   {
+   "id": "failure-silent-truncation.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-01 silent truncation",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Reproduce the silent cut and prove the twin comparison",
+     "run_file": "demo-library/failure-silent-truncation/validate.sh",
+     "run_sha256": "47571c656376da85c34bd6afa44316b722e8722cd8dda37e34ec069c24c1efe5"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-silent-truncation/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-silent-truncation/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
    "id": "failure-placeholder-as-data.validate",
    "source": {
     "workflow_name": "Failure specimen F-02 placeholder as data",
