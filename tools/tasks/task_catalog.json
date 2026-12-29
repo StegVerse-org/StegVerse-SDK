@@ -4710,6 +4710,45 @@
    }
   },
   {
+   "id": "failure-transcribed-hash.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-03 transcribed hash",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Reproduce the transcribed hash and prove the form check and derivation",
+     "run_file": "demo-library/failure-transcribed-hash/validate.sh",
+     "run_sha256": "5c46532fe88f9807506d7aaa916982099d4a52e9cb88b055abd989c4727d952a"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-transcribed-hash/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-transcribed-hash/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
    "id": "failure-probe-admitted.validate",
    "source": {
     "workflow_name": "Failure specimen F-28 the probe admitted",
