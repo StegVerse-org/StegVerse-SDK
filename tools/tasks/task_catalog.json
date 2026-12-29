@@ -4710,6 +4710,45 @@
    }
   },
   {
+   "id": "failure-concurrent-writers.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-04 concurrent writers",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Reproduce the fork and prove the link-following detection",
+     "run_file": "demo-library/failure-concurrent-writers/validate.sh",
+     "run_sha256": "0333d7b9d4b1787f4b5e81b5d3513f109f95f75b8bccd21f7982657cb51c1bcc"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-concurrent-writers/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-concurrent-writers/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
    "id": "failure-probe-admitted.validate",
    "source": {
     "workflow_name": "Failure specimen F-28 the probe admitted",
