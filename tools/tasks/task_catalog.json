@@ -4710,6 +4710,45 @@
    }
   },
   {
+   "id": "failure-stuck-state.validate",
+   "source": {
+    "workflow_name": "Failure specimen F-05 stuck state",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Census the submitted records by age and prove the confirmer appends",
+     "run_file": "demo-library/failure-stuck-state/validate.sh",
+     "run_sha256": "a5c4fde5f12b29e8100c7186cd96cee8b8fb9ce0872a61414f571d0ac2922ec2"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "demo-library/failure-stuck-state/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "demo-library/failure-stuck-state/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
+  },
+  {
    "id": "failure-probe-admitted.validate",
    "source": {
     "workflow_name": "Failure specimen F-28 the probe admitted",
