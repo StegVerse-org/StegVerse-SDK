@@ -1,0 +1,94 @@
+{
+  "record": {
+    "entries": [
+      {
+        "hash": "fa5dab641ca17f4e21f113f5e4de5ce9ecac8fbe75fe145174cd585caabb5200",
+        "payload": {
+          "change": "MATERIALIZED",
+          "new_state_ref": "STATE-1",
+          "prior_state_ref": "STATE-0",
+          "transition_id": "PUBLIC-001"
+        },
+        "prev": "GENESIS",
+        "seq": 1
+      },
+      {
+        "hash": "86b17ab3dac6aca6c06356694f3cdc2405b88865f10b9e073688dc59fe7f7bf6",
+        "payload": {
+          "change": "ADVANCED",
+          "new_state_ref": "STATE-2",
+          "prior_state_ref": "STATE-1",
+          "transition_id": "PUBLIC-002"
+        },
+        "prev": "fa5dab641ca17f4e21f113f5e4de5ce9ecac8fbe75fe145174cd585caabb5200",
+        "seq": 2
+      }
+    ],
+    "head": "86b17ab3dac6aca6c06356694f3cdc2405b88865f10b9e073688dc59fe7f7bf6",
+    "kind": "state_transition_log",
+    "rule_set": {
+      "invariants": [
+        "sequence_contiguous",
+        "predecessor_matches",
+        "transition_state_continues",
+        "causal_chain_linear"
+      ],
+      "version": "stegverse.deterministic-audit.rules.v1"
+    },
+    "schema": "stegverse.record.state-transition-log.v1"
+  },
+  "run": {
+    "determination": "ALLOW",
+    "input_digest": "0317a100b922eae617487ced2d619f1c2f5e37b641eee501413097ba6295399d",
+    "receipt_pair": {
+      "construction": {
+        "determination": "ALLOW",
+        "input_digest": "0317a100b922eae617487ced2d619f1c2f5e37b641eee501413097ba6295399d",
+        "receipt_sha256": "bfd037fba9dd0d170b69df3286f290f9f701fbd96709283fda9ba2a5850ca812",
+        "results": {
+          "causal_chain_integrity": {
+            "status": "PASS"
+          },
+          "invariant_preservation": {
+            "status": "PASS"
+          },
+          "replay_determinism": {
+            "status": "PASS"
+          },
+          "schema_adherence": {
+            "status": "PASS"
+          }
+        },
+        "rule_set_version": "stegverse.deterministic-audit.rules.v1",
+        "schema": "stegverse.deterministic-audit.receipt.v1",
+        "side": "construction"
+      },
+      "verification": {
+        "construction_receipt_sha256": "bfd037fba9dd0d170b69df3286f290f9f701fbd96709283fda9ba2a5850ca812",
+        "determination": "ALLOW",
+        "input_digest": "0317a100b922eae617487ced2d619f1c2f5e37b641eee501413097ba6295399d",
+        "receipt_sha256": "c58d0686b200e69bccae6cc3ed447ae732726d0a18f179525849ecb7043e41ac",
+        "rule_set_version": "stegverse.deterministic-audit.rules.v1",
+        "schema": "stegverse.deterministic-audit.receipt.v1",
+        "side": "verification"
+      }
+    },
+    "record_kind": "state_transition_log",
+    "results": {
+      "causal_chain_integrity": {
+        "status": "PASS"
+      },
+      "invariant_preservation": {
+        "status": "PASS"
+      },
+      "replay_determinism": {
+        "status": "PASS"
+      },
+      "schema_adherence": {
+        "status": "PASS"
+      }
+    },
+    "rule_set_version": "stegverse.deterministic-audit.rules.v1",
+    "schema": "stegverse.deterministic-audit.run.v1"
+  }
+}
