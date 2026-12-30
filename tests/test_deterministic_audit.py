@@ -145,6 +145,22 @@ def test_broken_causal_link_is_named_at_its_entry():
     )
 
 
+def test_causal_predecessor_is_checked_even_when_rule_set_omits_it():
+    record = _record("hash_chain")
+    record["rule_set"]["invariants"] = ["sequence_contiguous"]
+    entry = record["entries"][1]
+    entry["prev_hash"] = "f" * 64
+    entry["hash"] = hashlib.sha256(
+        canonical_bytes({key: value for key, value in entry.items() if key != "hash"})
+    ).hexdigest()
+    record["head"] = entry["hash"]
+    result = determine(record)
+    assert result["results"]["invariant_preservation"]["status"] == "PASS"
+    assert result["results"]["causal_chain_integrity"]["failure_code"] == (
+        "CAUSAL_PREDECESSOR_MISMATCH_AT_2"
+    )
+
+
 def test_schema_violating_entry_is_named_at_its_entry():
     record = _record("ledger")
     entry = record["entries"][1]
@@ -181,6 +197,17 @@ def test_uncarried_kind_is_explicitly_not_allow():
     assert all(result["results"][claim]["status"] == "NOT_ALLOW"
                for claim in CLAIM_CLASSES)
     assert result["failure_code"] == "NOT_CARRIED_KIND"
+
+
+def test_noncanonical_input_fails_schema_adherence():
+    record = _record("hash_chain")
+    record["noncanonical_number"] = float("nan")
+    result = determine(record)
+    assert result["determination"] == "FAIL"
+    assert result["input_digest"] is None
+    assert result["results"]["schema_adherence"]["failure_code"] == (
+        "RECORD_CANONICALIZATION_FAILED"
+    )
 
 
 def test_settlement_verification_failure_is_named_and_not_crossed(tmp_path):

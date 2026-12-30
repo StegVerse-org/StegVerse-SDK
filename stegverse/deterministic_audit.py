@@ -6,7 +6,7 @@ import hashlib
 import json
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Optional
 
 
 RUN_SCHEMA = "stegverse.deterministic-audit.run.v1"
@@ -60,8 +60,8 @@ def _digest(value: Any) -> str:
     return hashlib.sha256(canonical_bytes(value)).hexdigest()
 
 
-def _result(passed: bool, failure_code: str | None = None,
-            failure_at: int | None = None) -> dict[str, Any]:
+def _result(passed: bool, failure_code: Optional[str] = None,
+            failure_at: Optional[int] = None) -> dict[str, Any]:
     result = {"status": "PASS" if passed else "FAIL"}
     if failure_code:
         result["failure_code"] = failure_code
@@ -70,24 +70,29 @@ def _result(passed: bool, failure_code: str | None = None,
     return result
 
 
-def _not_allowed() -> dict[str, Any]:
+def _not_allowed(record: Any) -> dict[str, Any]:
     results = {
         claim: {"status": "NOT_ALLOW", "failure_code": "NOT_CARRIED_KIND"}
         for claim in CLAIM_CLASSES
     }
+    record_kind = record.get("kind") if isinstance(record, Mapping) else None
+    try:
+        input_digest = _digest(record)
+    except (TypeError, ValueError):
+        input_digest = None
     return {
         "schema": RUN_SCHEMA,
-        "record_kind": None,
-        "input_digest": None,
+        "record_kind": record_kind,
+        "input_digest": input_digest,
         "rule_set_version": None,
         "results": results,
         "determination": "NOT_ALLOW",
         "failure_code": "NOT_CARRIED_KIND",
-        "receipt_pair": _receipt_pair(None, None, results, "NOT_ALLOW"),
+        "receipt_pair": _receipt_pair(input_digest, None, results, "NOT_ALLOW"),
     }
 
 
-def _receipt_pair(input_digest: str | None, rule_set_version: str | None,
+def _receipt_pair(input_digest: Optional[str], rule_set_version: Optional[str],
                   results: dict[str, Any], determination: str) -> dict[str, Any]:
     construction_body = {
         "schema": RECEIPT_SCHEMA,
@@ -116,7 +121,7 @@ def _receipt_pair(input_digest: str | None, rule_set_version: str | None,
     return {"construction": construction, "verification": verification}
 
 
-def _rule_set(record: Mapping[str, Any]) -> tuple[str | None, list[str], str | None]:
+def _rule_set(record: Mapping[str, Any]) -> tuple[Optional[str], list[str], Optional[str]]:
     declared = record.get("rule_set")
     if not isinstance(declared, Mapping):
         return None, [], "RULE_SET_MISSING_OR_INVALID"
@@ -133,7 +138,11 @@ def _rule_set(record: Mapping[str, Any]) -> tuple[str | None, list[str], str | N
 
 
 def _schema_check(record: Mapping[str, Any], profile: Mapping[str, Any],
-                  invariants: list[str], rule_error: str | None) -> dict[str, Any]:
+                  invariants: list[str], rule_error: Optional[str]) -> dict[str, Any]:
+    try:
+        canonical_bytes(record)
+    except (TypeError, ValueError):
+        return _result(False, "RECORD_CANONICALIZATION_FAILED")
     if record.get("schema") != profile["schema"]:
         return _result(False, "RECORD_SCHEMA_MISMATCH")
     entries = record.get("entries")
@@ -166,6 +175,15 @@ def _schema_check(record: Mapping[str, Any], profile: Mapping[str, Any],
         if record.get("kind") == "state_transition_log" and not isinstance(
                 entry.get("payload"), Mapping):
             return _result(False, f"SCHEMA_TRANSITION_PAYLOAD_INVALID_AT_{index}", index)
+        if record.get("kind") == "state_transition_log":
+            payload = entry["payload"]
+            if (not isinstance(payload.get("transition_id"), str)
+                    or not payload["transition_id"]
+                    or "prior_state_ref" not in payload
+                    or (payload.get("prior_state_ref") is not None
+                        and not isinstance(payload.get("prior_state_ref"), str))
+                    or not isinstance(payload.get("new_state_ref"), str)):
+                return _result(False, f"SCHEMA_TRANSITION_FIELDS_INVALID_AT_{index}", index)
         if not all(c in "0123456789abcdef" for c in entry["hash"]) or len(entry["hash"]) != 64:
             return _result(False, f"SCHEMA_HASH_FORMAT_INVALID_AT_{index}", index)
     head = record["head"]
@@ -195,7 +213,7 @@ def _replay(record: Mapping[str, Any], profile: Mapping[str, Any]) -> dict[str, 
 
 
 def _invariants(record: Mapping[str, Any], profile: Mapping[str, Any],
-                declared: list[str], rule_error: str | None) -> dict[str, Any]:
+                declared: list[str], rule_error: Optional[str]) -> dict[str, Any]:
     if rule_error:
         return _result(False, rule_error)
     entries = record.get("entries")
@@ -223,25 +241,28 @@ def _invariants(record: Mapping[str, Any], profile: Mapping[str, Any],
     return _result(True)
 
 
-def _causal(record: Mapping[str, Any], profile: Mapping[str, Any],
-            declared: list[str], rule_error: str | None) -> dict[str, Any]:
-    if rule_error:
-        return _result(False, rule_error)
+def _causal(record: Mapping[str, Any], profile: Mapping[str, Any]) -> dict[str, Any]:
     entries = record.get("entries")
     if not isinstance(entries, list):
         return _result(False, "CAUSAL_ENTRIES_NOT_A_LIST")
     previous_name = profile["previous"]
+    sequence_name = profile["sequence"]
     for index, entry in enumerate(entries, 1):
         if not isinstance(entry, Mapping):
             return _result(False, f"CAUSAL_ENTRY_INVALID_AT_{index}", index)
+        sequence = entry.get(sequence_name)
+        if not isinstance(sequence, int) or isinstance(sequence, bool) or sequence != index:
+            return _result(False, f"CAUSAL_SEQUENCE_GAP_AT_{index}", index)
         expected = "GENESIS" if index == 1 else (
             entries[index - 2].get("hash")
             if isinstance(entries[index - 2], Mapping) else None
         )
-        if "causal_chain_linear" in declared and entry.get(previous_name) != expected:
-            return _result(False, f"CAUSAL_LINK_MISMATCH_AT_{index}", index)
+        if entry.get(previous_name) != expected:
+            return _result(False, f"CAUSAL_PREDECESSOR_MISMATCH_AT_{index}", index)
         links = entry.get("causal_links")
-        if links is not None and links != ([] if index == 1 else [expected]):
+        if links is not None and (
+                not isinstance(links, list)
+                or links != ([] if index == 1 else [expected])):
             return _result(False, f"CAUSAL_LINK_UNRESOLVED_OR_REASSOCIATED_AT_{index}", index)
     return _result(True)
 
@@ -249,7 +270,7 @@ def _causal(record: Mapping[str, Any], profile: Mapping[str, Any],
 def determine(record: Mapping[str, Any]) -> dict[str, Any]:
     """Recompute one supported record and return four independent determinations."""
     if not isinstance(record, Mapping) or record.get("kind") not in RECORD_SCHEMAS:
-        return _not_allowed()
+        return _not_allowed(record)
 
     profile = RECORD_SCHEMAS[record["kind"]]
     version, invariants, rule_error = _rule_set(record)
@@ -257,7 +278,7 @@ def determine(record: Mapping[str, Any]) -> dict[str, Any]:
         "replay_determinism": _replay(record, profile),
         "invariant_preservation": _invariants(record, profile, invariants, rule_error),
         "schema_adherence": _schema_check(record, profile, invariants, rule_error),
-        "causal_chain_integrity": _causal(record, profile, invariants, rule_error),
+        "causal_chain_integrity": _causal(record, profile),
     }
     passed = all(result["status"] == "PASS" for result in results.values())
     determination = "ALLOW" if passed else "FAIL"
@@ -304,7 +325,11 @@ def record_paid_determination(
         **PRICE,
     }
     try:
-        verified = bool(payment_receipt_ref) and settlement_verifier(payment) is True
+        verified = (
+            isinstance(payment_receipt_ref, str)
+            and bool(payment_receipt_ref.strip())
+            and settlement_verifier(dict(payment)) is True
+        )
     except Exception:
         verified = False
     if not verified:
@@ -342,7 +367,7 @@ def record_paid_determination(
     }
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m stegverse.deterministic_audit")
     subparsers = parser.add_subparsers(dest="command", required=True)
     verify_parser = subparsers.add_parser("verify")
