@@ -1,0 +1,26 @@
+{
+  "goal_id": "SDK-DERIVATION-STANDARD-MACHINERY-001",
+  "repository": "StegVerse-org/StegVerse-SDK",
+  "canonical_branch": "main",
+  "source_issue": "StegVerse-org/StegVerse-SDK#655",
+  "capability": "stegverse/derivation",
+  "documentation": "docs/derivation-standard/README.md",
+  "conformance_command": "python -m stegverse.derivation conformance",
+  "tests": "tests/test_derivation_standard.py",
+  "new_workflow_files": 0,
+  "standard_text": {
+    "path": "docs/derivation-standard/DERIVATION__STANDARD__GEN01.md",
+    "declared_source_sha256": "08e843f8de0f9f37372ecf40a82d0e5876ec3573920642d2122e5530a19deccd",
+    "declared_source_sha256_verified": false
+  },
+  "remainders": [
+    {
+      "id": "R-11",
+      "of": "DIATHESIS-INTERLACING-PROOF-001",
+      "state": "OPEN_PROOF_PACKAGE_NOT_AVAILABLE",
+      "proof_package_carried": false,
+      "registrar_admission_claimed": false
+    }
+  ],
+  "authority_effect": "NONE"
+}
