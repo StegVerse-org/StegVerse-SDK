@@ -5137,6 +5137,51 @@
      ]
     }
    }
+  },
+  {
+   "id": "eac-kvc-v1-2.conformance",
+   "source": {
+    "workflow_name": "EAC/KVC v1.2 form",
+    "job": "conformance"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "EAC/KVC v1.2 conformance (stdlib unittest)",
+     "run_file": "tools/tasks/steps/eac-kvc-v1-2.conformance/01-eac-kvc-v1-2-conformance-stdlib-unittest.sh",
+     "run_sha256": "1c0db828af60bcf98aa1e3499948989193c66a3489288861943918f26f80d0cc"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 10
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "stegverse/eac_kvc/**",
+      "stegverse/kv_assistant/chain.py",
+      "tests/test_eac_kvc_v1_2.py",
+      "tools/tasks/steps/eac-kvc-v1-2.conformance/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "stegverse/eac_kvc/**",
+      "stegverse/kv_assistant/chain.py",
+      "tests/test_eac_kvc_v1_2.py",
+      "tools/tasks/steps/eac-kvc-v1-2.conformance/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
   }
  ],
  "carried_job_selection": {

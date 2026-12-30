@@ -172,6 +172,15 @@
     "production_provider_key_production": "not_claimed \u2014 key production at a real provider is the account owner's authenticated act; the exercise proves the bridge against a provider stand-in",
     "five_tiers_governing_limits": "built \u2014 tiers as data (window cap + key capacity), K3 the developer tier; the unit price is not tiered"
   },
+  "eac_kvc_capability": {
+    "module": "stegverse.eac_kvc",
+    "form": "EAC/KVC v1.2",
+    "eac_interlaced_with_every_kvc": "built",
+    "segment_closure_at_steg_equality": "built",
+    "six_disposition_grammar_enforced_at_append_and_replay": "built",
+    "conformance": "tools/tasks/task_catalog.json#eac-kvc-v1-2.conformance",
+    "v2": "not_built"
+  },
   "authority_boundaries": {
     "routing_grants_execution": false,
     "provider_output_grants_authority": false,
