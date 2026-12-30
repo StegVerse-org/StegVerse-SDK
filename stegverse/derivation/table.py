@@ -156,12 +156,12 @@ def _from_states(expr: ast.expr, negated: bool, aspect: str, words: _Vocabulary)
     """States the aspect is known to hold when ``expr`` is true (or false)."""
     if isinstance(expr, ast.UnaryOp) and isinstance(expr.op, ast.Not):
         return _from_states(expr.operand, not negated, aspect, words)
-    if isinstance(expr, ast.BoolOp) and isinstance(expr.op, ast.Or if negated else ast.And):
-        for value in expr.values:
-            found = _from_states(value, negated, aspect, words)
-            if found:
-                return found
-        return []
+    if isinstance(expr, ast.BoolOp):
+        found = [_from_states(value, negated, aspect, words) for value in expr.values]
+        if isinstance(expr.op, ast.Or if negated else ast.And):
+            return next((states for states in found if states), [])
+        # A disjunction bounds the state only when every branch does.
+        return sorted({state for states in found for state in states}) if all(found) else []
     if not (isinstance(expr, ast.Compare) and len(expr.ops) == 1):
         return []
     left, op, right = expr.left, expr.ops[0], expr.comparators[0]

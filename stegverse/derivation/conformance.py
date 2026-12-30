@@ -181,6 +181,16 @@ def check_incomplete_rendering_is_named(root: Path) -> None:
     assert account["missing"] == ["element door.py::Door.label"], account["missing"]
 
 
+def check_disjunctive_guard_keeps_source_states(root: Path) -> None:
+    (root / "door.py").write_text(
+        SOURCE + "\n    def reset(self):\n        if self.state == \"OPEN\" or self.state == \"AJAR\":\n"
+        "            self.state = \"SHUT\"\n",
+        encoding="utf-8",
+    )
+    moves = {(row["from"], row["to"]) for row in extract_table(root)["transitions"] if row["block"] == "Door.reset"}
+    assert moves == {("AJAR", "SHUT"), ("OPEN", "SHUT")}, moves
+
+
 def check_nonliteral_destination_is_named(root: Path) -> None:
     (root / "door.py").write_text(
         SOURCE + "\n    def force(self, target):\n        self.state = target\n", encoding="utf-8"

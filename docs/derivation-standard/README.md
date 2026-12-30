@@ -45,7 +45,9 @@ accumulated against, so extract the table before recording.
 
 Extraction is static. A transition is a write to a name, attribute or key ending
 in `state`, `status`, `disposition` or `standing` inside a module-level function
-or a method. Writes made by other means (for example `setattr`) are not seen;
+or a method. Dictionary keys and call keyword arguments so named count as
+writes, and writes in a nested function count for the enclosing one, so the
+table may ask for more than runs rather than less. Writes made by other means (for example `setattr`) are not seen;
 their functions stand in the rendering as unrendered source elements. A
 destination that is not a literal is named with its gap. Digests depend on
 `ast.unparse`, so a different Python minor version may hard-stop; re-extract and
