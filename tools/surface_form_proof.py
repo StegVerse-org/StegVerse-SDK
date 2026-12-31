@@ -54,7 +54,9 @@ def grade(descriptor, descriptor_ref):
     classes = descriptor.get("answer_classes")
     classes = classes if isinstance(classes, list) else []
     record = local_file(refs[0]) if len(refs) == 1 else None
-    approved = deployment.get("kind") == "python-wsgi-file" and digest(code) == SURFACE_SHA256
+    approved = (set(deployment) == {"kind", "code"}
+                and deployment.get("kind") == "python-wsgi-file"
+                and digest(code) == SURFACE_SHA256)
     record_ok = False
     if record and code and record == code.with_name("record.json"):
         try:
@@ -189,6 +191,8 @@ def main():
     parser.add_argument("descriptor", help="Repository-relative surface descriptor")
     parser.add_argument("--output", required=True, help="Determination basename under determinations/")
     parser.add_argument("--check", action="store_true", help="Verify existing determinations without writing")
+    parser.add_argument("--expect", choices=("CONFORMANT", "NON_CONFORMANT"), default="CONFORMANT",
+                        help="Expected grade (default: CONFORMANT)")
     args = parser.parse_args()
     if Path(args.output).name != args.output or args.output in ("", ".", ".."):
         parser.error("--output must be a basename")
@@ -203,9 +207,19 @@ def main():
         ROOT / "determinations" / (args.output + ".json"): json.dumps(report, indent=2) + "\n",
         ROOT / "determinations" / (args.output + ".md"): markdown(report),
     }
+    deployment = descriptor.get("deployment")
+    protected_refs = [args.descriptor, deployment.get("code") if isinstance(deployment, dict) else None]
+    refs = descriptor.get("record_basis")
+    protected_refs.extend(refs if isinstance(refs, list) else [])
+    classes = descriptor.get("answer_classes")
+    for entry in classes if isinstance(classes, list) else []:
+        if isinstance(entry, dict):
+            protected_refs.append(entry.get("derivation"))
+    protected = {(ROOT / ref).resolve() for ref in protected_refs if isinstance(ref, str) and ref}
+    for output in outputs:
+        if output.is_symlink() or output.parent.resolve() != ROOT / "determinations" or output.resolve() in protected:
+            parser.error("determination output must not use a symlink or overwrite a surface input")
     for output, content in outputs.items():
-        if output.is_symlink() or output.parent.resolve() != ROOT / "determinations":
-            parser.error("determination output must not use a symlink")
         if args.check:
             if not output.is_file() or output.read_text(encoding="utf-8") != content:
                 print(f"Determination missing or stale: {output}", file=sys.stderr)
@@ -214,7 +228,7 @@ def main():
             output.parent.mkdir(exist_ok=True)
             output.write_text(content, encoding="utf-8")
     print(f"{report['surface']}: {report['determination']}")
-    return 0
+    return 0 if report["determination"] == args.expect else 1
 
 
 if __name__ == "__main__":
