@@ -1,0 +1,11 @@
+{
+  "surface": "access-derived balance page",
+  "deployment": {
+    "kind": "python-wsgi-file",
+    "code": "fixtures/surface_form/derived/surface.py"
+  },
+  "record_basis": ["fixtures/surface_form/derived/record.json"],
+  "answer_classes": [
+    {"name": "balance", "derivation": "fixtures/surface_form/derived/derive.py"}
+  ]
+}

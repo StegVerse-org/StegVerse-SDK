@@ -1,0 +1,11 @@
+{
+  "surface": "resident balance server",
+  "deployment": {
+    "kind": "python-http-server",
+    "code": "fixtures/surface_form/resident/surface.py"
+  },
+  "record_basis": ["fixtures/surface_form/resident/record.json"],
+  "answer_classes": [
+    {"name": "balance", "derivation": null}
+  ]
+}
