@@ -1,0 +1,41 @@
+{
+  "schema": "stegverse.work-assessment-determination.v1",
+  "work_unit_id": "specimen-mixed",
+  "assessed_at": "2026-12-31T00:00:00Z",
+  "parts": [
+    {
+      "part_id": "gather-records",
+      "description": "Collect the governing records already held in the ecosystem.",
+      "carrier_class": "ECOSYSTEM_CONTAINED"
+    },
+    {
+      "part_id": "draft-summary",
+      "description": "Summarize the collected records.",
+      "carrier_class": "LOCAL_WEIGHT"
+    },
+    {
+      "part_id": "prove-invariant",
+      "description": "Derive a proof for the open invariant.",
+      "carrier_class": "HOSTED_LANE_REQUIRED",
+      "reason": "The derivation exceeds what the local weights can produce and check.",
+      "budget_bound": {
+        "protocol_hash": "a8f8287f97aa6a8997871eddb901293af7ca12b17172a635681272072a263acb",
+        "budget_authorization_ref": "budget-authorization:specimen",
+        "maximum_compute_cost_usd": 5.0,
+        "execution_authority": true
+      },
+      "return_specification": [
+        {
+          "output": "Proof steps",
+          "form": "Lean source file",
+          "returns_to": "ECOSYSTEM_CONTAINED"
+        },
+        {
+          "output": "Plain-language explanation of the proof",
+          "form": "Markdown text",
+          "returns_to": "LOCAL_WEIGHT"
+        }
+      ]
+    }
+  ]
+}
