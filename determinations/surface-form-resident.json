@@ -1,0 +1,84 @@
+{
+  "schema": "surface-form-determination/v1",
+  "surface": "resident balance server",
+  "descriptor": "fixtures/surface_form/resident/descriptor.json",
+  "record_basis": [
+    "fixtures/surface_form/resident/record.json"
+  ],
+  "checker_group": "surface-form-proof.validate",
+  "scope": "Declared source snapshot and record; not an observation of a live deployment.",
+  "elements": {
+    "F1": {
+      "verdict": "FAIL",
+      "evidence": [
+        {
+          "file": "fixtures/surface_form/resident/descriptor.json",
+          "line": 1,
+          "detail": "Declared deployment and record basis."
+        },
+        {
+          "file": "fixtures/surface_form/resident/surface.py",
+          "line": 1,
+          "detail": "Deployment or record is outside the verified proof profile; conformance is not established."
+        },
+        {
+          "file": "fixtures/surface_form/resident/surface.py",
+          "line": 8,
+          "detail": "state = {\"balance\": 0}"
+        }
+      ]
+    },
+    "F2": {
+      "verdict": "FAIL",
+      "evidence": [
+        {
+          "file": "fixtures/surface_form/resident/descriptor.json",
+          "line": 1,
+          "detail": "Declared deployment and record basis."
+        },
+        {
+          "file": "fixtures/surface_form/resident/surface.py",
+          "line": 1,
+          "detail": "Deployment or record is outside the verified proof profile; conformance is not established."
+        },
+        {
+          "file": "fixtures/surface_form/resident/surface.py",
+          "line": 15,
+          "detail": "time.sleep(60)"
+        }
+      ]
+    },
+    "F3": {
+      "verdict": "FAIL",
+      "evidence": [
+        {
+          "file": "fixtures/surface_form/resident/surface.py",
+          "line": 20,
+          "detail": "body = json.dumps(state).encode()"
+        },
+        {
+          "file": "fixtures/surface_form/resident/descriptor.json",
+          "line": 1,
+          "detail": "Answer class 'balance' lacks a verified executable derivation."
+        }
+      ],
+      "comparisons": []
+    },
+    "F4": {
+      "verdict": "FAIL",
+      "evidence": [
+        {
+          "file": "fixtures/surface_form/resident/descriptor.json",
+          "line": 1,
+          "detail": "Declared deployment and record basis."
+        },
+        {
+          "file": "fixtures/surface_form/resident/surface.py",
+          "line": 1,
+          "detail": "Deployment or record is outside the verified proof profile; conformance is not established."
+        }
+      ]
+    }
+  },
+  "determination": "NON_CONFORMANT"
+}

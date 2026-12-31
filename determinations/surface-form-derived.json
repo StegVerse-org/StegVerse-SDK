@@ -1,0 +1,75 @@
+{
+  "schema": "surface-form-determination/v1",
+  "surface": "access-derived balance page",
+  "descriptor": "fixtures/surface_form/derived/descriptor.json",
+  "record_basis": [
+    "fixtures/surface_form/derived/record.json"
+  ],
+  "checker_group": "surface-form-proof.validate",
+  "scope": "Declared source snapshot and record; not an observation of a live deployment.",
+  "elements": {
+    "F1": {
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "file": "fixtures/surface_form/derived/surface.py",
+          "line": 11,
+          "detail": "Each access reads the published record and folds its events."
+        },
+        {
+          "file": "fixtures/surface_form/derived/record.json",
+          "line": 1,
+          "detail": "Record export used by the surface."
+        }
+      ]
+    },
+    "F2": {
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "file": "fixtures/surface_form/derived/surface.py",
+          "line": 7,
+          "detail": "Pinned complete surface runs at access; it has no timer or watcher."
+        }
+      ]
+    },
+    "F3": {
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "file": "fixtures/surface_form/derived/surface.py",
+          "line": 20,
+          "detail": "Executed the surface's WSGI access path."
+        },
+        {
+          "file": "fixtures/surface_form/derived/derive.py",
+          "line": 7,
+          "detail": "Executed the independent record derivation."
+        }
+      ],
+      "comparisons": [
+        {
+          "answer_class": "balance",
+          "served": {
+            "balance": 6
+          },
+          "recomputed": {
+            "balance": 6
+          },
+          "result": "MATCH"
+        }
+      ]
+    },
+    "F4": {
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "file": "fixtures/surface_form/derived/surface.py",
+          "line": 8,
+          "detail": "POST input is accepted without an input gate."
+        }
+      ]
+    }
+  },
+  "determination": "CONFORMANT"
+}

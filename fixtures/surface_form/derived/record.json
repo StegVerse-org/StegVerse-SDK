@@ -1,0 +1,8 @@
+{
+  "schema": "surface-form-record/v1",
+  "events": [
+    {"delta": 4},
+    {"delta": -1},
+    {"delta": 3}
+  ]
+}
