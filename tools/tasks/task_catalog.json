@@ -5137,6 +5137,55 @@
      ]
     }
    }
+  },
+  {
+   "id": "work-assessment.validate",
+   "source": {
+    "workflow_name": "Work assessment routing determination (WORK-ASSESSMENT-001)",
+    "job": "validate"
+   },
+   "events": [
+    "pull_request",
+    "push"
+   ],
+   "env": {},
+   "steps": [
+    {
+     "name": "Prove the form rules and the specimen determination outcomes",
+     "run_file": "tools/tasks/steps/work-assessment.validate/01-prove-the-form-rules-and-specimen-outcomes.sh",
+     "run_sha256": "4decb5fa64700f799b1024db389f504f3fa6ebf44ca5bdcbc77561966a476f4e"
+    }
+   ],
+   "artifacts": [],
+   "runner": {
+    "fetch_depth": "1",
+    "persist_credentials": "false",
+    "timeout_minutes": 30
+   },
+   "path_filters": {
+    "pull_request": {
+     "paths": [
+      "schemas/stegverse.work-assessment-determination.v1.schema.json",
+      "scripts/validate_work_assessment.py",
+      "stegverse/structural_validator_candidate.py",
+      "examples/work-assessment/**",
+      "tests/test_work_assessment.py",
+      "tools/tasks/steps/work-assessment.validate/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    },
+    "push": {
+     "paths": [
+      "schemas/stegverse.work-assessment-determination.v1.schema.json",
+      "scripts/validate_work_assessment.py",
+      "stegverse/structural_validator_candidate.py",
+      "examples/work-assessment/**",
+      "tests/test_work_assessment.py",
+      "tools/tasks/steps/work-assessment.validate/**",
+      "tools/tasks/task_catalog.json"
+     ]
+    }
+   }
   }
  ],
  "carried_job_selection": {

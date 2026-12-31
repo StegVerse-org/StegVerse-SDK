@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stegverse.org/schemas/stegverse.work-assessment-determination.v1.schema.json",
+  "title": "StegVerse work assessment determination v1",
+  "description": "Routing determination recorded when a unit of work enters the EOS flow: which parts stay with the ecosystem or local models, which require a hosted lane and why, the budget bound of each hosted part, and what returns. Generalized from math-solver-compute-request.schema.json (GCAT-BCAT-Engine/workflows). A record only: validating it performs no work and grants no authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "work_unit_id", "parts"],
+  "properties": {
+    "schema": {"const": "stegverse.work-assessment-determination.v1"},
+    "work_unit_id": {"$ref": "#/$defs/name"},
+    "assessed_at": {"type": "string", "format": "date-time"},
+    "parts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/part"}}
+  },
+  "$defs": {
+    "name": {"type": "string", "maxLength": 4096, "pattern": "[^ \t\r\n]"},
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["part_id", "carrier_class"],
+      "properties": {
+        "part_id": {"$ref": "#/$defs/name"},
+        "description": {"$ref": "#/$defs/name"},
+        "carrier_class": {"enum": ["ECOSYSTEM_CONTAINED", "LOCAL_WEIGHT", "HOSTED_LANE_REQUIRED"]},
+        "reason": {"$ref": "#/$defs/name"},
+        "budget_bound": {"$ref": "#/$defs/budget_bound"},
+        "return_specification": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/returned_output"}}
+      },
+      "if": {"required": ["carrier_class"], "properties": {"carrier_class": {"const": "HOSTED_LANE_REQUIRED"}}},
+      "then": {"required": ["reason", "budget_bound", "return_specification"]},
+      "else": {"not": {"anyOf": [{"required": ["reason"]}, {"required": ["budget_bound"]}, {"required": ["return_specification"]}]}}
+    },
+    "budget_bound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol_hash", "budget_authorization_ref", "maximum_compute_cost_usd", "execution_authority"],
+      "properties": {
+        "protocol_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "budget_authorization_ref": {"$ref": "#/$defs/name"},
+        "maximum_compute_cost_usd": {"type": "number", "minimum": 0},
+        "execution_authority": {"const": true}
+      }
+    },
+    "returned_output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["output", "form", "returns_to"],
+      "properties": {
+        "output": {"$ref": "#/$defs/name"},
+        "form": {"$ref": "#/$defs/name"},
+        "returns_to": {"enum": ["ECOSYSTEM_CONTAINED", "LOCAL_WEIGHT"]}
+      }
+    }
+  }
+}

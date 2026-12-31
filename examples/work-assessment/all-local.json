@@ -1,0 +1,17 @@
+{
+  "schema": "stegverse.work-assessment-determination.v1",
+  "work_unit_id": "specimen-all-local",
+  "assessed_at": "2026-12-31T00:00:00Z",
+  "parts": [
+    {
+      "part_id": "gather-records",
+      "description": "Collect the governing records already held in the ecosystem.",
+      "carrier_class": "ECOSYSTEM_CONTAINED"
+    },
+    {
+      "part_id": "draft-summary",
+      "description": "Summarize the collected records.",
+      "carrier_class": "LOCAL_WEIGHT"
+    }
+  ]
+}
