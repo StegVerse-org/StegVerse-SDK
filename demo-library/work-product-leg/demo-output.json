@@ -1,0 +1,64 @@
+{
+  "demo": "work-product-leg",
+  "manifest_digest": "bbd68049d603554f128ad933204927fdea2e25dc5002ca36655775869cc3bad5",
+  "checks": [
+    {
+      "name": "submit: one act builds manifest, snippet, sealed full segment, anchor payload",
+      "pass": true,
+      "detail": "  \"submitted\": \"WP-8cf82567bb57\","
+    },
+    {
+      "name": "snippet: derived by the automation, freely replayable",
+      "pass": true,
+      "detail": "duration 15.066667s of 45s original"
+    },
+    {
+      "name": "replay without key: refused",
+      "pass": true,
+      "detail": "KEY_NOT_RELEASED"
+    },
+    {
+      "name": "release before acts: refused",
+      "pass": true,
+      "detail": "ACTS_NOT_ACCOMPLISHED"
+    },
+    {
+      "name": "act accomplished and receipted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "key released against the receipted acts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "replay 1: full segment replays, byte-identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "replay 2: the retained capability persists (no re-accomplishment)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tampered sealed segment: refused",
+      "pass": true,
+      "detail": "FULL_SEGMENT_INTEGRITY"
+    },
+    {
+      "name": "verify: manifest, hashes, ledgers all recompute",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "compensation: every replay receipted to the owner",
+      "pass": true,
+      "detail": "2 replays, 0.5 Steg to NODE-DEMO-OWNER-0001"
+    }
+  ],
+  "verdict": "PASS",
+  "passed": 11,
+  "total": 11
+}
