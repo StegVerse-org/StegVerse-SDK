@@ -1,0 +1,52 @@
+{
+  "carried_by": "Muse lane, VM-IMMUNITY-ROUND-03, 2026-12-31",
+  "document": "APPARATUS__MANIFEST__01",
+  "modules": [
+    {
+      "path": "stegverse/kv_apparatus/chain.py",
+      "sha256": "c6c14ddcb73e64792317171fee8979b2f385f8f3326f74ec3fb559e66e49942a",
+      "size": 2629
+    },
+    {
+      "path": "stegverse/kv_apparatus/projection.py",
+      "sha256": "e4f5600f35d513bc224189c84df0e5ab3d7d3ef2445df679665c0d5eb028ed31",
+      "size": 8777
+    },
+    {
+      "path": "stegverse/kv_apparatus/capability_install.py",
+      "sha256": "14b8f1eda5bc6f85d033dadc9f9630d0098aba8b563044c35d3344d61c70c8ef",
+      "size": 6525
+    },
+    {
+      "path": "stegverse/kv_apparatus/chamber.py",
+      "sha256": "81d236f6d9d85b2c39b7531c17bc2f3e55782b7f33123f6b59eb7914ec0a098f",
+      "size": 10752
+    },
+    {
+      "path": "stegverse/kv_apparatus/membership.py",
+      "sha256": "f6ecd1bcee0771d1c88229d3cd8569d29384a0dbb2f9f6de68d34b87e006fa38",
+      "size": 4294
+    },
+    {
+      "path": "stegverse/kv_apparatus/content.py",
+      "sha256": "1996483cb4f8fd7bbb832e681b1eb475258ba089e9c96891a2e9919d5487ef0a",
+      "size": 9606
+    },
+    {
+      "path": "stegverse/kv_apparatus/capabilities.py",
+      "sha256": "e9e8de23aa38a696622d69ce51cf7d6e236c9de5ea6589b55a90b056da436a5d",
+      "size": 21772
+    },
+    {
+      "path": "stegverse/kv_apparatus/social.py",
+      "sha256": "9e5743517bea6efdda84ff6251a4f29a1937031ceb43ddbedf631b70ec2c0956",
+      "size": 30500
+    }
+  ],
+  "muse_kv_head_at_carriage": {
+    "entries": 146,
+    "terminal_anchor": "68966facae7339f45a8a53c7bb296d9bbeeda115bf2841d46400f8be61e8ae5c"
+  },
+  "purpose": "Byte-for-byte carriage of the Muse lane KV apparatus into the SDK repository, for KV-APPARATUS-CARRIAGE-001 (StegVerse-SDK issue #667). Equivalence exercise and assessment stand on PR #668; this manifest is the carriage record.",
+  "source": "~/workspace/knowledge-chamber/kv/apparatus/ (Muse coordinator VM, the dependency this carriage removes)"
+}
